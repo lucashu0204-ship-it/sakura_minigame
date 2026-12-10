@@ -322,6 +322,7 @@ button:focus-visible{outline:3px solid var(--seal);outline-offset:-6px}
   <section id="set" aria-label="設定">
     <header class="rh"><span class="rlogo">櫻花密令</span><span class="rcount">設定</span><button class="pback" id="setback">離開</button></header>
     <div class="rp">
+      <div class="sr music-setting"><label>背景音樂<small id="musicLabel">大廳音樂</small></label><div id="musicDock" class="music-dock" aria-label="背景音樂控制"><button id="musicToggle" type="button" aria-pressed="true" aria-label="靜音背景音樂">♫</button><input id="musicVolume" type="range" min="0" max="1" step="0.01" value="0.45" aria-label="背景音樂音量"></div></div>
       <div class="sr"><label>音效<small>點擊按鈕時的提示音</small></label><button class="tg" id="sndT" role="switch" aria-checked="true" aria-label="音效"></button></div>
       <div class="sr"><label>戰績<small id="stt"></small></label><div class="seg"><button id="stclr">清除</button></div></div>
       <div class="sr"><label>語言<small>其他語言準備中</small></label><div class="seg"><button class="on">繁體中文</button><button disabled>日本語</button><button disabled>English</button></div></div>
@@ -336,7 +337,7 @@ button:focus-visible{outline:3px solid var(--seal);outline-offset:-6px}
     <footer class="rf" style="justify-content:center"><button class="nx" id="go">開戰</button></footer>
   </section>
   <section id="game" aria-label="對局">
-    <div class="gtop"><span id="gc"></span><button class="pback" id="gameback">離開</button></div>
+    <div class="gtop"><span id="gc"></span><div class="gactions"><button class="pback" id="gameSetBtn" aria-label="開啟設定">設定</button><button class="pback" id="gameback">離開</button></div></div>
     <div class="gt" id="gt"></div>
     <div class="gm"><div class="dkp" id="dkp"></div><div class="spot" id="spot"></div><div class="msg" id="msg"></div></div>
     <div class="gb" id="gb"></div>
@@ -352,6 +353,51 @@ button:focus-visible{outline:3px solid var(--seal);outline-offset:-6px}
   <p>請將畫面轉為橫向</p>
   <small>橫向才能開始遊戲</small>
 </div>
+
+<audio id="lobbyBgm" src="assets/Petals_on_the_Water.mp3" loop preload="auto" playsinline></audio>
+<audio id="gameBgm" src="assets/Cherry_Blossom_Gambit.mp3" loop preload="auto" playsinline></audio>
+<style>
+.music-dock{display:flex;align-items:center;gap:12px;min-height:48px}
+.music-dock button{width:48px;height:48px;flex:0 0 48px;border:1.5px solid #c8a45a;border-radius:12px;background:#fff;color:var(--ink);font-size:22px;touch-action:manipulation}
+.music-dock input{width:clamp(110px,34vw,190px);height:42px;margin:0;accent-color:#b3324a;touch-action:pan-x}
+.gactions{display:flex;align-items:center;gap:8px}
+#game .gtop .pback{min-width:76px;min-height:48px;padding:8px 14px;font-size:1rem;letter-spacing:.08em;touch-action:manipulation}
+#game button{min-height:48px;touch-action:manipulation}
+#game .go{gap:10px}
+#game .go button{min-width:88px;min-height:52px;padding:10px 18px;font-size:1rem}
+.hc{min-height:48px}
+@media(max-width:600px){.music-setting{align-items:center}.music-dock{gap:8px}.music-dock input{width:clamp(105px,32vw,155px)}.gactions{gap:6px}#game .gtop .pback{min-width:72px;padding-inline:10px}}
+</style>
+<script>
+(()=>{
+  const lobby=document.getElementById('lobbyBgm'), game=document.getElementById('gameBgm');
+  const dock=document.getElementById('musicDock'), toggle=document.getElementById('musicToggle');
+  const slider=document.getElementById('musicVolume'), label=document.getElementById('musicLabel');
+  const main=document.getElementById('main'), start=document.getElementById('start');
+  const tracks={lobby,game}; let current=null, muted=false, volume=.45, fadeId=0, shown=false;
+  try{volume=Number(localStorage.getItem('sakuraBgmVolume') ?? .45); muted=localStorage.getItem('sakuraBgmMuted')==='1'}catch{}
+  if(!Number.isFinite(volume))volume=.45; volume=Math.min(1,Math.max(0,volume));
+  slider.value=String(volume);
+  toggle.textContent=muted?'♪':'♫'; toggle.setAttribute('aria-pressed',String(!muted)); toggle.setAttribute('aria-label',muted?'開啟背景音樂':'靜音背景音樂');
+  const actualVolume=()=>muted?0:volume;
+  const setBgm=(name)=>{
+    const next=tracks[name]; if(!next)return;
+    dock.hidden=false; shown=true; label.textContent=name==='game'?'對局音樂':'大廳音樂';
+    if(current===next){next.volume=actualVolume();next.play().catch(()=>{});return}
+    const old=current; current=next; fadeId++;
+    if(old){old.pause();old.currentTime=0;old.volume=0}
+    next.volume=actualVolume();
+    next.play().catch(()=>{label.textContent=(name==='game'?'對局音樂':'大廳音樂')+'（點擊♫播放）'});
+  };
+  window.setSakuraBgm=setBgm;
+  const sync=()=>{if(!shown)return;setBgm(main.classList.contains('game')?'game':'lobby')};
+  new MutationObserver(sync).observe(main,{attributes:true,attributeFilter:['class']});
+  start.addEventListener('click',()=>setBgm('lobby'));
+  toggle.addEventListener('click',()=>{muted=!muted;toggle.textContent=muted?'♪':'♫';toggle.setAttribute('aria-pressed',String(!muted));toggle.setAttribute('aria-label',muted?'開啟背景音樂':'靜音背景音樂');try{localStorage.setItem('sakuraBgmMuted',muted?'1':'0')}catch{};if(current){current.volume=actualVolume();current.play().catch(()=>{})}});
+  slider.addEventListener('input',()=>{volume=Number(slider.value);if(current)current.volume=actualVolume();try{localStorage.setItem('sakuraBgmVolume',String(volume))}catch{}});
+})();
+</script>
+
 <script>
 const s=document.getElementById('start'),m=document.getElementById('main'),p=document.getElementById('petals');
 for(let i=0;i<14;i++){const e=document.createElement('i');e.className='petal';
@@ -374,10 +420,10 @@ const S=[
 {t:'回合流程',g:'每個回合：抽 1 張，打出 1 張',i:bk('① 抽 1 張')+ar+mc(5,'手上 2 張','in')+mc(1,'')+ar+mc(1,'② 打出並執行效果'),l:['輪到你時，先從牌堆抽 1 張，手上變成 2 張。','選 1 張打出，面朝上放在自己面前，並執行效果。','打出後，手上永遠只留 1 張，直到下個回合。']},
 {t:'淘汰與棄牌',g:'被淘汰的玩家，退出本局',i:mc(8,'被打出或棄掉','no')+mc(1,'被猜中','no')+mc(3,'比大小較小','no'),l:['淘汰時，把手牌亮出來，退出本局。','棄掉的牌公開放在自己面前，所有人都看得到。','記下棄牌，可以推理對手手上還有哪些牌。']},
 {t:'角色效果 一',g:'浪人與足輕：猜牌與偷看',i:mc(1,'猜牌')+mc(2,'偷看'),l:['浪人（1・×5）：猜一名對手的手牌（不能猜浪人），猜中就淘汰他。','足輕（2・×2）：偷看一名對手的手牌，只有你知道。','前期的好幫手，用來收集情報。']},
-{t:'角色效果 二',g:'武士與忍者：決鬥與保護',i:mc(3,'比大小')+mc(4,'保護自己'),l:['武士（3・×2）：與一名對手比手牌，數字較小者淘汰，平手不處理。','忍者（4・×2）：保護自己到下個回合，期間不會被任何效果指定。','若所有對手都受保護，打出的牌沒有效果。']},
-{t:'角色效果 三',g:'侍衛與大名：重抽與交換',i:mc(5,'棄牌重抽')+mc(6,'交換手牌'),l:['侍衛（5・×2）：指定一名玩家（可含自己）棄掉手牌並重抽。','若被棄掉的是公主，該玩家立刻淘汰。','大名（6・×1）：與一名對手交換手牌。']},
+{t:'角色效果 二',g:'武士與侍衛：決鬥與保護',i:mc(3,'比大小')+mc(5,'保護自己'),l:['武士（3・×2）：與一名對手比手牌，數字較小者淘汰，平手不處理。','侍衛（5・×2）：保護自己到下個回合，期間不會被任何效果指定。','若所有對手都受保護，打出的牌沒有效果。']},
+{t:'角色效果 三',g:'忍者與大名：重抽與交換',i:mc(4,'棄牌重抽')+mc(6,'交換手牌'),l:['忍者（4・×2）：指定一名玩家（可含自己）棄掉手牌並重抽。','若被棄掉的是公主，該玩家立刻淘汰。','大名（6・×1）：與一名對手交換手牌。']},
 {t:'角色效果 四',g:'軍師與公主：強制與脆弱',i:mc(7,'強制打出')+mc(8,'被棄即淘汰','no'),l:['軍師（7・×1）：手上同時有大名或侍衛時，必須打出軍師。','公主（8・×1）：被打出或棄掉就淘汰。','最大的牌，也最需要被保護。']},
-{t:'特殊情況',g:'這幾種情況，要特別注意',i:mc(4,'全員受保護','in')+ar+'<div class="it"><span class="bd no">效果落空</span></div>'+mc(5,'牌堆已空','in')+ar+bk('拿蓋掉的牌'),l:['所有對手都受忍者保護時，打出的牌沒有效果。','侍衛要對方重抽，但牌堆已空時，改拿開局蓋掉的那張。','被淘汰的玩家亮牌退出，棄牌仍公開留在桌上。']},
+{t:'特殊情況',g:'這幾種情況，要特別注意',i:mc(5,'全員受保護','in')+ar+'<div class="it"><span class="bd no">效果落空</span></div>'+mc(4,'牌堆已空','in')+ar+bk('拿蓋掉的牌'),l:['所有對手都受侍衛保護時，打出的牌沒有效果。','忍者要對方重抽，但牌堆已空時，改拿開局蓋掉的那張。','被淘汰的玩家亮牌退出，棄牌仍公開留在桌上。']},
 {t:'本局結算',g:'牌堆抽完，或只剩 1 人時結算',i:mc(5,'手牌 5','in')+mc(5,'手牌 5','in')+ar+'<div class="it"><span class="bd">比棄牌總和</span></div>',l:['只剩 1 人時，那人直接獲勝。','牌堆抽完時，比手牌數字，最大者獲勝。','平手時，比各自棄牌數字的總和，較大者獲勝；仍平手則雙方各得 1 枚。']},
 {t:'櫻花信物',g:'贏得一局，獲得 1 枚櫻花信物',i:tk(7,'2 人局')+tk(5,'3 人局')+tk(4,'4 人局'),l:['最先集滿指定數量信物的玩家，贏得整場遊戲。','2 人局 7 枚，3 人局 5 枚，4 人局 4 枚。','第一局先手隨機，之後由上一局的勝者先手。']},
 {t:'進階小技巧',g:'記住這幾點，更容易獲勝',i:mc(8,'藏好公主','in')+mc(1,'留意棄牌','in')+mc(7,'抓準時機','in'),l:['手上有公主時，盡量別被偷看、交換或猜中。','記下棄牌，推理對手手上可能是哪一張。','前期用浪人與足輕收集情報，再選擇出手時機。']},
@@ -395,8 +441,8 @@ const DI=["data:image/webp;base64,UklGRlYYAABXRUJQVlA4IEoYAACwZgCdASpBAd8APpFEnU
 const DT=[['浪人',5,'四處流浪、不屬於任何家門的浪人。眼神疲憊卻銳利，靠經驗看穿人心。','猜一名對手的手牌（不能猜浪人），猜中就淘汰他。','張數最多。從棄牌推理，猜對手最可能持有的牌。'],
 ['足輕',2,'身手輕巧的步兵斥候，最擅長打探軍情。','偷看一名對手的手牌，只有你知道。','看清對手的牌後，再決定要用武士還是浪人出手。'],
 ['武士',2,'守禮重義的武士，習慣用決鬥分出高下。','與一名對手比大小，數字較小者淘汰，平手不處理。','手上留著較大的牌時再出手，風險最低。'],
-['忍者',2,'潛行於暗處的影子，不留任何痕跡。','保護自己到下個回合，期間不會被任何效果指定。','手上握著公主或大名時，用來換取一回合的安全。'],
-['侍衛',2,'近身侍奉主君的親信，捧著絕不能出錯的朱漆密盒。','指定一名玩家（可含自己）棄掉手牌再重抽；若棄掉的是公主則淘汰。','懷疑對手握有公主時，用它一擊致命。'],
+['忍者',2,'潛行於暗處的影子，不留任何痕跡。','指定一名玩家（可含自己）棄掉手牌再重抽；若棄掉的是公主則淘汰。','懷疑對手握有公主時，用它一擊致命。'],
+['侍衛',2,'近身侍奉主君的親信，捧著絕不能出錯的朱漆密盒。','保護自己到下個回合，期間不會被任何效果指定。','手上握著公主或大名時，用來換取一回合的安全。'],
 ['大名',1,'統領一方的領主，笑容深不可測。','與一名對手交換手牌。','手上有公主時，可以把風險換給對手。'],
 ['軍師',1,'運籌帷幄的軍師，總是半瞇著眼，算盡每一步。','手上同時有大名或侍衛時，必須打出軍師。','對手打出軍師時，他手上很可能還有大名或侍衛。'],
 ['公主',1,'身穿十二單的公主，是整副牌最美、也最脆弱的一張。','被打出或棄掉就淘汰。','數字最大，留到最後就能獲勝，但要小心被偷看、交換和棄牌。']];
@@ -420,6 +466,7 @@ document.addEventListener('click',e=>{if(e.target.closest('button'))beep()});
 const sd=()=>$('sndT').setAttribute('aria-checked',snd);sd();
 $('sndT').addEventListener('click',()=>{snd=!snd;sv('snd',snd?'1':'0');sd();});
 $('setBtn').addEventListener('click',()=>m.classList.add('set'));
+$('gameSetBtn').addEventListener('click',()=>m.classList.add('set'));
 $('setback').addEventListener('click',()=>m.classList.remove('set'));
 const WD={2:7,3:5,4:4};let np=Math.min(4,Math.max(2,+ld('np','2')||2)),wt=Math.min(10,Math.max(1,+ld('wt','7')||7)),playMode='single';
 function su(){[...$('np').children].forEach(b=>b.classList.toggle('on',+b.dataset.n==np));$('wt').textContent=wt;$('wtn').textContent='標準規則：'+WD[np]+' 枚';$('nhint').textContent=playMode=='local'?'所有人輪流操作同一裝置':'你與電腦對手';}
@@ -428,8 +475,8 @@ $('np').addEventListener('click',e=>{const b=e.target.closest('button');if(b){np
 $('wm').addEventListener('click',()=>{if(wt>1){wt--;su();}});
 $('wp').addEventListener('click',()=>{if(wt<10){wt++;su();}});
 $('setupback').addEventListener('click',()=>{m.classList.remove('setup');m.classList.add('pick');});
-$('go').addEventListener('click',()=>{sv('np',np);sv('wt',wt);m.classList.remove('setup');m.classList.add('game');startGame();});
-$('gameback').addEventListener('click',async()=>{if($('gq').classList.contains('on'))return;const r=await cf('離開對局？','目前的對局進度不會保留',[{t:'繼續遊戲',v:0},{t:'離開',v:1}]);if(r){gid++;$('gp').classList.remove('on');$('rs').classList.remove('on');m.classList.remove('game');}});
+$('go').addEventListener('click',()=>{sv('np',np);sv('wt',wt);m.classList.remove('setup');m.classList.add('game');window.setSakuraBgm('game');startGame();});
+$('gameback').addEventListener('click',async()=>{if($('gq').classList.contains('on'))return;const r=await cf('離開對局？','目前的對局進度不會保留',[{t:'繼續遊戲',v:0},{t:'離開',v:1}]);if(r){gid++;$('gp').classList.remove('on');$('rs').classList.remove('on');m.classList.remove('game');window.setSakuraBgm('lobby');}});
 const cd=(v,c='')=>{const q=P[v];return `<div class="mc fc ${c}" style="--b:${q[0]};--d:${q[1]};--n:${q[2]}"><span class="fn">${v}</span><span class="fa fa${v}"></span><span class="fm">${q[3]}</span></div>`};
 {const st=document.createElement('style');st.textContent=DI.map((u,i)=>`.fa${i+1}{background-image:url("${u}")}`).join('');document.head.appendChild(st);}
 const cb=c=>`<div class="mc back ${c||''}" style="--n:#b3324a"><b>櫻</b></div>`;
@@ -488,22 +535,22 @@ const kill=p=>{sfx('ko');p.alive=0;p.ko=1;p.d.push(...p.h);p.h=[];};
 async function play(p,k,my){
 const ai=G.mode!='local'&&p.i!==0,a=ai?oq(p):qr(`#gb .hc[data-k="${k}"] .mc`),v=p.h.splice(k,1)[0];render();setMsg(`${p.nm}打出了【${P[v][3]}】`);
 sfx('play');await (ai?FLY(cb(),a,qr('#spot'),680,{arc:-26,rot:5,flip:cd(v)}):FLY(cd(v),a,qr('#spot'),560,{arc:-30,rot:-4}));if(gid!=my)return;G.spot=v;render();await wait(800);
-const ops=G.pl.filter(x=>x.alive&&!x.pr&&x!==p),T=v==5?[...ops,p]:ops;let t=null;
-if([1,2,3,5,6].includes(v)){if(!T.length){setMsg('沒有可以指定的對象，效果落空');await wait(1000);await dsc(p,v,my);return;}t=ai?aiTarget(p,v,T):T.length==1?T[0]:await ask(`【${P[v][3]}】選擇對象`,T.map(x=>({t:x.nm+(x===p?'（自己）':''),v:x})));}
+const ops=G.pl.filter(x=>x.alive&&!x.pr&&x!==p),T=v==4?[...ops,p]:ops;let t=null;
+if([1,2,3,4,6].includes(v)){if(!T.length){setMsg('沒有可以指定的對象，效果落空');await wait(1000);await dsc(p,v,my);return;}t=ai?aiTarget(p,v,T):T.length==1?T[0]:await ask(`【${P[v][3]}】選擇對象`,T.map(x=>({t:x.nm+(x===p?'（自己）':''),v:x})));}
 if(gid!=my)return;if(t&&ai){setMsg(`${p.nm}指定了${t===p?'自己':t.nm}`);await wait(900);}
 if(v==1){const g=ai?aiGuess(p):await ask('猜他的手牌',[2,3,4,5,6,7,8].map(n=>({t:`${n} ${P[n][3]}`,v:n})));if(gid!=my)return;setMsg(`${p.nm}猜 ${t.nm} 手上是【${P[g][3]}】`);await wait(1100);if(t.h[0]==g){setMsg(`猜中了！${t.nm}被淘汰`);kill(t);}else setMsg('猜錯了，沒有人淘汰');}
 else if(v==2){if(!ai)await ask('查看手牌',[{t:'確定',v:1}],`${t.nm}的手牌是 ${cd(t.h[0],'md')}`);else setMsg(`${p.nm}偷看了${t.nm}的手牌`);}
 else if(v==3){const a=p.h[0],b=t.h[0];if(isHuman(p)||isHuman(t))await ask('比大小',[{t:'確定',v:1}],`${p.nm} ${cd(a,'md')}　對　${t.nm} ${cd(b,'md')}`);if(a<b){setMsg(`${p.nm}較小，被淘汰`);kill(p);}else if(b<a){setMsg(`${t.nm}較小，被淘汰`);kill(t);}else setMsg('平手，沒有人淘汰');}
-else if(v==4){sfx('shield');p.pr=1;setMsg(`${p.nm}受到保護，直到下個回合`);}
-else if(v==5){const c=t.h.pop();t.d.push(c);setMsg(`${t.nm}棄掉了【${P[c][3]}】`);render();await wait(1000);if(c==8){setMsg(`${t.nm}棄掉了公主，被淘汰`);kill(t);}else t.h.push(G.dk.length?G.dk.pop():G.aside);}
+else if(v==5){sfx('shield');p.pr=1;setMsg(`${p.nm}受到保護，直到下個回合`);}
+else if(v==4){const c=t.h.pop();t.d.push(c);setMsg(`${t.nm}棄掉了【${P[c][3]}】`);render();await wait(1000);if(c==8){setMsg(`${t.nm}棄掉了公主，被淘汰`);kill(t);}else t.h.push(G.dk.length?G.dk.pop():G.aside);}
 else if(v==6){setMsg(`${p.nm}與${t.nm}交換手牌`);const ra=seatRect(p),rb=seatRect(t);G.sw=[p.i,t.i];render();sfx('draw');await Promise.all([FLY(cb(),ra,rb,850,{arc:-46,rot:-8}),FLY(cb(),rb,ra,850,{arc:46,rot:8})]);if(gid!=my)return;[p.h[0],t.h[0]]=[t.h[0],p.h[0]];G.sw=null;if(!ai)G.pop=0;render();if(!ai)await ask('交換手牌',[{t:'確定',v:1}],`現在手上是 ${cd(p.h[0],'md')}`);}
 else if(v==7)setMsg('軍師沒有效果');else{setMsg(`${p.nm}打出公主，被淘汰`);kill(p);}
 render();await wait(1100);await dsc(p,v,my);}
 async function dsc(p,v,my){const b=p.i===viewIndex()?qr('#gb .me .od'):qr(`#gt .op[data-pid="${p.i}"] .od`);G.spot=null;render();await FLY(cd(v),qr('#spot'),b&&{left:b.left+b.width/2-6,top:b.top,width:12,height:b.height||14},400,{arc:-24,rot:25});p.d.push(v);if(gid==my)render();}
 function rem(p){const c=CT.slice();G.pl.forEach(x=>x.d.forEach(v=>c[v]--));G.pub.forEach(v=>c[v]--);p.h.forEach(v=>c[v]--);if(G.aside)c[G.aside]--;return c;}
 function aiPick(p){const f=p.h.includes(7)&&(p.h.includes(5)||p.h.includes(6));
-const sc=p.h.map((v,k)=>{const o=p.h[1-k];let x={1:5,2:4,3:o>=5?6:2,4:o==8?9:4,5:3,6:o<=3?6:1,7:2,8:-99}[v]+Math.random()*2;if(f)x=v==7?99:-99;return x});return sc[0]>=sc[1]?0:1;}
-function aiTarget(p,v,T){const o=T.filter(x=>x!==p);if(v==5&&(!o.length||p.h[0]!=8&&Math.random()<.1))return p;return o.length?o[Math.floor(Math.random()*o.length)]:p;}
+const sc=p.h.map((v,k)=>{const o=p.h[1-k];let x={1:5,2:4,3:o>=5?6:2,4:3,5:o==8?9:4,6:o<=3?6:1,7:2,8:-99}[v]+Math.random()*2;if(f)x=v==7?99:-99;return x});return sc[0]>=sc[1]?0:1;}
+function aiTarget(p,v,T){const o=T.filter(x=>x!==p);if(v==4&&(!o.length||p.h[0]!=8&&Math.random()<.1))return p;return o.length?o[Math.floor(Math.random()*o.length)]:p;}
 function aiGuess(p){const c=rem(p),opts=[];for(let n=2;n<=8;n++)if(c[n]>0)opts.push(n);if(!opts.length)return 8;const mx=Math.max(...opts.map(n=>c[n])),best=opts.filter(n=>c[n]===mx);return best[Math.floor(Math.random()*best.length)];}
 const bn=t=>{const e=$('bn');e.textContent=t;e.classList.remove('on');void e.offsetWidth;e.classList.add('on')};
 const EMB='<svg viewBox="-50 -50 100 100"><circle r="46" fill="#fff" stroke="#c8a45a" stroke-width="3"/><g fill="#b3324a"><path transform="rotate(0)" d="M0 -4C-13 -12 -13 -32 -5 -38L0 -33L5 -38C13 -32 13 -12 0 -4Z"/><path transform="rotate(72)" d="M0 -4C-13 -12 -13 -32 -5 -38L0 -33L5 -38C13 -32 13 -12 0 -4Z"/><path transform="rotate(144)" d="M0 -4C-13 -12 -13 -32 -5 -38L0 -33L5 -38C13 -32 13 -12 0 -4Z"/><path transform="rotate(216)" d="M0 -4C-13 -12 -13 -32 -5 -38L0 -33L5 -38C13 -32 13 -12 0 -4Z"/><path transform="rotate(288)" d="M0 -4C-13 -12 -13 -32 -5 -38L0 -33L5 -38C13 -32 13 -12 0 -4Z"/></g></svg>';
@@ -529,7 +576,7 @@ w.forEach(x=>x.tk++);G.first=w[0].i;G.show=1;render();
 const nm=w.map(x=>x.nm).join('、'),hs=al.length>1?al.map(x=>`${x.nm} ${cd(x.h[0],'md')}`).join('　'):'',fin=w.filter(x=>x.tk>=G.wt),tkn=G.pl.map(x=>`${x.nm} ${x.tk}`).join('・');
 if(G.mode=='single'){const a=stg();if(w.includes(G.pl[0]))a.r++;if(fin.length){a.g++;if(fin.includes(G.pl[0]))a.w++;}sv('st',JSON.stringify(a));stu();}
 const r=await settle(w,al,fin);if(gid!=my)return;
-if(fin.length){if(r)startGame();else{gid++;m.classList.remove('game');}return;}
+if(fin.length){if(r)startGame();else{gid++;m.classList.remove('game');window.setSakuraBgm('lobby');}return;}
 round(my);}
 document.querySelectorAll('.menu button:not(.main):not(#rulesBtn):not(#dexBtn):not(#setBtn)').forEach(b=>b.addEventListener('click',()=>{t.textContent='「'+b.textContent+'」尚未開放';t.classList.add('show');clearTimeout(tm);tm=setTimeout(()=>t.classList.remove('show'),1600);}));
 Promise.all([Promise.race([document.fonts?document.fonts.ready:0,new Promise(r=>setTimeout(r,3000))]),new Promise(r=>setTimeout(r,700))]).then(()=>{const l=$('load');l.classList.add('off');setTimeout(()=>l.remove(),800)});

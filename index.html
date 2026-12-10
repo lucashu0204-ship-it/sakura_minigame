@@ -322,7 +322,7 @@ button:focus-visible{outline:3px solid var(--seal);outline-offset:-6px}
   <section id="set" aria-label="設定">
     <header class="rh"><span class="rlogo">櫻花密令</span><span class="rcount">設定</span><button class="pback" id="setback">離開</button></header>
     <div class="rp">
-      <div class="sr music-setting"><label>背景音樂<small id="musicLabel">大廳音樂</small></label><div id="musicDock" class="music-dock" aria-label="背景音樂控制"><button id="musicToggle" type="button" aria-pressed="true" aria-label="靜音背景音樂">♫</button><input id="musicVolume" type="range" min="0" max="1" step="0.01" value="0.45" aria-label="背景音樂音量"></div></div>
+      <div class="sr music-setting"><label>背景音樂<small id="musicLabel">大廳音樂</small></label><div id="musicDock" class="music-dock" aria-label="背景音樂控制"><button id="musicToggle" type="button" aria-pressed="true" aria-label="靜音背景音樂">♫</button><input id="musicVolume" type="range" min="0" max="1" step="0.01" value="0.30" aria-label="背景音樂音量"></div></div>
       <div class="sr"><label>音效<small>點擊按鈕時的提示音</small></label><button class="tg" id="sndT" role="switch" aria-checked="true" aria-label="音效"></button></div>
       <div class="sr"><label>戰績<small id="stt"></small></label><div class="seg"><button id="stclr">清除</button></div></div>
       <div class="sr"><label>語言<small>其他語言準備中</small></label><div class="seg"><button class="on">繁體中文</button><button disabled>日本語</button><button disabled>English</button></div></div>
@@ -354,9 +354,10 @@ button:focus-visible{outline:3px solid var(--seal);outline-offset:-6px}
   <small>橫向才能開始遊戲</small>
 </div>
 
-<audio id="lobbyBgm" src="assets/Petals_on_the_Water.mp3" loop preload="auto" playsinline></audio>
-<audio id="gameBgm" src="assets/Cherry_Blossom_Gambit.mp3" loop preload="auto" playsinline></audio>
+<audio id="lobbyBgm" class="bgm-audio" src="assets/Petals_on_the_Water.mp3" loop preload="none" playsinline hidden aria-hidden="true"></audio>
+<audio id="gameBgm" class="bgm-audio" src="assets/Cherry_Blossom_Gambit.mp3" loop preload="none" playsinline hidden aria-hidden="true"></audio>
 <style>
+.bgm-audio{display:none!important;width:0;height:0}
 .music-dock{display:flex;align-items:center;gap:12px;min-height:48px}
 .music-dock button{width:48px;height:48px;flex:0 0 48px;border:1.5px solid #c8a45a;border-radius:12px;background:#fff;color:var(--ink);font-size:22px;touch-action:manipulation}
 .music-dock input{width:clamp(110px,34vw,190px);height:42px;margin:0;accent-color:#b3324a;touch-action:pan-x}
@@ -371,36 +372,30 @@ button:focus-visible{outline:3px solid var(--seal);outline-offset:-6px}
 <script>
 (()=>{
   const lobby=document.getElementById('lobbyBgm'), game=document.getElementById('gameBgm');
-  const dock=document.getElementById('musicDock'), toggle=document.getElementById('musicToggle');
-  const slider=document.getElementById('musicVolume'), label=document.getElementById('musicLabel');
-  const main=document.getElementById('main'), start=document.getElementById('start');
-  const tracks={lobby,game}; let current=null, muted=false, volume=.45, fadeId=0, shown=false;
-  try{volume=Number(localStorage.getItem('sakuraBgmVolume') ?? .45); muted=localStorage.getItem('sakuraBgmMuted')==='1'}catch{}
-  if(!Number.isFinite(volume))volume=.45; volume=Math.min(1,Math.max(0,volume));
-  slider.value=String(volume);
-  toggle.textContent=muted?'♪':'♫'; toggle.setAttribute('aria-pressed',String(!muted)); toggle.setAttribute('aria-label',muted?'開啟背景音樂':'靜音背景音樂');
+  const toggle=document.getElementById('musicToggle'), slider=document.getElementById('musicVolume');
+  const label=document.getElementById('musicLabel'), main=document.getElementById('main');
+  const tracks={lobby,game}; let current=null, muted=false, volume=.30, started=false;
+  try{volume=Number(localStorage.getItem('sakuraBgmVolume') ?? .30);muted=localStorage.getItem('sakuraBgmMuted')==='1'}catch{}
+  if(!Number.isFinite(volume))volume=.30;volume=Math.min(1,Math.max(0,volume));slider.value=String(volume);
   const actualVolume=()=>muted?0:volume;
-  const setBgm=(name)=>{
-    const next=tracks[name]; if(!next)return;
-    dock.hidden=false; shown=true; label.textContent=name==='game'?'對局音樂':'大廳音樂';
-    if(current===next){next.volume=actualVolume();next.play().catch(()=>{});return}
-    const old=current; current=next; fadeId++;
-    if(old){old.pause();old.currentTime=0;old.volume=0}
-    next.volume=actualVolume();
-    next.play().catch(()=>{label.textContent=(name==='game'?'對局音樂':'大廳音樂')+'（點擊♫播放）'});
+  const setLabel=name=>{label.textContent=name==='game'?'對局音樂':'大廳音樂'};
+  const setBgm=name=>{
+    const next=tracks[name];if(!next)return;
+    const old=current;current=next;started=true;setLabel(name);
+    if(old&&old!==next){old.pause();old.currentTime=0;old.volume=0}
+    next.loop=true;next.volume=actualVolume();
+    next.play().then(()=>setLabel(name)).catch(()=>{label.textContent=(name==='game'?'對局音樂':'大廳音樂')+'（點擊♫播放）'});
   };
   window.setSakuraBgm=setBgm;
-  const sync=()=>{if(!shown)return;setBgm(main.classList.contains('game')?'game':'lobby')};
+  const sync=()=>{if(started)setBgm(main.classList.contains('game')?'game':'lobby')};
   new MutationObserver(sync).observe(main,{attributes:true,attributeFilter:['class']});
-  let bgPaused=false, bgWasPlaying=false;
+  let bgPaused=false,bgWasPlaying=false;
   const pauseForBackground=()=>{if(!bgPaused)bgWasPlaying=!!current&&!current.paused;bgPaused=true;Object.values(tracks).forEach(a=>a.pause())};
   const resumeFromBackground=()=>{if(!bgPaused)return;bgPaused=false;if(bgWasPlaying&&current){current.volume=actualVolume();current.play().catch(()=>{label.textContent=(current===game?'對局音樂':'大廳音樂')+'（點擊♫播放）'})}bgWasPlaying=false};
   document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseForBackground();else resumeFromBackground()});
-  window.addEventListener('pagehide',pauseForBackground);
-  window.addEventListener('pageshow',resumeFromBackground);
-  document.addEventListener('freeze',pauseForBackground);
-  start.addEventListener('click',()=>setBgm('lobby'));
-  toggle.addEventListener('click',()=>{muted=!muted;toggle.textContent=muted?'♪':'♫';toggle.setAttribute('aria-pressed',String(!muted));toggle.setAttribute('aria-label',muted?'開啟背景音樂':'靜音背景音樂');try{localStorage.setItem('sakuraBgmMuted',muted?'1':'0')}catch{};if(current){current.volume=actualVolume();current.play().catch(()=>{})}});
+  window.addEventListener('pagehide',pauseForBackground);window.addEventListener('pageshow',resumeFromBackground);document.addEventListener('freeze',pauseForBackground);
+  toggle.textContent=muted?'♪':'♫';toggle.setAttribute('aria-pressed',String(!muted));toggle.setAttribute('aria-label',muted?'開啟背景音樂':'靜音背景音樂');
+  toggle.addEventListener('click',()=>{muted=!muted;toggle.textContent=muted?'♪':'♫';toggle.setAttribute('aria-pressed',String(!muted));toggle.setAttribute('aria-label',muted?'開啟背景音樂':'靜音背景音樂');try{localStorage.setItem('sakuraBgmMuted',muted?'1':'0')}catch{}if(current){current.volume=actualVolume();current.play().catch(()=>{})}});
   slider.addEventListener('input',()=>{volume=Number(slider.value);if(current)current.volume=actualVolume();try{localStorage.setItem('sakuraBgmVolume',String(volume))}catch{}});
 })();
 </script>
@@ -412,7 +407,7 @@ e.style.left=Math.random()*100+'%';e.style.animationDuration=(9+Math.random()*8)
 e.style.setProperty('--dx',(-80+Math.random()*160)+'px');e.style.setProperty('--r',(360+Math.random()*360)+'deg');
 e.style.transform='scale('+(.6+Math.random()*.8)+')';p.appendChild(e);}
 const t=document.getElementById('toast');let tm;
-document.querySelector('.menu .main').addEventListener('click',()=>m.classList.add('pick'));
+document.querySelector('.menu .main').addEventListener('click',()=>m.classList.add('pick'))
 document.getElementById('back').addEventListener('click',()=>m.classList.remove('pick'));
 document.querySelectorAll('.mode').forEach(c=>c.addEventListener('click',()=>{if(c.dataset.n=='單人對戰'){playMode='single';openSetup();return;}if(c.dataset.n=='本機同樂'){playMode='local';openSetup();return;}if(c.dataset.n=='新手教學'){playMode='single';openTut();return;}t.textContent='「'+c.dataset.n+'」尚未開放';t.classList.add('show');clearTimeout(tm);tm=setTimeout(()=>t.classList.remove('show'),1600);}));
 const P={1:['#f6ece3','#b9a58a','#7a6248','浪人'],2:['#fcf4e1','#d9bf7e','#9a7a2a','足輕'],3:['#eff1f5','#8fa3cc','#3d5a8c','武士'],4:['#f2eaf1','#a89bc7','#5a4a82','忍者'],5:['#fceae2','#d98f82','#a84a3c','侍衛'],6:['#fcf3e2','#d9b36a','#8a6420','大名'],7:['#f1eee0','#a5a784','#6b6b4a','軍師'],8:['#f9e7e7','#d99aae','#a04a68','公主']};
@@ -468,7 +463,7 @@ $('dchips').addEventListener('click',e=>{const b=e.target.closest('button');if(b
 document.addEventListener('keydown',e=>{if(!m.classList.contains('dex'))return;if(e.key=='ArrowRight'&&dk<7){dk++;dr();}if(e.key=='ArrowLeft'&&dk){dk--;dr();}});
 const sv=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},ld=(k,d)=>{try{const v=localStorage.getItem(k);return v===null?d:v}catch(e){return d}};
 let snd=ld('snd','1')=='1',ac;
-const beep=()=>{if(!snd)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime;o.type='sine';o.frequency.value=720;g.gain.setValueAtTime(.15,n);g.gain.exponentialRampToValueAtTime(.001,n+.12);o.connect(g);g.connect(ac.destination);o.start();o.stop(n+.12)}catch(e){}};
+const beep=()=>{if(!snd)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime;o.type='sine';o.frequency.value=720;g.gain.setValueAtTime(.18,n);g.gain.exponentialRampToValueAtTime(.001,n+.12);o.connect(g);g.connect(ac.destination);o.start();o.stop(n+.12)}catch(e){}};
 document.addEventListener('click',e=>{if(e.target.closest('button'))beep()});
 const sd=()=>$('sndT').setAttribute('aria-checked',snd);sd();
 $('sndT').addEventListener('click',()=>{snd=!snd;sv('snd',snd?'1':'0');sd();});
@@ -491,8 +486,8 @@ const CT=[0,5,2,2,2,2,1,1,1],SPD=/[?&]fast/.test(location.search)?.03:1.7,L=[],w
 const sh=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const AC=typeof window!='undefined'?(window.AudioContext||window.webkitAudioContext):null;
 function au(){if(!snd||!AC)return null;try{ac=ac||new AC();if(ac.state=='suspended')ac.resume();return ac}catch(e){return null}}
-function tn(f,d,o={}){const c=au();if(!c)return;const t0=c.currentTime+(o.at||0),os=c.createOscillator(),g=c.createGain();os.type=o.ty||'sine';os.frequency.setValueAtTime(f,t0);if(o.to)os.frequency.exponentialRampToValueAtTime(o.to,t0+d);g.gain.setValueAtTime(Math.min(.9,(o.g||.08)*1.7),t0);g.gain.exponentialRampToValueAtTime(.001,t0+d);os.connect(g);g.connect(c.destination);os.start(t0);os.stop(t0+d+.02);}
-function ns(d,o={}){const c=au();if(!c)return;const n=c.sampleRate*d|0,b=c.createBuffer(1,n,c.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=(Math.random()*2-1)*(1-i/n);const q=c.createBufferSource(),fl=c.createBiquadFilter(),g=c.createGain();q.buffer=b;fl.type='bandpass';fl.frequency.value=o.f||2500;g.gain.value=Math.min(.9,(o.g||.12)*1.7);q.connect(fl);fl.connect(g);g.connect(c.destination);q.start(c.currentTime+(o.at||0));}
+function tn(f,d,o={}){const c=au();if(!c)return;const t0=c.currentTime+(o.at||0),os=c.createOscillator(),g=c.createGain();os.type=o.ty||'sine';os.frequency.setValueAtTime(f,t0);if(o.to)os.frequency.exponentialRampToValueAtTime(o.to,t0+d);g.gain.setValueAtTime(Math.min(.9,(o.g||.08)*1.9),t0);g.gain.exponentialRampToValueAtTime(.001,t0+d);os.connect(g);g.connect(c.destination);os.start(t0);os.stop(t0+d+.02);}
+function ns(d,o={}){const c=au();if(!c)return;const n=c.sampleRate*d|0,b=c.createBuffer(1,n,c.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=(Math.random()*2-1)*(1-i/n);const q=c.createBufferSource(),fl=c.createBiquadFilter(),g=c.createGain();q.buffer=b;fl.type='bandpass';fl.frequency.value=o.f||2500;g.gain.value=Math.min(.9,(o.g||.12)*1.9);q.connect(fl);fl.connect(g);g.connect(c.destination);q.start(c.currentTime+(o.at||0));}
 const SX={tap:()=>{ns(.05,{f:1300,g:.14});tn(150,.07,{g:.12,ty:'triangle',to:90})},ui:()=>{tn(1047,.12,{g:.05});tn(1568,.16,{g:.035,at:.07})},deck:()=>{ns(.12,{f:2200,g:.12});tn(120,.09,{g:.1,ty:'triangle'})},draw:()=>ns(.14,{f:3000,g:.1}),play:()=>{ns(.06,{f:1800,g:.12});tn(190,.16,{g:.1,to:120})},ko:()=>{tn(420,.45,{ty:'triangle',g:.09,to:120});ns(.2,{f:600,g:.08})},shield:()=>{tn(880,.3,{g:.05});tn(1320,.3,{g:.04,at:.08})},turn:()=>{tn(660,.14,{g:.06});tn(880,.2,{g:.06,at:.12})},score:()=>[523,659,784].forEach((f,i)=>tn(f,.35,{g:.07,at:i*.11})),win:()=>[523,659,784,1047,1319].forEach((f,i)=>tn(f,.5,{g:.07,at:i*.14})),lose:()=>[392,330,262].forEach((f,i)=>tn(f,.45,{ty:'triangle',g:.07,at:i*.2})),pass:()=>tn(440,.25,{g:.05})};
 const sfx=n=>{try{SX[n]()}catch(e){}};
 const stg=()=>{try{return JSON.parse(ld('st','{"g":0,"w":0,"r":0}'))}catch(e){return{g:0,w:0,r:0}}};
@@ -587,7 +582,7 @@ if(fin.length){if(r)startGame();else{gid++;m.classList.remove('game');window.set
 round(my);}
 document.querySelectorAll('.menu button:not(.main):not(#rulesBtn):not(#dexBtn):not(#setBtn)').forEach(b=>b.addEventListener('click',()=>{t.textContent='「'+b.textContent+'」尚未開放';t.classList.add('show');clearTimeout(tm);tm=setTimeout(()=>t.classList.remove('show'),1600);}));
 Promise.all([Promise.race([document.fonts?document.fonts.ready:0,new Promise(r=>setTimeout(r,3000))]),new Promise(r=>setTimeout(r,700))]).then(()=>{const l=$('load');l.classList.add('off');setTimeout(()=>l.remove(),800)});
-s.addEventListener('click',()=>{s.classList.remove('on');m.classList.add('on');s.tabIndex=-1;});
+s.addEventListener('click',()=>{s.classList.remove('on');m.classList.add('on');s.tabIndex=-1;window.setSakuraBgm('lobby');});
 </script>
 </body>
 </html>

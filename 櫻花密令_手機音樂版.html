@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>櫻花密令</title>
+<meta name="claude:search" content="桌遊《櫻花密令》的遊戲起始畫面與主畫面。起始畫面是粉紫色晨霧山景，點擊後淡入櫻花庭園涼亭的主畫面。類似日式戰國風卡牌遊戲的開場。">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chiron+Sung+HK:wght@400;700;800&family=Yuji+Boku&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#4a2a45;--seal:#b3324a;--paper:#fff6f4}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:#e9d6df;overflow:hidden;touch-action:manipulation}
+body{font-family:"Chiron Sung HK","Noto Serif TC","Songti TC","PMingLiU",serif;color:var(--ink)}
+.screen{position:fixed;inset:0;background-size:cover;background-repeat:no-repeat;opacity:0;visibility:hidden;transition:opacity 1.2s ease,visibility 0s 1.2s;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+.screen.on{opacity:1;visibility:visible;transition:opacity 1.2s ease}
+#start{background-image:url("images/image-01.webp");background-position:72% center;cursor:pointer;border:0;width:100%;text-align:inherit;font:inherit;color:inherit}
+#main{background-image:url("images/image-02.webp");background-position:68% center}
+.wrap{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px}
+.title{writing-mode:vertical-rl;font-weight:800;font-size:clamp(3.2rem,13vmin,6.5rem);letter-spacing:.28em;margin:0;padding-left:.28em;text-shadow:0 2px 18px rgba(255,246,244,.9)}
+.seal{display:inline-block;background:var(--seal);color:var(--paper);font-size:1rem;font-weight:800;line-height:1;padding:.5em .35em;border-radius:3px;writing-mode:vertical-rl;letter-spacing:.2em}
+.wrap{flex-direction:row;gap:clamp(16px,4vmin,34px)}
+.title{font-size:clamp(2.2rem,11vmin,5.2rem);padding-left:0}
+.logo{height:clamp(84px,30vmin,170px);width:auto;filter:drop-shadow(0 2px 14px rgba(255,246,244,.9))}
+.bar{width:2px;height:min(58vmin,260px);background:var(--ink);opacity:.45}
+.menu{position:absolute;left:max(6%,env(safe-area-inset-left,0px));top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;width:min(250px,38vw)}
+.menu{gap:2px;width:min(230px,36vw)}
+.menu button{position:relative;font:inherit;font-size:1.1rem;font-weight:500;letter-spacing:.4em;text-align:left;color:var(--ink);background:none;border:0;border-bottom:1px solid rgba(74,42,69,.3);border-radius:0;padding:.85em .2em .85em 1.7em;cursor:pointer;text-shadow:0 0 12px rgba(255,246,244,.95),0 0 4px rgba(255,246,244,.9);transition:padding .25s,color .25s,border-color .25s}
+.menu button::before{content:"";position:absolute;left:.2em;top:50%;width:.7em;height:.9em;margin-top:-.45em;border-radius:80% 0 80% 0;background:var(--seal);opacity:0;transform:rotate(-20deg) translateX(-6px);transition:opacity .25s,transform .25s}
+.menu button:hover,.menu button:focus-visible{padding-left:2em;color:var(--seal);border-bottom-color:var(--seal)}
+.menu button:hover::before,.menu button:focus-visible::before,.menu button:active::before{opacity:1;transform:rotate(-20deg)}
+.menu button.main{font-size:1.4rem;font-weight:800;border-bottom:2px solid var(--seal);margin-bottom:8px}
+.menu button.main::before{opacity:1;transform:rotate(-20deg)}
+.menu{transition:opacity .4s}
+#main.pick .menu{opacity:0;pointer-events:none;visibility:hidden}
+#main.pick .cap{opacity:0}
+#modes{position:absolute;inset:0;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(14px,5vmin,28px);background:linear-gradient(rgba(255,246,244,.38),rgba(255,246,244,.12));opacity:0;visibility:hidden;transition:opacity .5s,visibility 0s .5s}
+#main.pick #modes{opacity:1;visibility:visible;transition:opacity .5s}
+.modes-h{margin:0;font-size:clamp(1.3rem,6vmin,1.8rem);font-weight:800;letter-spacing:.5em;padding-left:.5em;text-shadow:0 0 14px rgba(255,246,244,.95)}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(8px,2vw,18px);width:min(860px,88vw)}
+.mode{font:inherit;color:var(--ink);background:rgba(255,246,244,.8);border:1px solid rgba(74,42,69,.3);border-top:3px solid var(--seal);border-radius:2px;padding:clamp(12px,4vmin,24px) .5em;display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);transition:transform .25s,background .25s}
+.mode svg{width:clamp(30px,10vmin,42px);height:auto;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:color .25s}
+.mode b{font-size:clamp(.95rem,3.6vmin,1.15rem);letter-spacing:.3em;padding-left:.3em}
+.mode small{font-size:clamp(.68rem,2.5vmin,.78rem);line-height:1.5;opacity:.75;letter-spacing:.05em}
+.mode:hover,.mode:focus-visible{background:rgba(255,246,244,.96);transform:translateY(-4px);color:var(--seal)}
+.back{position:absolute;top:calc(18px + env(safe-area-inset-top,0px));left:max(22px,env(safe-area-inset-left,0px));font:inherit;font-size:1rem;letter-spacing:.35em;color:var(--ink);background:none;border:0;border-bottom:1px solid rgba(74,42,69,.35);padding:.3em .1em;cursor:pointer;text-shadow:0 0 12px rgba(255,246,244,.95)}
+.back:hover{color:var(--seal);border-bottom-color:var(--seal)}
+#main.rules .menu{opacity:0;pointer-events:none;visibility:hidden}
+#main.rules .cap{opacity:0}
+#rules{position:absolute;inset:0;display:flex;flex-direction:column;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0;visibility:hidden;transition:opacity .5s,visibility 0s .5s}
+#main.rules #rules{opacity:1;visibility:visible;transition:opacity .5s}
+.rh{display:flex;align-items:center;justify-content:space-between;height:46px;padding:0 18px;border-bottom:1px solid #d9bf7e;flex:none}
+.rlogo{font-weight:800;letter-spacing:.3em;color:var(--seal)}
+.rcount{font-size:1rem;letter-spacing:.15em}
+.pback{font:inherit;font-size:.9rem;letter-spacing:.2em;color:var(--ink);background:#fff;border:1.5px solid #c8a45a;border-radius:10px;padding:.3em 1em;cursor:pointer}
+.pback:hover{color:var(--seal)}
+.rp{position:relative;flex:1;min-height:0;margin:8px clamp(12px,8vw,120px);background:#fff;border:2px solid #c8a45a;border-radius:12px;box-shadow:0 6px 24px rgba(74,42,69,.12);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(4px,1.6vh,10px);padding:8px 18px;overflow:auto;text-align:center}
+.rp::before{content:"";position:absolute;inset:5px;border:1px solid rgba(200,164,90,.5);border-radius:8px;pointer-events:none}
+.rp.sw{animation:sw .35s ease}
+@keyframes sw{from{opacity:.2;transform:translateY(6px)}to{opacity:1;transform:none}}
+.rp h2{margin:0;font-size:clamp(1.2rem,5.4vh,1.7rem);font-weight:800;letter-spacing:.12em;color:var(--seal);display:flex;align-items:center;gap:.5em}
+.rp h2 em{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:1.5em;height:1.5em;border:2px solid var(--seal);border-radius:50%;font-size:.8em}
+.rg{margin:0;font-size:clamp(.95rem,4.2vh,1.2rem);font-weight:800}
+.ri{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:center;gap:clamp(8px,1.8vw,16px);margin:2px 0}
+.it{display:flex;flex-direction:column;align-items:center;gap:6px}
+.mc{position:relative;height:clamp(64px,21vh,100px);aspect-ratio:5/7;background:var(--b);border:2px solid var(--d);border-radius:8px;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 8px rgba(74,42,69,.14)}
+.mc b{writing-mode:vertical-rl;font-size:clamp(1.05rem,4.6vh,1.5rem);letter-spacing:.15em;color:var(--n)}
+.mc i{position:absolute;font-style:normal;font-weight:800;font-size:clamp(.75rem,3vh,1rem);color:var(--n)}
+.mc i:first-child{top:.2em;left:.4em}.mc i:last-child{bottom:.2em;right:.4em}
+.mc.back{background:repeating-linear-gradient(45deg,#fbe9ee,#fbe9ee 6px,#fff 6px,#fff 12px);border-color:#d99aae}
+.mc.back b{writing-mode:horizontal-tb;color:var(--seal)}
+.bd{font-size:.76rem;padding:.2em .9em;border-radius:99px;white-space:nowrap;background:#e6f2ea;color:#2f6b45;border:1px solid #bcd8c6}
+.bd.no{background:#fbe8e6;color:#a8322a;border-color:#efc3bd}
+.bd.in{background:#f5eef2;color:#6b4a60;border-color:#e3d3dc}
+.ar{align-self:center;color:#c8a45a;font-size:1.4rem;margin-top:-1.2em}
+.tk{height:clamp(64px,21vh,100px);aspect-ratio:1;border-radius:50%;border:2px solid #d99aae;background:radial-gradient(#fff,#fbe9ee);display:flex;align-items:center;justify-content:center;color:var(--seal);font-weight:800;font-size:clamp(1.6rem,8vh,2.6rem)}
+.rx p{margin:0;font-size:clamp(.82rem,3.4vh,.98rem);line-height:1.65}
+.rx p.g{color:#6b5b66}
+.rf{display:flex;align-items:center;justify-content:space-between;gap:12px;height:54px;padding:0 clamp(20px,12vw,160px);flex:none}
+.rf button{font:inherit;font-size:1rem;letter-spacing:.3em;padding:.5em 1.8em;border-radius:12px;border:1.5px solid #d9c9a0;background:#faf6ee;color:var(--ink);cursor:pointer}
+.rf button.nx{background:var(--seal);border-color:var(--seal);color:#fff}
+.rf button:disabled{opacity:.4;cursor:default}
+.dots{display:flex;gap:7px}.dots span{width:7px;height:7px;border-radius:50%;background:#d9cdd4}.dots span.on{background:var(--seal)}
+@media (prefers-reduced-motion:reduce){.rp.sw{animation:none}}
+#main.dex .menu{opacity:0;pointer-events:none;visibility:hidden}
+#main.dex .cap{opacity:0}
+#dex{position:absolute;inset:0;display:flex;flex-direction:column;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0;visibility:hidden;transition:opacity .5s,visibility 0s .5s}
+#main.dex #dex{opacity:1;visibility:visible;transition:opacity .5s}
+.dx{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:clamp(18px,4vw,48px);padding:8px clamp(12px,6vw,80px)}
+.dx.sw{animation:sw .35s ease}
+.dcard{container-type:inline-size;position:relative;flex:none;height:min(calc(100dvh - 140px),440px);aspect-ratio:5/7;background:var(--b);border:2px solid var(--d);border-radius:6cqw;overflow:hidden;box-shadow:0 8px 22px rgba(74,42,69,.18)}
+.dcard::before{content:"";position:absolute;inset:2.6cqw;border:1px solid var(--d);opacity:.5;border-radius:4cqw;pointer-events:none}
+.dn{position:absolute;top:5cqw;left:7cqw;font-size:14cqw;font-weight:800;line-height:1;color:var(--n);z-index:2}
+.dc{position:absolute;top:6cqw;right:7cqw;font-size:5.4cqw;font-weight:800;padding:1.2cqw 3.4cqw;border-radius:9cqw;background:rgba(255,255,255,.6);color:var(--n);z-index:2}
+.da{position:absolute;left:0;top:11cqw;width:100%;display:block;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 10%,#000 80%,transparent),linear-gradient(to right,transparent,#000 10%,#000 90%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,transparent,#000 10%,#000 80%,transparent),linear-gradient(to right,transparent,#000 10%,#000 90%,transparent);mask-composite:intersect}
+.dnm{position:absolute;left:0;right:0;top:86cqw;text-align:center;font-size:13cqw;font-weight:800;letter-spacing:.25em;padding-left:.25em;color:#3b2f35}
+.di{flex:1;max-width:440px;min-width:0;max-height:100%;overflow:auto;text-align:left}
+.di h3{margin:0;font-size:clamp(1.5rem,7vh,2.2rem);letter-spacing:.2em;color:var(--seal);display:flex;align-items:center;gap:.4em}
+.di h3 em{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:1.4em;height:1.4em;border:2px solid var(--seal);border-radius:50%;font-size:.6em;letter-spacing:0}
+.di .st{font-size:.85rem;color:#8a7684;margin:2px 0 6px;letter-spacing:.1em}
+.di dt{font-weight:700;color:var(--seal);font-size:.85rem;letter-spacing:.25em;margin-top:clamp(4px,1.6vh,10px);padding-bottom:2px;border-bottom:1px solid #eadfe6}
+.di dd{margin:3px 0 0;line-height:1.65;font-size:clamp(.82rem,3.4vh,.98rem);color:#3b2f35}
+.rf .chips{display:flex;gap:6px}
+.rf .chips button{width:2em;height:2em;padding:0;border-radius:50%;letter-spacing:0;font-size:.9rem}
+.rf .chips button.on{background:var(--seal);border-color:var(--seal);color:#fff}
+@media (prefers-reduced-motion:reduce){.dx.sw{animation:none}}
+.ver{position:absolute;left:0;right:0;bottom:calc(8px + env(safe-area-inset-bottom,0px));text-align:center;font-size:.72rem;letter-spacing:.2em;color:var(--ink);opacity:.75;text-shadow:0 0 10px rgba(255,246,244,.95);pointer-events:none}
+.title,.cap,.tap,.menu button,.modes-h,.mode b,.rlogo,.rcount,.rp h2,.rg,.di h3,.dnm,.back,.pback,.rf button,.mc b,.di dt{font-family:"Yuji Boku","Chiron Sung HK","Noto Serif TC",serif;font-synthesis:none}
+#main.set .menu,#main.setup .menu,#main.game .menu{opacity:0;pointer-events:none;visibility:hidden}
+#main.set .cap,#main.setup .cap,#main.game .cap,#main.online .cap{opacity:0}
+#set,#setup,#game,#online{position:absolute;inset:0;display:flex;flex-direction:column;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0;visibility:hidden;transition:opacity .5s,visibility 0s .5s}
+#main.set #set,#main.setup #setup,#main.game #game,#main.online #online{opacity:1;visibility:visible;transition:opacity .5s}
+.sr{display:flex;align-items:center;justify-content:space-between;gap:16px;width:min(560px,100%);padding:clamp(6px,2vh,12px) 4px;border-bottom:1px solid #eee3ea;text-align:left}
+.sr label{font-family:"Yuji Boku","Chiron Sung HK","Noto Serif TC",serif;font-size:1.1rem;letter-spacing:.2em}
+.sr small{display:block;font-family:"Chiron Sung HK","Noto Serif TC",serif;font-size:.78rem;color:#8a7684;letter-spacing:.05em;margin-top:2px}
+.seg,.stp{display:flex;align-items:center;gap:6px}
+.seg button,.stp button{font:inherit;font-size:.95rem;padding:.4em 1em;border-radius:8px;border:1.5px solid #d9c9a0;background:#faf6ee;color:var(--ink);cursor:pointer}
+.seg button.on{background:var(--seal);border-color:var(--seal);color:#fff}
+.seg button:disabled{opacity:.4;cursor:default}
+.stp{gap:10px}.stp button{width:2.3em;padding:.3em 0;font-size:1.1rem}
+.stp b{min-width:2ch;text-align:center;font-size:1.7rem;color:var(--seal);font-family:"Yuji Boku","Chiron Sung HK",serif}
+.tg{font-size:1rem;width:3.2em;height:1.8em;border-radius:99px;border:1.5px solid #d9c9a0;background:#e9e1e5;position:relative;cursor:pointer;padding:0;transition:background .2s}
+.tg::after{content:"";position:absolute;top:.15em;left:.15em;width:1.2em;height:1.2em;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
+.tg[aria-checked="true"]{background:var(--seal);border-color:var(--seal)}
+.tg[aria-checked="true"]::after{transform:translateX(1.4em)}
+#game{background:url("images/image-03.webp") center 62%/cover no-repeat;-webkit-backdrop-filter:none;backdrop-filter:none}
+#game .rh{border-bottom-color:rgba(255,246,244,.4)}
+#game .rlogo,#game .rcount{color:#fff6f4;text-shadow:0 1px 8px rgba(40,20,40,.45)}
+#game .pback{background:rgba(255,255,255,.88)}
+#game .rp{flex:none;margin:auto;padding:18px 40px;max-width:min(560px,86vw);background:rgba(255,255,255,.9)}
+#game .rh{height:40px}
+.gt{display:flex;justify-content:center;gap:10px;padding:6px 10px 0;flex:none}
+.op,.me{background:rgba(255,255,255,.9);border:1.5px solid #e3d3dc;border-radius:10px;padding:4px 10px;min-width:104px;text-align:center}
+.op.cu,.me.cu{border-color:var(--seal);box-shadow:0 0 0 3px rgba(179,50,74,.25)}
+.op.out{opacity:.55}
+.pn{font-size:.82rem;font-weight:700;display:flex;gap:8px;justify-content:center;align-items:center}.pn span{color:var(--seal);font-weight:400}
+.oc{display:flex;justify-content:center;margin:3px 0}
+.od{display:flex;gap:3px;justify-content:center;flex-wrap:wrap;min-height:1.1em}
+.od i{font-style:normal;font-size:.68rem;background:#f5eef2;border-radius:4px;padding:0 .4em;color:#6b4a60}
+.op em,.me em{font-style:normal;font-size:.68rem;padding:0 .6em;border-radius:99px;background:#e6f2ea;color:#2f6b45;display:inline-block}
+em.x{background:#fbe8e6!important;color:#a8322a!important}
+.gm{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:18px}
+.dkp{display:flex;flex-direction:column;align-items:center;gap:4px;color:#fff6f4;font-size:.75rem;text-shadow:0 1px 6px rgba(40,20,40,.7)}
+.msg{background:rgba(255,255,255,.92);border-radius:8px;padding:.5em 1.2em;width:min(380px,52vw);text-align:center;font-size:.92rem;min-height:1.5em}
+.gb{display:flex;align-items:flex-end;justify-content:center;gap:clamp(10px,3vw,28px);padding:0 12px 8px;flex:none}
+.gh{display:flex;gap:10px}
+.hc{transition:transform .2s}.hc.pk:not(.dis){cursor:pointer}.hc.pk:not(.dis):hover{transform:translateY(-8px)}.hc.dis{opacity:.4}
+.mc.sm{height:clamp(38px,10vh,54px)}.mc.sm i{display:none}.mc.sm b{font-size:.8rem}
+.mc.lg{height:clamp(84px,25vh,124px)}
+#gp{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(40,20,40,.35);z-index:5}#gp.on{display:flex}
+.gpb{background:#fff;border:2px solid #c8a45a;border-radius:12px;padding:14px 26px;text-align:center;max-width:min(580px,92vw);max-height:92%;overflow:auto}
+.gpb h3{margin:0 0 4px;font-family:"Yuji Boku","Chiron Sung HK",serif;color:var(--seal);letter-spacing:.15em;font-weight:400;font-size:1.25rem}
+.gs{margin:6px 0 10px;line-height:1.7;font-size:.95rem;display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap}
+.go{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.go button{font:inherit;padding:.5em 1.2em;border-radius:10px;border:1.5px solid #d9c9a0;background:#faf6ee;color:var(--ink);cursor:pointer}
+.go button:hover{background:var(--seal);color:#fff;border-color:var(--seal)}
+.spot{height:clamp(52px,14vh,76px);aspect-ratio:5/7;border:1.5px dashed rgba(255,246,244,.55);border-radius:8px}
+.mc.pp{height:100%;width:100%}
+.fly{position:fixed;z-index:6;pointer-events:none;filter:drop-shadow(0 6px 10px rgba(40,20,40,.35))}
+.fly .mc{width:100%;height:100%}
+.hc.hide{visibility:hidden}
+.hc.pop .mc{animation:pop .35s ease}
+@keyframes pop{0%{transform:scale(.8)}60%{transform:scale(1.1)}100%{transform:none}}
+.op.ko{animation:ko .6s ease}
+@keyframes ko{0%,100%{transform:none}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+@media (prefers-reduced-motion:reduce){.op.ko,.hc.pop .mc{animation:none}}
+.mc.back{background:url("images/image-12.svg") center/60% no-repeat,url("images/image-13.svg") 0 0/auto,#fffaf6;border-color:#c8a45a}
+.mc.back::before{content:"";position:absolute;inset:3px;border:1px solid #c8a45a;border-radius:5px;opacity:.75;pointer-events:none}
+.mc.back b{display:none}
+.mc.back.sm::before{inset:2px}
+.mc.lg{height:clamp(124px,40vh,200px)}
+.mc.md{height:clamp(66px,20vh,96px)}
+.mc.sm{height:clamp(56px,17vh,84px)}
+.spot{height:clamp(66px,20vh,96px)}
+.dkp{position:relative}
+.dkp span{position:absolute;bottom:4px;left:50%;transform:translateX(-50%);white-space:nowrap;background:rgba(58,32,56,.85);color:#fff6f4;padding:0 .8em;border-radius:99px;font-size:.7rem;text-shadow:none}
+.mc.fc{overflow:hidden;container-type:inline-size;border-radius:10px;background:var(--b)}
+.mc.fc::after{content:"";position:absolute;inset:2.4cqw;border:1px solid var(--d);opacity:.5;border-radius:6px;pointer-events:none}
+.fc .fn{position:absolute;top:3cqw;left:7cqw;font-size:15cqw;font-weight:800;line-height:1;color:var(--n);z-index:2;font-family:"Yuji Boku","Chiron Sung HK",serif}
+.fc .fa{position:absolute;left:0;top:8cqw;width:100%;height:96cqw;background-size:cover;background-position:center;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 9%,#000 76%,transparent);mask-image:linear-gradient(to bottom,transparent,#000 9%,#000 76%,transparent)}
+.fc .fm{position:absolute;left:0;right:0;top:102cqw;text-align:center;font-size:14cqw;letter-spacing:.2em;padding-left:.2em;color:#3b2f35;font-family:"Yuji Boku","Chiron Sung HK",serif;z-index:2}
+#game .rh{display:none}
+.gtop{position:absolute;top:calc(6px + env(safe-area-inset-top,0px));left:10px;right:10px;display:flex;justify-content:space-between;align-items:center;z-index:3;pointer-events:none}
+.gtop>*{pointer-events:auto}
+#gc{background:rgba(255,255,255,.88);border-radius:99px;padding:.15em .9em;font-size:.75rem;letter-spacing:.08em}
+.gtop .pback{padding:.2em .9em;font-size:.8rem}
+.gt{padding:6px 96px 0}
+.msg{text-align:left;width:min(380px,42vw);display:flex;flex-direction:column;gap:3px;justify-content:center;min-height:5em}
+.msg .old{opacity:.5;font-size:.82rem}
+.hc{cursor:pointer}
+
+.dkp.pk{cursor:pointer;animation:glow 1.1s ease-in-out infinite}
+@keyframes glow{0%,100%{filter:drop-shadow(0 0 2px #ffd98a)}50%{filter:drop-shadow(0 0 14px #ffd98a)}}
+.ci{align-self:center;width:min(230px,30vw);background:rgba(255,255,255,.95);border:2px solid #c8a45a;border-radius:10px;padding:8px 12px;text-align:left;font-size:.82rem;line-height:1.55}
+.ci.empty{visibility:hidden}
+.ci h4{margin:0 0 2px;font-family:"Yuji Boku","Chiron Sung HK",serif;color:var(--seal);font-weight:400;font-size:1.15rem;letter-spacing:.1em}
+.ci p{margin:0}.ci small{display:block;margin-top:5px;color:#8a7684}
+@media (prefers-reduced-motion:reduce){.dkp.pk{animation:none}}
+#gq{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(40,20,40,.45);z-index:8}#gq.on{display:flex}
+#load{position:fixed;inset:0;z-index:50;background:#fff6f4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .7s}
+#load.off{opacity:0;pointer-events:none}
+#load svg{width:72px;height:72px;animation:spin 3s linear infinite}
+#load p{margin:0;letter-spacing:.4em;color:var(--ink);padding-left:.4em}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){#load svg{animation:none}}
+@media (max-height:340px){
+.mc.lg{height:clamp(100px,36vh,140px)}.mc.sm{height:clamp(42px,13vh,58px)}.mc.md,.spot{height:clamp(52px,17vh,68px)}
+.gt{padding:4px 88px 0;gap:5px}.op,.me{padding:2px 5px;min-width:78px}.pn{font-size:.7rem}.od i{font-size:.6rem}
+.msg{font-size:.78rem;min-height:3.4em;width:min(320px,46vw)}.msg .old:first-child{display:none}
+.ci{font-size:.7rem;padding:5px 8px;width:min(190px,32vw)}.ci h4{font-size:.95rem}.ci small{display:none}
+#gc{font-size:.62rem;padding:.1em .6em}
+}
+.oc{gap:3px}.mc.hid{visibility:hidden}
+.deal-hidden{visibility:hidden}
+.mc.xl{height:clamp(72px,28vh,132px)}
+#rs{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(40,20,40,.86);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);z-index:7;overflow:hidden}
+#rs.on{display:flex;animation:rsin .4s ease}
+@keyframes rsin{from{opacity:0}to{opacity:1}}
+.rsb{display:flex;flex-direction:column;align-items:center;gap:clamp(4px,1.2vh,8px);max-width:96vw;position:relative;z-index:2}
+.rst{margin:0;color:#fff6f4;font-family:"Yuji Boku","Chiron Sung HK",serif;font-weight:400;letter-spacing:.35em;padding-left:.35em;font-size:clamp(1.05rem,4.5vh,1.4rem);text-shadow:0 2px 10px rgba(0,0,0,.4)}
+.rsr{display:flex;gap:clamp(10px,3vw,28px);justify-content:center;align-items:flex-end;margin-top:clamp(22px,6vh,34px)}
+.rsp{display:flex;flex-direction:column;align-items:center;position:relative;perspective:800px}
+.cw{transition:transform .6s cubic-bezier(.2,.8,.3,1),filter .6s,opacity .6s}
+.rsp.win .cw{transform:translateY(-8px) scale(1.1);filter:drop-shadow(0 0 16px #ffd98a)}
+.rsp.dim .cw{opacity:.5;filter:grayscale(.5)}
+.fl{position:relative;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,.7,.3,1)}
+.fl.on{transform:rotateY(180deg)}
+.ff{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.ff.b{position:absolute;inset:0;transform:rotateY(180deg)}
+.ff.b .mc{height:100%;width:100%}
+.rn{color:#fff6f4;font-size:.85rem;margin-top:6px;text-shadow:0 1px 6px rgba(0,0,0,.5);display:flex;gap:6px;align-items:center}
+.rn em{font-style:normal;font-size:.65rem;padding:0 .6em;border-radius:99px;background:#fbe8e6;color:#a8322a}
+.tk2{display:flex;gap:3px;flex-wrap:wrap;justify-content:center;max-width:120px;margin-top:3px}
+.tk2 i{width:9px;height:9px;border-radius:50%;border:1.5px solid rgba(255,214,226,.8)}
+.tk2 i.f{background:#f4a9be;border-color:#f4a9be}
+.tk2 i.n{animation:tpop .7s ease}
+@keyframes tpop{0%{transform:scale(.3)}50%{transform:scale(2.2)}100%{transform:scale(1)}}
+.rtk{position:absolute;top:-30px;left:50%;width:38px;height:38px;margin-left:-19px;opacity:0;pointer-events:none;z-index:3}
+.rtk.go{animation:tokup 1.3s ease forwards}
+@keyframes tokup{0%{opacity:0;transform:translateY(24px) scale(.3) rotate(-90deg)}35%{opacity:1;transform:translateY(-22px) scale(1.5) rotate(0)}100%{opacity:0;transform:translateY(-34px) scale(1)}}
+.rsm{text-align:center;min-height:2.6em;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.rsm b{font-family:"Yuji Boku","Chiron Sung HK",serif;font-weight:400;color:#fff6f4;font-size:clamp(1.2rem,5.5vh,1.8rem);letter-spacing:.2em;text-shadow:0 2px 12px rgba(0,0,0,.45);animation:rsin .5s ease}
+.rsm small{color:#f1e3ea;font-size:.8rem;margin-top:2px}
+#rsg{opacity:0;transition:opacity .5s}#rsg.show{opacity:1}
+.cf{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.cf i{position:absolute;top:-20px;width:11px;height:14px;border-radius:80% 0 80% 0;background:#f4a9be;animation:cfall linear forwards}
+@keyframes cfall{to{transform:translate(var(--dx),115vh) rotate(540deg)}}
+@media (prefers-reduced-motion:reduce){.fl,.cw{transition:none}.rtk.go,.tk2 i.n,.cf{animation:none}.cf{display:none}}
+.fly .ff{position:absolute;inset:0}.fly .ff .mc{width:100%;height:100%}
+#bn{position:absolute;left:0;right:0;top:34%;text-align:center;font-family:"Yuji Boku","Chiron Sung HK",serif;font-size:clamp(1.8rem,9vh,3rem);color:#fff6f4;letter-spacing:.3em;text-shadow:0 3px 18px rgba(40,20,40,.85);opacity:0;pointer-events:none;z-index:4}
+#bn.on{animation:bn 1.7s ease forwards}
+@keyframes bn{0%{opacity:0;transform:scale(1.5);letter-spacing:.7em}25%{opacity:1;transform:scale(1);letter-spacing:.3em}75%{opacity:1}100%{opacity:0;transform:translateY(-12px)}}
+.spot.has{border-color:transparent;box-shadow:0 0 20px rgba(255,217,138,.65)}
+.op.sh,.me.sh{box-shadow:0 0 0 2px #8ec5ff,0 0 14px rgba(142,197,255,.75)}
+.op.cu,.me.cu{animation:cup 1.6s ease-in-out infinite}
+@keyframes cup{0%,100%{box-shadow:0 0 0 3px rgba(179,50,74,.25)}50%{box-shadow:0 0 0 5px rgba(179,50,74,.5),0 0 16px rgba(179,50,74,.35)}}
+.op.ko em.x,.me.ko em.x{animation:stamp .55s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes stamp{0%{transform:scale(2.6) rotate(-14deg);opacity:0}100%{transform:scale(1) rotate(-6deg);opacity:1}}
+.gb .hc.sel,.gb .hc.sel:hover{transform:translateY(-14px);filter:drop-shadow(0 0 8px #e6c77a);animation:selup .2s ease}
+@keyframes selup{from{transform:none}}
+.pub{font-size:.62rem;color:#fff6f4;margin-top:2px;white-space:nowrap;text-shadow:0 1px 4px rgba(40,20,40,.7)}
+.pub i{font-style:normal;background:rgba(255,246,244,.88);color:#6b4a60;border-radius:3px;padding:0 .3em;margin-left:2px;text-shadow:none}
+@media (prefers-reduced-motion:reduce){.op.cu,.me.cu,.op.ko em.x,.me.ko em.x,.gb .hc.sel{animation:none}#bn.on{animation:none;opacity:1}}
+.toast{position:absolute;left:50%;bottom:calc(8% + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:rgba(58,32,56,.92);color:var(--paper);padding:.6em 1.4em;border-radius:4px;font-size:.95rem;letter-spacing:.15em;opacity:0;pointer-events:none;transition:opacity .3s}
+.toast.show{opacity:1}
+.tap{position:absolute;left:0;right:0;bottom:calc(9% + env(safe-area-inset-bottom,0px));text-align:center;font-size:1.05rem;letter-spacing:.35em;text-shadow:0 1px 10px rgba(255,246,244,.95);animation:breathe 2.8s ease-in-out infinite}
+@keyframes breathe{0%,100%{opacity:.35}50%{opacity:1}}
+.cap{position:absolute;top:calc(20px + env(safe-area-inset-top,0px));left:22px;font-weight:800;font-size:1.25rem;letter-spacing:.3em;text-shadow:0 1px 10px rgba(255,246,244,.95)}
+.petal{position:absolute;top:-24px;width:12px;height:16px;border-radius:80% 0 80% 0;background:#f4a9be;opacity:.8;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(var(--dx),110vh) rotate(var(--r))}}
+button:focus-visible{outline:3px solid var(--seal);outline-offset:-6px}
+.rotate{position:fixed;inset:0;z-index:9;display:none;flex-direction:column;align-items:center;justify-content:center;gap:26px;background:#3a2038;color:var(--paper);text-align:center;padding:24px}
+.rotate svg{width:84px;height:84px}
+.rotate p{margin:0;font-size:1.25rem;font-weight:800;letter-spacing:.2em}
+.rotate small{font-size:.9rem;opacity:.8;letter-spacing:.12em}
+@media (orientation:portrait){.rotate{display:flex}}
+@media (orientation:portrait) and (prefers-reduced-motion:no-preference){.rotate svg{animation:turn 2.6s ease-in-out infinite}}
+@keyframes turn{0%,20%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}
+@media (prefers-reduced-motion:reduce){.petal{display:none}.tap{animation:none}.screen,.screen.on{transition:none}}
+</style>
+</head>
+<body>
+<div id="load"><svg viewBox="-50 -50 100 100" aria-hidden="true"><circle r="46" fill="none" stroke="#c8a45a" stroke-width="2"/><g fill="#b3324a"><path id="lp" d="M0 -4C-13 -12 -13 -32 -5 -38L0 -33L5 -38C13 -32 13 -12 0 -4Z"/><use href="#lp" transform="rotate(72)"/><use href="#lp" transform="rotate(144)"/><use href="#lp" transform="rotate(216)"/><use href="#lp" transform="rotate(288)"/></g><circle r="3" fill="#fff6f4"/></svg><p>載入中</p></div>
+<button id="start" class="screen on" aria-label="點擊畫面開始">
+  <div class="wrap">
+    <svg class="logo" viewBox="-50 -50 100 100" aria-hidden="true"><circle r="46" fill="none" stroke="#4a2a45" stroke-width="1.5" opacity=".6"/><g fill="#b3324a"><path id="pt" d="M0 -4C-13 -12 -13 -32 -5 -38L0 -33L5 -38C13 -32 13 -12 0 -4Z"/><use href="#pt" transform="rotate(72)"/><use href="#pt" transform="rotate(144)"/><use href="#pt" transform="rotate(216)"/><use href="#pt" transform="rotate(288)"/></g><circle r="3" fill="#fff6f4"/></svg>
+    <span class="bar"></span>
+    <h1 class="title">櫻花密令</h1>
+  </div>
+  <div class="tap">點擊畫面開始</div>
+</button>
+<main id="main" class="screen">
+  <div class="cap">櫻花密令</div>
+  <div id="petals"></div>
+  <nav class="menu">
+    <button class="main">開始遊戲</button>
+    <button id="rulesBtn" hidden></button>
+    <button id="dexBtn">角色圖鑑</button>
+    <button id="setBtn">設定</button>
+  </nav>
+  <div class="ver">櫻花密令　版本 0.1.0　2026.12.08</div>
+  <section id="modes" aria-label="選擇遊戲模式">
+    <button class="back" id="back">返回</button>
+    <h2 class="modes-h">選擇遊戲模式</h2>
+    <div class="cards">
+      <button class="mode" data-n="單人對戰"><svg viewBox="0 0 48 48"><circle cx="24" cy="17" r="7"/><path d="M10 40c1-9 7-13 14-13s13 4 14 13"/></svg><b>單人對戰</b><small>對上電腦<br>可選 2～4 人桌</small></button>
+      <button class="mode" data-n="本機同樂"><svg viewBox="0 0 48 48"><circle cx="16" cy="18" r="5.5"/><circle cx="33" cy="18" r="5.5"/><path d="M5 38c1-7 5-10 11-10s10 3 11 10M24 38c1-7 5-10 9-10s9 3 10 10"/></svg><b>本機同樂</b><small>同一台裝置<br>輪流傳遞</small></button>
+      <button class="mode" data-n="線上對戰"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="16"/><ellipse cx="24" cy="24" rx="7" ry="16"/><path d="M8 24h32"/></svg><b>線上對戰</b><small>建立房間<br>邀請朋友</small></button>
+      <button class="mode" data-n="新手教學"><svg viewBox="0 0 48 48"><path d="M10 10h22a6 6 0 0 1 6 6v22H16a6 6 0 0 1-6-6Z"/><path d="M17 20h14M17 27h10"/></svg><b>新手教學</b><small>逐步認識<br>8 位角色</small></button>
+    </div>
+  </section>
+  <section id="rules" aria-label="規則說明">
+    <header class="rh"><span class="rlogo">櫻花密令</span><span class="rcount" id="rc"></span><button class="pback" id="rback">離開</button></header>
+    <div class="rp" id="rp"><h2 id="rt"></h2><p class="rg" id="rg"></p><div class="ri" id="ri"></div><div class="rx" id="rx"></div></div>
+    <footer class="rf"><button id="rprev">上一頁</button><div class="dots" id="rd"></div><button id="rnext" class="nx">下一頁</button></footer>
+  </section>
+  <section id="dex" aria-label="角色圖鑑">
+    <header class="rh"><span class="rlogo">櫻花密令</span><span class="rcount" id="dc2"></span><button class="pback" id="dback">離開</button></header>
+    <div class="dx" id="dx"></div>
+    <footer class="rf"><button id="dprev">上一位</button><div class="chips" id="dchips"></div><button id="dnext" class="nx">下一位</button></footer>
+  </section>
+  <section id="online" aria-label="線上對戰">
+    <header class="rh"><span class="rlogo">櫻花密令</span><span class="rcount">線上對戰</span><button class="pback" id="onlineBack">返回</button></header>
+    <div class="rp online-panel">
+      <div id="onlineEntry">
+        <label>玩家名稱<input id="onlineName" maxlength="16" autocomplete="nickname" placeholder="玩家"></label>
+        <div class="online-actions"><button id="onlineCreate">建立房間</button></div>
+        <label>輸入四碼房號<input id="onlineCode" maxlength="4" autocomplete="off" inputmode="text" placeholder="AB7K"></label>
+        <div class="online-actions"><button id="onlineJoin">加入房間</button></div>
+      </div>
+      <div id="onlineRoom" hidden></div>
+      <p id="onlineStatus" role="status" aria-live="polite">房主建立房間後，分享房號給其他玩家。</p>
+    </div>
+  </section>
+  <section id="set" aria-label="設定">
+    <header class="rh"><span class="rlogo">櫻花密令</span><span class="rcount">設定</span><button class="pback" id="setback">離開</button></header>
+    <div class="rp">
+      <div class="sr music-setting"><label>背景音樂<small id="musicLabel">大廳音樂</small></label><div id="musicDock" class="music-dock" aria-label="背景音樂控制"><button id="musicToggle" type="button" aria-pressed="true" aria-label="靜音背景音樂">♫</button><input id="musicVolume" type="range" min="0" max="1" step="0.01" value="0.30" aria-label="背景音樂音量"><output id="musicVolumeValue" for="musicVolume">30%</output></div></div>
+      <div class="sr"><label>音效<small>點擊按鈕時的提示音</small></label><button class="tg" id="sndT" role="switch" aria-checked="true" aria-label="音效"></button></div>
+      <div class="sr"><label>戰績<small id="stt"></small></label><div class="seg"><button id="stclr">清除</button></div></div>
+      <div class="sr"><label>語言<small>其他語言準備中</small></label><div class="seg"><button class="on">繁體中文</button><button disabled>日本語</button><button disabled>English</button></div></div>
+    </div>
+  </section>
+  <section id="setup" aria-label="對局設定">
+    <header class="rh"><span class="rlogo">櫻花密令</span><span class="rcount">對局設定</span><button class="pback" id="setupback">返回</button></header>
+    <div class="rp">
+      <div class="sr"><label>人數<small id="nhint">你與電腦對手</small></label><div class="seg" id="np"><button data-n="2" class="on">2 人</button><button data-n="3">3 人</button><button data-n="4">4 人</button></div></div>
+      <div class="sr"><label>獲勝所需信物<small id="wtn"></small></label><div class="stp"><button id="wm" aria-label="減少">−</button><b id="wt">7</b><button id="wp" aria-label="增加">＋</button></div></div>
+    </div>
+    <footer class="rf" style="justify-content:center"><button class="nx" id="go">開戰</button></footer>
+  </section>
+  <section id="game" aria-label="對局">
+    <div class="gtop"><span id="gc"></span><div class="gactions"><button class="pback" id="gameSetBtn" aria-label="開啟設定">設定</button><button class="pback" id="gameback">離開</button></div></div>
+    <div class="gt" id="gt"></div>
+    <div class="gm"><div class="dkp" id="dkp"></div><div class="spot" id="spot"></div><div class="msg" id="msg"></div></div>
+    <div class="gb" id="gb"></div>
+    <div id="gp"></div>
+    <div id="bn"></div>
+    <div id="rs"></div>
+    <div id="gq"></div>
+  </section>
+  <div class="toast" id="toast" role="status"></div>
+</main>
+<div class="rotate" role="alert">
+  <svg viewBox="0 0 64 64" fill="none" stroke="#fff6f4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="20" y="6" width="24" height="52" rx="5"/><path d="M29 51h6"/></svg>
+  <p>請將畫面轉為橫向</p>
+  <small>橫向才能開始遊戲</small>
+</div>
+
+<audio id="lobbyBgm" class="bgm-audio" src="assets/Petals_on_the_Water.mp3" loop preload="none" playsinline hidden aria-hidden="true"></audio>
+<audio id="gameBgm" class="bgm-audio" src="assets/Cherry_Blossom_Gambit.mp3" loop preload="none" playsinline hidden aria-hidden="true"></audio>
+<style>
+.bgm-audio{display:none!important;width:0;height:0}
+.music-dock button{width:48px;height:48px;flex:0 0 48px;border:1.5px solid #c8a45a;border-radius:12px;background:#fff;color:var(--ink);font-size:22px;touch-action:manipulation}
+#main.set #set{z-index:20}
+.music-setting{align-items:flex-start;flex-direction:column;gap:8px}
+.music-dock{display:flex;align-items:center;gap:10px;width:100%;min-height:48px}
+.music-dock input{flex:1;min-width:0;width:auto;height:48px;margin:0;accent-color:#b3324a;touch-action:pan-x}
+.music-dock output{min-width:42px;text-align:right;font:600 .9rem/1.2 inherit;color:var(--ink)}
+.gactions{display:flex;align-items:center;gap:8px}
+#game .gtop .pback{min-width:76px;min-height:48px;padding:8px 14px;font-size:1rem;letter-spacing:.08em;touch-action:manipulation}
+#game button{min-height:48px;touch-action:manipulation}
+#game .go{gap:10px}
+#game .go button{min-width:88px;min-height:52px;padding:10px 18px;font-size:1rem}
+.hc{min-height:48px}
+@media(max-width:600px){.music-setting{align-items:flex-start}.music-dock{gap:8px}.gactions{gap:6px}#game .gtop .pback{min-width:72px;padding-inline:10px}}
+
+#main.online .menu{opacity:0;pointer-events:none;visibility:hidden}
+#main.online #online{z-index:10}
+.online-panel{overflow:auto;gap:clamp(8px,2vh,16px)}
+#onlineEntry{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px 14px;width:min(520px,100%);text-align:left}
+#onlineEntry label{display:flex;align-items:center;justify-content:space-between;gap:10px;font-family:"Yuji Boku","Chiron Sung HK",serif;font-size:1rem}
+#onlineEntry input{width:min(58%,220px);min-width:100px;height:44px;padding:6px 10px;border:1px solid #c8a45a;border-radius:8px;font:inherit;letter-spacing:.08em}
+.online-actions{display:flex;justify-content:flex-end}
+.online-actions button,#onlineRoom button{min-height:46px;padding:8px 16px;border:1.5px solid #c8a45a;border-radius:10px;background:#fff;color:var(--ink);font:inherit;touch-action:manipulation}
+#onlineStatus{margin:0;color:#715c6e;font-size:.9rem;text-align:center}
+#onlineRoom{width:min(520px,100%);display:flex;flex-direction:column;gap:8px;text-align:left}
+#onlineRoom[hidden]{display:none}
+.online-room-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.online-code{font-size:1.45rem;letter-spacing:.25em;color:var(--seal);font-weight:800}
+.online-config{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.online-config label{display:flex;align-items:center;gap:6px}
+.online-config select,.online-config input{height:40px;padding:5px 8px;border:1px solid #c8a45a;border-radius:8px;font:inherit}
+.online-players{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 14px;list-style:none;margin:0;padding:0}
+.online-players li{padding:5px 8px;border-bottom:1px solid #eadde5}
+.online-actions .primary,#onlineRoom .primary{background:#b3324a;color:white;border-color:#b3324a}
+@media(max-width:600px){.online-panel{margin:5px 8px;padding:6px 10px;gap:6px}#onlineEntry{gap:5px 8px}#onlineEntry label{font-size:.88rem;letter-spacing:.02em}#onlineEntry input{height:38px;min-width:90px;width:50%}.online-actions button,#onlineRoom button{min-height:40px;padding:5px 10px;font-size:.9rem}.online-code{font-size:1.15rem}.online-config{gap:5px}.online-players li{padding:3px 5px;font-size:.85rem}}
+</style>
+<script>
+(()=>{
+  const lobby=document.getElementById('lobbyBgm'), game=document.getElementById('gameBgm');
+  const toggle=document.getElementById('musicToggle'), slider=document.getElementById('musicVolume'), volumeValue=document.getElementById('musicVolumeValue');
+  const label=document.getElementById('musicLabel'), main=document.getElementById('main');
+  const tracks={lobby,game}; let current=null, muted=false, volume=.30, started=false;
+  try{volume=Number(localStorage.getItem('sakuraBgmVolume') ?? .30);muted=localStorage.getItem('sakuraBgmMuted')==='1'}catch{}
+  if(!Number.isFinite(volume))volume=.30;volume=Math.min(1,Math.max(0,volume));slider.value=String(volume);volumeValue.value=Math.round(volume*100)+'%';
+  const actualVolume=()=>muted?0:volume;
+  const setLabel=name=>{label.textContent=name==='game'?'對局音樂':'大廳音樂'};
+  const setBgm=name=>{
+    const next=tracks[name];if(!next)return;
+    const old=current;current=next;started=true;setLabel(name);
+    if(old&&old!==next){old.pause();old.currentTime=0;old.volume=0}
+    next.loop=true;next.volume=actualVolume();
+    next.play().then(()=>setLabel(name)).catch(()=>{label.textContent=(name==='game'?'對局音樂':'大廳音樂')+'（點擊♫播放）'});
+  };
+  window.setSakuraBgm=setBgm;
+  const sync=()=>{if(started)setBgm(main.classList.contains('game')?'game':'lobby')};
+  new MutationObserver(sync).observe(main,{attributes:true,attributeFilter:['class']});
+  let bgPaused=false,bgWasPlaying=false;
+  const pauseForBackground=()=>{if(!bgPaused)bgWasPlaying=!!current&&!current.paused;bgPaused=true;Object.values(tracks).forEach(a=>a.pause())};
+  const resumeFromBackground=()=>{if(!bgPaused)return;bgPaused=false;if(bgWasPlaying&&current){current.volume=actualVolume();current.play().catch(()=>{label.textContent=(current===game?'對局音樂':'大廳音樂')+'（點擊♫播放）'})}bgWasPlaying=false};
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseForBackground();else resumeFromBackground()});
+  window.addEventListener('pagehide',pauseForBackground);window.addEventListener('pageshow',resumeFromBackground);document.addEventListener('freeze',pauseForBackground);
+  toggle.textContent=muted?'♪':'♫';toggle.setAttribute('aria-pressed',String(!muted));toggle.setAttribute('aria-label',muted?'開啟背景音樂':'靜音背景音樂');
+  toggle.addEventListener('click',()=>{muted=!muted;toggle.textContent=muted?'♪':'♫';toggle.setAttribute('aria-pressed',String(!muted));toggle.setAttribute('aria-label',muted?'開啟背景音樂':'靜音背景音樂');try{localStorage.setItem('sakuraBgmMuted',muted?'1':'0')}catch{}if(current){current.volume=actualVolume();current.play().catch(()=>{})}});
+  const updateVolume=()=>{volume=Number(slider.value);if(current)current.volume=actualVolume();volumeValue.value=Math.round(volume*100)+'%';try{localStorage.setItem('sakuraBgmVolume',String(volume))}catch{}};
+  slider.addEventListener('input',updateVolume);slider.addEventListener('change',updateVolume);
+})();
+</script>
+
+<script src="game-rules.js"></script>
+<script async src="https://unpkg.com/peerjs@1.5.5/dist/peerjs.min.js" onerror="window.__peerjsCdnFailed=true"></script>
+<script src="online-play.js"></script>
+<script>
+const s=document.getElementById('start'),m=document.getElementById('main'),p=document.getElementById('petals');
+for(let i=0;i<14;i++){const e=document.createElement('i');e.className='petal';
+e.style.left=Math.random()*100+'%';e.style.animationDuration=(9+Math.random()*8)+'s';e.style.animationDelay=(-Math.random()*14)+'s';
+e.style.setProperty('--dx',(-80+Math.random()*160)+'px');e.style.setProperty('--r',(360+Math.random()*360)+'deg');
+e.style.transform='scale('+(.6+Math.random()*.8)+')';p.appendChild(e);}
+const t=document.getElementById('toast');let tm;
+document.querySelector('.menu .main').addEventListener('click',()=>m.classList.add('pick'))
+document.getElementById('back').addEventListener('click',()=>m.classList.remove('pick'));
+document.querySelectorAll('.mode').forEach(c=>c.addEventListener('click',()=>{if(c.dataset.n=='單人對戰'){playMode='single';openSetup();return;}if(c.dataset.n=='本機同樂'){playMode='local';openSetup();return;}if(c.dataset.n=='新手教學'){playMode='single';openTut();return;}if(c.dataset.n=='線上對戰'){window.SakuraOnline.open();return;}t.textContent='「'+c.dataset.n+'」尚未開放';t.classList.add('show');clearTimeout(tm);tm=setTimeout(()=>t.classList.remove('show'),1600);}));
+const P={1:['#f6ece3','#b9a58a','#7a6248','浪人'],2:['#fcf4e1','#d9bf7e','#9a7a2a','足輕'],3:['#eff1f5','#8fa3cc','#3d5a8c','武士'],4:['#f2eaf1','#a89bc7','#5a4a82','忍者'],5:['#fceae2','#d98f82','#a84a3c','侍衛'],6:['#fcf3e2','#d9b36a','#8a6420','大名'],7:['#f1eee0','#a5a784','#6b6b4a','軍師'],8:['#f9e7e7','#d99aae','#a04a68','公主']};
+const mc=(n,l,t='ok')=>{const p=P[n];return `<div class="it"><div class="mc" style="--b:${p[0]};--d:${p[1]};--n:${p[2]}"><i>${n}</i><b>${p[3]}</b><i>${n}</i></div>${l?`<span class="bd ${t}">${l}</span>`:''}</div>`};
+const bk=l=>`<div class="it"><div class="mc back" style="--n:#b3324a"><b>櫻</b></div><span class="bd in">${l}</span></div>`;
+const tk=(n,l)=>`<div class="it"><div class="tk">${n}</div><span class="bd in">${l}</span></div>`;
+const ar='<span class="ar">→</span>';
+const S=[
+{t:'遊戲目標',g:'回合結束時，手牌數字最大的人獲勝！',i:mc(3,'較小','no')+mc(6,'最大・獲勝')+mc(1,'較小','no'),l:['每一局，你要設法把自己的牌留到最後。','也可以淘汰所有對手，成為最後存活的人。','最先集滿櫻花信物的玩家，贏得整場遊戲。']},
+{t:'牌組介紹',g:'共 16 張牌，8 種角色',i:[[1,5],[2,2],[3,2],[4,2],[5,2],[6,1],[7,1],[8,1]].map(a=>mc(a[0],'×'+a[1],'in')).join(''),l:['數字越大越強，但張數越少。','最大的公主只有 1 張，卻也是最脆弱的一張。']},
+{t:'遊戲準備',g:'洗牌，蓋掉 1 張，每人發 1 張手牌',i:bk('抽牌堆')+bk('蓋掉 1 張')+ar+mc(5,'你的手牌','in'),l:['洗牌後，把最上面的 1 張蓋著放一旁，不能偷看。','2 人局時，再翻開 3 張公開放在旁邊，本局不使用。','每位玩家各拿 1 張，作為起始手牌。']},
+{t:'回合流程',g:'每個回合：抽 1 張，打出 1 張',i:bk('① 抽 1 張')+ar+mc(5,'手上 2 張','in')+mc(1,'')+ar+mc(1,'② 打出並執行效果'),l:['輪到你時，先從牌堆抽 1 張，手上變成 2 張。','選 1 張打出，面朝上放在自己面前，並執行效果。','打出後，手上永遠只留 1 張，直到下個回合。']},
+{t:'淘汰與棄牌',g:'被淘汰的玩家，退出本局',i:mc(8,'被打出或棄掉','no')+mc(1,'被猜中','no')+mc(3,'比大小較小','no'),l:['淘汰時，把手牌亮出來，退出本局。','棄掉的牌公開放在自己面前，所有人都看得到。','記下棄牌，可以推理對手手上還有哪些牌。']},
+{t:'角色效果 一',g:'浪人與足輕：猜牌與偷看',i:mc(1,'猜牌')+mc(2,'偷看'),l:['浪人（1・×5）：猜一名對手的手牌（不能猜浪人），猜中就淘汰他。','足輕（2・×2）：偷看一名對手的手牌，只有你知道。','前期的好幫手，用來收集情報。']},
+{t:'角色效果 二',g:'武士與侍衛：決鬥與保護',i:mc(3,'比大小')+mc(5,'保護自己'),l:['武士（3・×2）：與一名對手比手牌，數字較小者淘汰，平手不處理。','侍衛（5・×2）：保護自己到下個回合，期間不會被任何效果指定。','若所有對手都受保護，打出的牌沒有效果。']},
+{t:'角色效果 三',g:'忍者與大名：重抽與交換',i:mc(4,'棄牌重抽')+mc(6,'交換手牌'),l:['忍者（4・×2）：指定一名玩家（可含自己）棄掉手牌並重抽。','若被棄掉的是公主，該玩家立刻淘汰。','大名（6・×1）：與一名對手交換手牌。']},
+{t:'角色效果 四',g:'軍師與公主：強制與脆弱',i:mc(7,'強制打出')+mc(8,'被棄即淘汰','no'),l:['軍師（7・×1）：手上同時有大名或侍衛時，必須打出軍師。','公主（8・×1）：被打出或棄掉就淘汰。','最大的牌，也最需要被保護。']},
+{t:'特殊情況',g:'這幾種情況，要特別注意',i:mc(5,'全員受保護','in')+ar+'<div class="it"><span class="bd no">效果落空</span></div>'+mc(4,'牌堆已空','in')+ar+bk('拿蓋掉的牌'),l:['所有對手都受侍衛保護時，打出的牌沒有效果。','忍者要對方重抽，但牌堆已空時，改拿開局蓋掉的那張。','被淘汰的玩家亮牌退出，棄牌仍公開留在桌上。']},
+{t:'本局結算',g:'牌堆抽完，或只剩 1 人時結算',i:mc(5,'手牌 5','in')+mc(5,'手牌 5','in')+ar+'<div class="it"><span class="bd">比棄牌總和</span></div>',l:['只剩 1 人時，那人直接獲勝。','牌堆抽完時，比手牌數字，最大者獲勝。','平手時，比各自棄牌數字的總和，較大者獲勝；仍平手則雙方各得 1 枚。']},
+{t:'櫻花信物',g:'贏得一局，獲得 1 枚櫻花信物',i:tk(7,'2 人局')+tk(5,'3 人局')+tk(4,'4 人局'),l:['最先集滿指定數量信物的玩家，贏得整場遊戲。','2 人局 7 枚，3 人局 5 枚，4 人局 4 枚。','第一局先手隨機，之後由上一局的勝者先手。']},
+{t:'進階小技巧',g:'記住這幾點，更容易獲勝',i:mc(8,'藏好公主','in')+mc(1,'留意棄牌','in')+mc(7,'抓準時機','in'),l:['手上有公主時，盡量別被偷看、交換或猜中。','記下棄牌，推理對手手上可能是哪一張。','前期用浪人與足輕收集情報，再選擇出手時機。']},
+{t:'準備出發',g:'規則都記住了嗎？',i:mc(8,'保護公主','in')+mc(1,'大膽猜測','in')+mc(6,'見機交換','in'),l:['玩個幾局，就會熟悉每個角色出手的時機。','現在就開始你的第一場對局吧！']}];
+const $=x=>document.getElementById(x);let ix=0;
+$('rd').innerHTML=S.map(()=>'<span></span>').join('');
+function rr(){const s=S[ix];$('rt').innerHTML=`<em>${ix+1}</em>${s.t}`;$('rg').textContent=s.g;$('ri').innerHTML=s.i;$('rx').innerHTML=s.l.map((x,k)=>`<p class="${k?'g':''}">${x}</p>`).join('');$('rc').textContent=`新手教學　${ix+1} / ${S.length}`;$('rprev').disabled=!ix;$('rnext').textContent=ix==S.length-1?'前往對戰':'下一頁';[...$('rd').children].forEach((d,k)=>d.classList.toggle('on',k==ix));const p=$('rp');p.classList.remove('sw');void p.offsetWidth;p.classList.add('sw');}
+const nx=()=>{if(ix==S.length-1){m.classList.remove('rules');openSetup();}else{ix++;rr();}},pv=()=>{if(ix){ix--;rr();}};
+function openTut(){ix=0;rr();m.classList.remove('pick');m.classList.add('rules');}
+$('rulesBtn')?.addEventListener('click',openTut);
+$('rback').addEventListener('click',()=>{m.classList.remove('rules');m.classList.add('pick');});
+$('rnext').addEventListener('click',nx);$('rprev').addEventListener('click',pv);
+document.addEventListener('keydown',e=>{if(!m.classList.contains('rules'))return;if(e.key=='ArrowRight')nx();if(e.key=='ArrowLeft')pv();});
+const DI=["images/image-04.webp", "images/image-05.webp", "images/image-06.webp", "images/image-07.webp", "images/image-08.webp", "images/image-09.webp", "images/image-10.webp", "images/image-11.webp"];
+const DT=[['浪人',5,'四處流浪、不屬於任何家門的浪人。眼神疲憊卻銳利，靠經驗看穿人心。','猜一名對手的手牌（不能猜浪人），猜中就淘汰他。','張數最多。從棄牌推理，猜對手最可能持有的牌。'],
+['足輕',2,'身手輕巧的步兵斥候，最擅長打探軍情。','偷看一名對手的手牌，只有你知道。','看清對手的牌後，再決定要用武士還是浪人出手。'],
+['武士',2,'守禮重義的武士，習慣用決鬥分出高下。','與一名對手比大小，數字較小者淘汰，平手不處理。','手上留著較大的牌時再出手，風險最低。'],
+['忍者',2,'潛行於暗處的影子，不留任何痕跡。','指定一名玩家（可含自己）棄掉手牌再重抽；若棄掉的是公主則淘汰。','懷疑對手握有公主時，用它一擊致命。'],
+['侍衛',2,'近身侍奉主君的親信，捧著絕不能出錯的朱漆密盒。','保護自己到下個回合，期間不會被任何效果指定。','手上握著公主或大名時，用來換取一回合的安全。'],
+['大名',1,'統領一方的領主，笑容深不可測。','與一名對手交換手牌。','手上有公主時，可以把風險換給對手。'],
+['軍師',1,'運籌帷幄的軍師，總是半瞇著眼，算盡每一步。','手上同時有大名或侍衛時，必須打出軍師。','對手打出軍師時，他手上很可能還有大名或侍衛。'],
+['公主',1,'身穿十二單的公主，是整副牌最美、也最脆弱的一張。','被打出或棄掉就淘汰。','數字最大，留到最後就能獲勝，但要小心被偷看、交換和棄牌。']];
+let dk=0;
+$('dchips').innerHTML=DT.map((d,i)=>`<button data-i="${i}">${i+1}</button>`).join('');
+function dr(){const d=DT[dk],n=dk+1,p=P[n];
+$('dx').innerHTML=`<div class="dcard" style="--b:${p[0]};--d:${p[1]};--n:${p[2]}"><div class="dn">${n}</div><div class="dc">×${d[1]}</div><img class="da" src="${DI[dk]}" alt="${d[0]}"><div class="dnm">${d[0]}</div></div><div class="di"><h3><em>${n}</em>${d[0]}</h3><div class="st">數值 ${n}　・　共 ${d[1]} 張</div><dl><dt>角色</dt><dd>${d[2]}</dd><dt>效果</dt><dd>${d[3]}</dd><dt>小技巧</dt><dd>${d[4]}</dd></dl></div>`;
+$('dc2').textContent=`角色圖鑑　${n} / 8`;$('dprev').disabled=!dk;$('dnext').disabled=dk==7;
+[...$('dchips').children].forEach((b,i)=>b.classList.toggle('on',i==dk));
+const x=$('dx');x.classList.remove('sw');void x.offsetWidth;x.classList.add('sw');}
+$('dexBtn').addEventListener('click',()=>{dk=0;dr();m.classList.add('dex');});
+$('dback').addEventListener('click',()=>m.classList.remove('dex'));
+$('dprev').addEventListener('click',()=>{if(dk){dk--;dr();}});
+$('dnext').addEventListener('click',()=>{if(dk<7){dk++;dr();}});
+$('dchips').addEventListener('click',e=>{const b=e.target.closest('button');if(b){dk=+b.dataset.i;dr();}});
+document.addEventListener('keydown',e=>{if(!m.classList.contains('dex'))return;if(e.key=='ArrowRight'&&dk<7){dk++;dr();}if(e.key=='ArrowLeft'&&dk){dk--;dr();}});
+const sv=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},ld=(k,d)=>{try{const v=localStorage.getItem(k);return v===null?d:v}catch(e){return d}};
+let snd=ld('snd','1')=='1',ac;
+const beep=()=>{if(!snd)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime;o.type='sine';o.frequency.value=720;g.gain.setValueAtTime(.252,n);g.gain.exponentialRampToValueAtTime(.001,n+.12);o.connect(g);g.connect(ac.destination);o.start();o.stop(n+.12)}catch(e){}};
+document.addEventListener('click',e=>{if(e.target.closest('button'))beep()});
+const sd=()=>$('sndT').setAttribute('aria-checked',snd);sd();
+$('sndT').addEventListener('click',()=>{snd=!snd;sv('snd',snd?'1':'0');sd();});
+$('setBtn').addEventListener('click',()=>m.classList.add('set'));
+$('gameSetBtn').addEventListener('click',()=>m.classList.add('set'));
+$('setback').addEventListener('click',()=>m.classList.remove('set'));
+const WD={2:7,3:5,4:4};let np=Math.min(4,Math.max(2,+ld('np','2')||2)),wt=Math.min(10,Math.max(1,+ld('wt','7')||7)),playMode='single';
+function su(){[...$('np').children].forEach(b=>b.classList.toggle('on',+b.dataset.n==np));$('wt').textContent=wt;$('wtn').textContent='標準規則：'+WD[np]+' 枚';$('nhint').textContent=playMode=='local'?'所有人輪流操作同一裝置':'你與電腦對手';}
+function openSetup(){m.classList.remove('pick');m.classList.add('setup');su();}
+$('np').addEventListener('click',e=>{const b=e.target.closest('button');if(b){np=+b.dataset.n;wt=WD[np];su();}});
+$('wm').addEventListener('click',()=>{if(wt>1){wt--;su();}});
+$('wp').addEventListener('click',()=>{if(wt<10){wt++;su();}});
+$('setupback').addEventListener('click',()=>{m.classList.remove('setup');m.classList.add('pick');});
+$('go').addEventListener('click',()=>{sv('np',np);sv('wt',wt);m.classList.remove('setup');m.classList.add('game');window.setSakuraBgm('game');startGame();});
+$('gameback').addEventListener('click',async()=>{if($('gq').classList.contains('on'))return;const r=await cf('離開對局？','目前的對局進度不會保留',[{t:'繼續遊戲',v:0},{t:'離開',v:1}]);if(r){if(G&&G.mode==='online')window.SakuraOnline.hostLeave();else if(G&&G.mode==='online-client'){window.SakuraOnline.leaveRoom(false);window.SakuraGameBridge.closeOnline();}gid++;$('gp').classList.remove('on');$('rs').classList.remove('on');m.classList.remove('game');window.setSakuraBgm('lobby');}});
+const cd=(v,c='')=>{const q=P[v];return `<div class="mc fc ${c}" style="--b:${q[0]};--d:${q[1]};--n:${q[2]}"><span class="fn">${v}</span><span class="fa fa${v}"></span><span class="fm">${q[3]}</span></div>`};
+{const st=document.createElement('style');st.textContent=DI.map((u,i)=>`.fa${i+1}{background-image:url("${u}")}`).join('');document.head.appendChild(st);}
+const cb=c=>`<div class="mc back ${c||''}" style="--n:#b3324a"><b>櫻</b></div>`;
+const CT=[0,5,2,2,2,2,1,1,1],SPD=/[?&]fast/.test(location.search)?.03:1.7,L=[],wait=ms=>new Promise(r=>setTimeout(r,ms*SPD)),setMsg=x=>{L.push(x);if(L.length>3)L.shift();$('msg').innerHTML=L.map((t,i)=>`<div${i<L.length-1?' class="old"':''}>${t}</div>`).join('')};
+const sh=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const AC=typeof window!='undefined'?(window.AudioContext||window.webkitAudioContext):null;
+function au(){if(!snd||!AC)return null;try{ac=ac||new AC();if(ac.state=='suspended')ac.resume();return ac}catch(e){return null}}
+function tn(f,d,o={}){const c=au();if(!c)return;const t0=c.currentTime+(o.at||0),os=c.createOscillator(),g=c.createGain();os.type=o.ty||'sine';os.frequency.setValueAtTime(f,t0);if(o.to)os.frequency.exponentialRampToValueAtTime(o.to,t0+d);g.gain.setValueAtTime(Math.min(.9,(o.g||.08)*2.66),t0);g.gain.exponentialRampToValueAtTime(.001,t0+d);os.connect(g);g.connect(c.destination);os.start(t0);os.stop(t0+d+.02);}
+function ns(d,o={}){const c=au();if(!c)return;const n=c.sampleRate*d|0,b=c.createBuffer(1,n,c.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=(Math.random()*2-1)*(1-i/n);const q=c.createBufferSource(),fl=c.createBiquadFilter(),g=c.createGain();q.buffer=b;fl.type='bandpass';fl.frequency.value=o.f||2500;g.gain.value=Math.min(.9,(o.g||.12)*2.66);q.connect(fl);fl.connect(g);g.connect(c.destination);q.start(c.currentTime+(o.at||0));}
+const SX={tap:()=>{ns(.05,{f:1300,g:.14});tn(150,.07,{g:.12,ty:'triangle',to:90})},ui:()=>{tn(1047,.12,{g:.05});tn(1568,.16,{g:.035,at:.07})},deck:()=>{ns(.12,{f:2200,g:.12});tn(120,.09,{g:.1,ty:'triangle'})},draw:()=>ns(.14,{f:3000,g:.1}),play:()=>{ns(.06,{f:1800,g:.12});tn(190,.16,{g:.1,to:120})},ko:()=>{tn(420,.45,{ty:'triangle',g:.09,to:120});ns(.2,{f:600,g:.08})},shield:()=>{tn(880,.3,{g:.05});tn(1320,.3,{g:.04,at:.08})},turn:()=>{tn(660,.14,{g:.06});tn(880,.2,{g:.06,at:.12})},score:()=>[523,659,784].forEach((f,i)=>tn(f,.35,{g:.07,at:i*.11})),win:()=>[523,659,784,1047,1319].forEach((f,i)=>tn(f,.5,{g:.07,at:i*.14})),lose:()=>[392,330,262].forEach((f,i)=>tn(f,.45,{ty:'triangle',g:.07,at:i*.2})),pass:()=>tn(440,.25,{g:.05})};
+const sfx=n=>{try{SX[n]()}catch(e){}};
+const stg=()=>{try{return JSON.parse(ld('st','{"g":0,"w":0,"r":0}'))}catch(e){return{g:0,w:0,r:0}}};
+const stu=()=>{const a=stg();$('stt').textContent=a.g||a.r?`共 ${a.g} 場，勝 ${a.w} 場　・　贏下 ${a.r} 局`:'還沒有紀錄';};
+stu();$('stclr').addEventListener('click',()=>{sv('st','{"g":0,"w":0,"r":0}');stu();});
+const cf=(h,sub,o)=>new Promise(r=>{const g=$('gq');g.innerHTML=`<div class="gpb"><h3>${h}</h3><div class="gs">${sub}</div><div class="go">${o.map((x,i)=>`<button data-i="${i}">${x.t}</button>`).join('')}</div></div>`;g.classList.add('on');g.onclick=e=>{const b=e.target.closest('button');if(b){g.classList.remove('on');r(o[+b.dataset.i].v)}}});
+let G,gid=0;
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,qr=q=>{const e=document.querySelector(q);return e&&e.getBoundingClientRect()};
+function FLY(h,a,b,ms,o={}){if(RM||!a||!b||!a.width)return Promise.resolve();const e=document.createElement('div');e.className='fly';
+e.innerHTML=o.flip?`<div class="ff f">${h}</div><div class="ff b">${o.flip}</div>`:h;e.style.cssText=`left:${a.left}px;top:${a.top}px;width:${a.width}px;height:${a.height}px`;$('game').appendChild(e);
+const dx=b.left+b.width/2-a.left-a.width/2,dy=b.top+b.height/2-a.top-a.height/2,sc=b.width/a.width,ar=o.arc||0,rt=o.rot||0,T=ms*(SPD<1?.05:1.5);
+const an=e.animate([{transform:'translate(0,0) scale(1) rotate(0deg)',offset:0},{transform:`translate(${dx*.15}px,${dy*.15+ar*.4-10}px) scale(1.12) rotate(${rt*.3}deg)`,offset:.18},{transform:`translate(${dx*.6}px,${dy*.6+ar}px) scale(${1+(sc-1)*.6}) rotate(${rt}deg)`,offset:.6},{transform:`translate(${dx}px,${dy}px) scale(${sc}) rotate(0deg)`,offset:1}],{duration:T,easing:'cubic-bezier(.3,.6,.3,1)',fill:'forwards'});
+if(o.flip){const k={duration:T*.65,delay:T*.2,easing:'ease-in-out',fill:'forwards'};e.querySelector('.f').animate([{transform:'perspective(700px) rotateY(0)'},{transform:'perspective(700px) rotateY(180deg)'}],k);e.querySelector('.b').animate([{transform:'perspective(700px) rotateY(180deg)'},{transform:'perspective(700px) rotateY(360deg)'}],k);}
+return an.finished.then(()=>e.remove(),()=>e.remove());}
+const viewIndex=()=>G.mode==='online-client'?G.viewer:G.mode=='local'&&!G.dealing?G.cur:0,isHuman=p=>G.mode=='local'||p.i===0||(G.mode==='online'&&!p.ai&&!p.autoTurn&&p.connected),oq=p=>qr(`#gt .op[data-pid="${p.i}"] .oc .mc:last-child`)||qr(`#gt .op[data-pid="${p.i}"]`),seatRect=p=>p.i===viewIndex()?qr('#gb .hc .mc'):oq(p);
+const ask=(h,o,sub)=>G&&G.mode==='online'&&G.cur!==0?(G.pl[G.cur].autoTurn?Promise.resolve(window.SakuraGameBridge.timeoutChoice(G.cur,o)):window.SakuraOnline.askRemote(G.cur,h,o,sub,G.netDeadline)):new Promise(r=>{const g=$('gp');g.innerHTML=`<div class="gpb"><h3>${h}</h3>${sub?`<div class="gs">${sub}</div>`:''}<div class="go">${o.map((x,i)=>`<button data-i="${i}">${x.t}</button>`).join('')}</div></div>`;g.classList.add('on');g.onclick=e=>{const b=e.target.closest('button');if(b){g.classList.remove('on');r(o[+b.dataset.i].v)}}});
+function render(){
+const me=G.pl[viewIndex()],local=G.mode=='local'||G.mode==='online-client',reveal=G.show||(!local&&G.mode!=='online-client'&&me.i===0)||(local&&G.ready);
+G.fo=me.alive&&me.h.length==2&&me.h.includes(7)&&(me.h.includes(5)||me.h.includes(6));
+$('gc').textContent=`對局　第 ${G.round} 局　目標 ${G.wt} 枚`;
+const st=p=>(p.pr?'<em>保護中</em>':'')+(p.alive?'':'<em class="x">淘汰</em>');
+const dc=p=>`<div class="od">${p.d.map(v=>`<i>${v}</i>`).join('')}</div>`;
+$('gt').innerHTML=G.pl.filter(p=>p.i!==me.i).map(p=>`<div class="op${G.cur==p.i&&p.alive?' cu':''}${p.alive?'':' out'}${p.ko?' ko':''}${p.pr?' sh':''}" data-pid="${p.i}"><div class="pn">${p.nm}<span>信物 ×${p.tk}</span></div><div class="oc">${p.alive?p.h.map((v,j)=>G.show?cd(v,'sm'):cb('sm'+((G.hidO===p.i&&j==p.h.length-1)||(G.sw&&G.sw.includes(p.i))?' hid':'')+(G.dealing&&!G.dealt[p.i]?' deal-hidden':''))).join(''):''}</div>${dc(p)}${st(p)}</div>`).join('');
+$('dkp').className='dkp'+(G.dw?' pk':'');$('dkp').innerHTML=cb('md')+`<span>${G.dw?'點擊牌堆抽牌':'牌堆 '+G.dk.length}</span>`+(G.pub.length?`<div class="pub">公開：${G.pub.map(v=>`<i>${v}</i>`).join('')}</div>`:'');
+const sv0=me.h[G.sel],ci=`<div class="ci${sv0||G.pick?'':' empty'}">${sv0?`<h4>${sv0} ${P[sv0][3]}</h4><p>${DT[sv0-1][3]}</p><small>${G.fo&&sv0!=7?'手上有大名或侍衛，必須打出軍師':G.pick?'再點一次，打出這張牌':''}</small>`:'<small>點選一張牌，查看功能</small>'}</div>`;
+$('gb').innerHTML=`<div class="me${G.cur==me.i&&me.alive?' cu':''}${me.ko?' ko':''}${me.pr?' sh':''}"><div class="pn">${me.nm}<span>信物 ×${me.tk}</span></div>${dc(me)}${st(me)}</div><div class="gh">${me.h.map((v,k)=>`<div class="hc${G.pick?' pk':''}${G.fo&&v!=7?' dis':''}${G.hid===k||(G.sw&&G.sw.includes(me.i))?' hide':''}${G.sel===k?' sel':''}${G.pop===k?' pop':''}${G.dealing&&!G.dealt[me.i]?' deal-hidden':''}${local&&!reveal?' hide':''}" data-k="${k}">${reveal?cd(v,'lg'):cb('lg')}</div>`).join('')}</div>${ci}`;
+$('spot').className='spot'+(G.spot?' has':'');$('spot').innerHTML=G.spot?cd(G.spot,'pp'):'';G.pl.forEach(x=>x.ko=0);G.hid=null;G.pop=null;G.hidO=null;if(G.netStatus)$('msg').textContent=G.netStatus;if(G.mode==='online'&&window.SakuraOnline)window.SakuraOnline.publishState(G);}
+$('gb').addEventListener('click',e=>{const c=e.target.closest('.hc');if(!c||!G||(G.mode=='local'&&!G.ready))return;const k=+c.dataset.k;if(G.mode==='online-client'){if(G.cur!==G.viewer||G.netPhase!=='play'||!SakuraRules.validatePlay(G.pl[G.viewer].h,k)||c.classList.contains('dis'))return;if(G.sel===k){window.SakuraOnline.sendIntent('play',{cardIndex:k});G.sel=null}else{G.sel=k;sfx('tap');render()}return;}if(G.sel===k&&G.pick&&!c.classList.contains('dis')){const r=G.pick;G.pick=null;G.sel=null;r(k);}else{sfx('tap');G.sel=k;render();}});
+$('dkp').addEventListener('click',()=>{if(G&&G.mode==='online-client'){if(G.cur===G.viewer&&G.netPhase==='draw')window.SakuraOnline.sendIntent('draw');return}if(G&&G.dw&&G.dr){sfx('deck');const r=G.dr;G.dr=null;r();}});
+function startGame(){gid++;L.length=0;$('rs').classList.remove('on');const online=playMode==='online',n=online?window.SakuraOnline.roomState().max:np,local=playMode==='local';G={n,wt,mode:online?'online':playMode,ready:0,round:0,show:0,pl:online?window.SakuraOnline.playersForGame():Array.from({length:n},(_,i)=>({i,nm:local?`玩家 ${i+1}`:i?'電腦 '+'ABC'[i-1]:'你',h:[],d:[],alive:1,pr:0,tk:0})),first:Math.floor(Math.random()*n),netPhase:'draw',netStatus:''};$('gp').classList.remove('on');$('game').classList.remove('on');round(gid);}async function round(my){
+G.round++;G.show=0;G.ready=0;const dk=[];for(let v=1;v<=8;v++)for(let k=0;k<CT[v];k++)dk.push(v);sh(dk);G.dk=dk;G.aside=dk.pop();G.pub=G.n==2?[dk.pop(),dk.pop(),dk.pop()]:[];
+G.pl.forEach(p=>{p.h=[dk.pop()];p.d=[];p.alive=1;p.pr=0});G.cur=G.first;G.dealing=1;G.dealt=Array(G.n).fill(false);
+setMsg(`第 ${G.round} 局開始，由${G.pl[G.cur].nm}先手`);G.hid=0;render();bn(`第 ${G.round} 局`);await wait(1000);
+for(const p of G.pl){if(gid!=my)return;sfx('draw');const dest=p.i===0?qr('#gb .hc .mc'):oq(p);const reveal=p.i===0&&G.mode=='single';await FLY(cb(),qr('#dkp .mc'),dest,380,reveal?{arc:-30,flip:cd(p.h[0])}:{arc:p.i?16:-30});G.dealt[p.i]=true;render();}
+G.dealing=0;G.pop=0;render();await wait(900);
+try{while(gid==my){if(await turn(my))break;}if(gid==my)await endRound(my);}catch(e){if(gid!=my)return;const r=await ask('發生了預期外的錯誤',[{t:'重新開局',v:1},{t:'回主選單',v:0}],String(e&&e.message||e));if(gid!=my)return;if(r)startGame();else{gid++;m.classList.remove('game');}}}
+async function turn(my){
+const p=G.pl[G.cur],ai=(G.mode==='single'&&p.i!==0)||(G.mode==='online'&&!!p.ai),remote=G.mode==='online'&&p.i!==0&&!ai;let autoTurn=ai;p.pr=0;G.sel=null;G.netStatus='';G.netPhase='draw';G.netDeadline=Date.now()+45000;
+if(G.mode==='local'){G.ready=0;render();await ask(`${p.nm}的回合`,[{t:'準備好了'}],'請把裝置交給這位玩家，確認後會顯示他的手牌。');if(gid!=my)return true;G.ready=1;}render();
+if(ai){setMsg(`輪到${p.nm}`);await wait(700)}
+else if(remote){setMsg(`輪到${p.nm}：點擊牌堆抽牌`);G.dw=1;render();const draw=await window.SakuraOnline.waitIntent(p.i,'draw',()=>SakuraRules.validateIntent(G,p.i,{action:'draw'}).ok,G.netDeadline);G.dw=0;if(gid!=my)return true;if(!draw){autoTurn=true;G.netStatus=`${p.nm}抽牌逾時，電腦代打本回合`}}
+else{setMsg(G.mode=='local'?`輪到${p.nm}：點擊牌堆抽牌`:'輪到你了：點擊牌堆抽牌');sfx('turn');G.dw=1;render();await new Promise(r=>{G.dr=r});G.dw=0;if(gid!=my)return true}
+p.h.push(G.dk.pop());const hk=autoTurn?null:p.h.length-1;G.hid=hk;G.hidO=ai?p.i:null;G.netPhase='play';render();if(autoTurn)setMsg(`${p.nm}抽了一張牌`);
+sfx('draw');await FLY(cb(),qr('#dkp .mc'),autoTurn?oq(p):qr(`#gb .hc[data-k="${hk}"] .mc`),450,autoTurn?{arc:16}:{arc:-26,flip:cd(p.h[hk])});if(gid!=my)return true;G.pop=hk;render();await wait(autoTurn?600:300);
+if(!autoTurn)setMsg('請點選一張牌，再點一次打出');let k;
+if(autoTurn)k=aiPick(p);else if(remote){const intent=await window.SakuraOnline.waitIntent(p.i,'play',x=>SakuraRules.validateIntent(G,p.i,x).ok,G.netDeadline);if(intent)k=intent.cardIndex;else{autoTurn=true;k=aiPick(p);G.netStatus=`${p.nm}出牌逾時，電腦代打本回合`}}
+else k=await new Promise(r=>{G.pick=r;render()});
+if(gid!=my)return true;p.autoTurn=autoTurn;G.netPhase='resolve';render();await play(p,k,my);p.autoTurn=false;if(gid!=my)return true;
+if(G.pl.filter(x=>x.alive).length==1||!G.dk.length)return true;do{G.cur=(G.cur+1)%G.n}while(!G.pl[G.cur].alive);G.ready=0;G.netPhase='draw';G.netStatus='';render();await wait(350);return false;
+}
+const kill=p=>{sfx('ko');p.alive=0;p.ko=1;p.d.push(...p.h);p.h=[];};
+async function play(p,k,my){
+const ai=(G.mode==='single'&&p.i!==0)||(G.mode==='online'&&!!(p.ai||p.autoTurn)),a=ai?oq(p):qr(`#gb .hc[data-k="${k}"] .mc`);if(!SakuraRules.validatePlay(p.h,k))throw new Error('不合法的出牌選擇');const v=p.h.splice(k,1)[0];render();setMsg(`${p.nm}打出了【${P[v][3]}】`);sfx('play');await(ai?FLY(cb(),a,qr('#spot'),680,{arc:-26,rot:5,flip:cd(v)}):FLY(cd(v),a,qr('#spot'),560,{arc:-30,rot:-4}));if(gid!=my)return;G.spot=v;render();await wait(800);
+const legal=SakuraRules.legalTargets(G.pl,p.i,v),T=legal.map(i=>G.pl[i]);let t=null;if([1,2,3,4,6].includes(v)){if(!T.length){setMsg('沒有可以指定的對象，效果落空');await wait(1000);await dsc(p,v,my);return}t=ai?aiTarget(p,v,T):T.length===1?T[0]:await ask(`【${P[v][3]}】選擇對象`,T.map(x=>({t:x.nm+(x===p?'（自己）':''),v:x})))}if(gid!=my)return;if(t&&ai){setMsg(`${p.nm}指定了${t===p?'自己':t.nm}`);await wait(900)}
+let guess=null;if(v===1){guess=ai?aiGuess(p):await ask('猜他的手牌',[2,3,4,5,6,7,8].map(n=>({t:`${n} ${P[n][3]}`,v:n})));if(gid!=my)return;setMsg(`${p.nm}猜 ${t.nm} 手上是【${P[guess][3]}】`);await wait(700)}
+const result=SakuraRules.applyCard(G,{actorIndex:p.i,card:v,targetIndex:t?t.i:null,guess});if(!result.ok)throw new Error(`規則拒絕動作：${result.reason}`);const event=type=>result.events.find(e=>e.type===type);
+if(v===2){const e=event('peek');if(!ai)await ask('查看手牌',[{t:'確定',v:1}],`${t.nm}的手牌是 ${e.card} ${P[e.card][3]}`);else setMsg(`${p.nm}偷看了${t.nm}的手牌`)}
+else if(v===3){const e=event('compare');if(G.mode==='online'&&t.i!==0)window.SakuraOnline.notifyPrivate(t.i,'compare',`${p.nm}手牌 ${e.actorCard}，${t.nm}手牌 ${e.targetCard}`);if(isHuman(p)||isHuman(t))await ask('比大小',[{t:'確定',v:1}],`${p.nm}手牌 ${e.actorCard}　對　${t.nm}手牌 ${e.targetCard}`);if(e.eliminated===null)setMsg('平手，沒有人淘汰');else setMsg(`${G.pl[e.eliminated].nm}較小，被淘汰`)}
+else if(v===4){const e=event('discard');setMsg(`${t.nm}棄掉了【${P[e.card][3]}】`);G.pl=result.state.pl;G.dk=result.state.dk;G.aside=result.state.aside;render();await wait(700);if(e.card===8)setMsg(`${t.nm}棄掉了公主，被淘汰`);else{const r=event('replacement');if(t.i>0&&G.mode==='online')window.SakuraOnline.notifyPrivate(t.i,'peek',`你補抽到 ${r.card===null?'沒有可補的牌':P[r.card][3]}`)}}
+else if(v===5){sfx('shield');setMsg(`${p.nm}受到保護，直到下個回合`)}
+else if(v===6){setMsg(`${p.nm}與${t.nm}交換手牌`);const ra=seatRect(p),rb=seatRect(t);G.sw=[p.i,t.i];render();sfx('draw');await Promise.all([FLY(cb(),ra,rb,850,{arc:-46,rot:-8}),FLY(cb(),rb,ra,850,{arc:46,rot:8})]);if(gid!=my)return;G.sw=null;if(!ai)await ask('交換手牌',[{t:'確定',v:1}],`現在手上是 ${result.state.pl[p.i].h[0]} ${P[result.state.pl[p.i].h[0]][3]}`)}
+else if(v===7)setMsg('軍師沒有效果');else if(v===8)setMsg(`${p.nm}打出公主，被淘汰`);
+G.pl=result.state.pl;G.dk=result.state.dk;G.aside=result.state.aside;if(result.events.some(e=>e.type==='eliminated'))sfx('ko');render();await wait(900);await dsc(p,v,my);
+}async function dsc(p,v,my){const b=p.i===viewIndex()?qr('#gb .me .od'):qr(`#gt .op[data-pid="${p.i}"] .od`);G.spot=null;render();await FLY(cd(v),qr('#spot'),b&&{left:b.left+b.width/2-6,top:b.top,width:12,height:b.height||14},400,{arc:-24,rot:25});p.d.push(v);if(gid==my)render();}
+function rem(p){const c=CT.slice();G.pl.forEach(x=>x.d.forEach(v=>c[v]--));G.pub.forEach(v=>c[v]--);p.h.forEach(v=>c[v]--);if(G.aside)c[G.aside]--;return c;}
+function aiPick(p){const f=p.h.includes(7)&&(p.h.includes(5)||p.h.includes(6));
+const sc=p.h.map((v,k)=>{const o=p.h[1-k];let x={1:5,2:4,3:o>=5?6:2,4:3,5:o==8?9:4,6:o<=3?6:1,7:2,8:-99}[v]+Math.random()*2;if(f)x=v==7?99:-99;return x});return sc[0]>=sc[1]?0:1;}
+function aiTarget(p,v,T){const o=T.filter(x=>x!==p);if(v==4&&(!o.length||p.h[0]!=8&&Math.random()<.1))return p;return o.length?o[Math.floor(Math.random()*o.length)]:p;}
+function aiGuess(p){const c=rem(p),opts=[];for(let n=2;n<=8;n++)if(c[n]>0)opts.push(n);if(!opts.length)return 8;const mx=Math.max(...opts.map(n=>c[n])),best=opts.filter(n=>c[n]===mx);return best[Math.floor(Math.random()*best.length)];}
+const bn=t=>{const e=$('bn');e.textContent=t;e.classList.remove('on');void e.offsetWidth;e.classList.add('on')};
+const EMB='<svg viewBox="-50 -50 100 100"><circle r="46" fill="#fff" stroke="#c8a45a" stroke-width="3"/><g fill="#b3324a"><path transform="rotate(0)" d="M0 -4C-13 -12 -13 -32 -5 -38L0 -33L5 -38C13 -32 13 -12 0 -4Z"/><path transform="rotate(72)" d="M0 -4C-13 -12 -13 -32 -5 -38L0 -33L5 -38C13 -32 13 -12 0 -4Z"/><path transform="rotate(144)" d="M0 -4C-13 -12 -13 -32 -5 -38L0 -33L5 -38C13 -32 13 -12 0 -4Z"/><path transform="rotate(216)" d="M0 -4C-13 -12 -13 -32 -5 -38L0 -33L5 -38C13 -32 13 -12 0 -4Z"/><path transform="rotate(288)" d="M0 -4C-13 -12 -13 -32 -5 -38L0 -33L5 -38C13 -32 13 -12 0 -4Z"/></g></svg>';
+async function settle(w,al,fin){const my=gid,g=$('rs'),me=G.pl[0],local=G.mode=='local',single=al.length==1,wn=w.map(x=>x.nm).join('、'),hum=fin.length?fin.includes(me):w.includes(me);
+let why='';if(single)why=`${al[0].nm}是最後存活的人`;else{const mx=Math.max(...al.map(x=>x.h[0])),top=al.filter(x=>x.h[0]==mx);why=top.length>1?`手牌同為 ${mx}，比棄牌總和：${top.map(x=>`${x.nm} ${x.d.reduce((a,b)=>a+b,0)}`).join('、')}`:`手牌數字最大（${mx}）`;}
+const card=p=>p.alive?p.h[0]:p.d[p.d.length-1],tr=p=>{let h='';for(let i=0;i<G.wt;i++)h+=`<i data-i="${i}"${i<p.tk-(w.includes(p)?1:0)?' class="f"':''}></i>`;return h};
+g.innerHTML=`<div class="rsb"><h3 class="rst">本局結算</h3><div class="rsr">${G.pl.map(p=>`<div class="rsp" id="rp${p.i}"><div class="rtk">${EMB}</div><div class="cw"><div class="fl${p.alive?'':' on'}"><div class="ff f">${cb('xl')}</div><div class="ff b">${cd(card(p),'xl')}</div></div></div><div class="rn">${p.nm}${p.alive?'':'<em>淘汰</em>'}</div><div class="tk2">${tr(p)}</div></div>`).join('')}</div><div class="rsm" id="rsm"></div><div class="go" id="rsg"></div></div>`;
+g.classList.add('on');await wait(700);
+for(const p of al){if(gid!=my)return 0;$('rp'+p.i).querySelector('.fl').classList.add('on');sfx('draw');await wait(520);}
+await wait(600);if(gid!=my)return 0;
+G.pl.forEach(p=>$('rp'+p.i).classList.add(w.includes(p)?'win':'dim'));
+sfx(fin.length?(local||hum?'win':'lose'):(local||hum?'score':'pass'));
+$('rsm').innerHTML=`<b>${fin.length?(local?`最終勝利：${wn}`:hum?'最終勝利！':'本場結束'):wn+' 獲勝'}</b><small>${why}</small>`;
+await wait(500);if(gid!=my)return 0;
+w.forEach(p=>$('rp'+p.i).querySelector('.rtk').classList.add('go'));await wait(650);
+w.forEach(p=>{const d=$('rp'+p.i).querySelector(`.tk2 i[data-i="${p.tk-1}"]`);if(d)d.classList.add('f','n');});sfx('tap');
+if(fin.length&&(local||hum)){const c=document.createElement('div');c.className='cf';for(let i=0;i<40;i++){const e=document.createElement('i');e.style.left=Math.random()*100+'%';e.style.setProperty('--dx',(Math.random()*160-80)+'px');e.style.animationDuration=(3+Math.random()*3)+'s';e.style.animationDelay=Math.random()*1.5+'s';c.appendChild(e);}g.appendChild(c);}
+await wait(900);if(gid!=my)return 0;
+return new Promise(r=>{const b=$('rsg');b.innerHTML=fin.length?'<button data-v="1">再來一局</button><button data-v="0">回主選單</button>':'<button data-v="1">下一局</button>';b.classList.add('show');b.onclick=e=>{const x=e.target.closest('button');if(x){g.classList.remove('on');const cf=g.querySelector('.cf');if(cf)cf.remove();r(+x.dataset.v)}}});}
+async function endRound(my){const al=G.pl.filter(x=>x.alive);let w;
+if(al.length==1)w=al;else{const mx=Math.max(...al.map(x=>x.h[0]));w=al.filter(x=>x.h[0]==mx);if(w.length>1){const sm=x=>x.d.reduce((a,b)=>a+b,0),ms=Math.max(...w.map(sm));w=w.filter(x=>sm(x)==ms);}}
+w.forEach(x=>x.tk++);G.first=w[0].i;G.show=1;render();if(G.mode==='online')window.SakuraOnline.roundEnded(w);
+const nm=w.map(x=>x.nm).join('、'),hs=al.length>1?al.map(x=>`${x.nm} ${cd(x.h[0],'md')}`).join('　'):'',fin=w.filter(x=>x.tk>=G.wt),tkn=G.pl.map(x=>`${x.nm} ${x.tk}`).join('・');
+if(G.mode=='single'){const a=stg();if(w.includes(G.pl[0]))a.r++;if(fin.length){a.g++;if(fin.includes(G.pl[0]))a.w++;}sv('st',JSON.stringify(a));stu();}
+const r=await settle(w,al,fin);if(gid!=my)return;
+if(fin.length){if(r)startGame();else{if(G.mode==='online')window.SakuraOnline.matchEnded();gid++;m.classList.remove('game');window.setSakuraBgm('lobby');}return;}
+round(my);}
+window.SakuraGameBridge={
+ startOnlineGame(){playMode='online';const room=window.SakuraOnline.roomState();np=room.max;wt=room.wt;m.classList.remove('online','pick','set','setup');m.classList.add('game');window.setSakuraBgm('game');startGame()},
+ receiveState(view){const prev=G&&G.mode==='online-client'?G:null;const preserve=prev&&prev.round===view.round&&prev.cur===view.cur&&prev.netPhase===view.netPhase&&prev.pl[view.viewer].h.join(',')===view.pl[view.viewer].h.join(',')?prev.sel:null;G=view;G.sel=Number.isInteger(preserve)?preserve:null;G.pick=0;if(!m.classList.contains('game')){m.classList.remove('online','set','setup','pick');m.classList.add('game')}if(!prev||prev.round!==G.round||prev.show&&!G.show)$('rs').classList.remove('on');render();if(prev&&prev.round===G.round){if(G.pl[G.cur]&&G.pl[G.cur].h.length>(prev.pl[G.cur]?.h.length||0)){const p=G.pl[G.cur],to=p.i===G.viewer?qr(`#gb .hc[data-k="${p.h.length-1}"] .mc`):oq(p);FLY(cb(),qr('#dkp .mc'),to,300,{arc:-18})}if(G.spot&&G.spot!==prev.spot)FLY(cd(G.spot),qr(`#gb .hc[data-k="${G.sel||0}"] .mc`)||qr('#dkp .mc'),qr('#spot'),300,{arc:-18})}},
+ sendCurrentView(i){window.SakuraOnline.sendSeatView(i)},
+ setNetStatus(text){if(!G||G.mode!=='online')return;G.netStatus=String(text).slice(0,140);render()},
+ networkNotice(text){if(G){G.netStatus=String(text).slice(0,140);render()}else $('onlineStatus').textContent=String(text).slice(0,220)},
+ setComputerSeat(i,ai){if(G&&G.mode==='online'&&G.pl[i]){G.pl[i].ai=!!ai;G.pl[i].connected=!ai;render()}},
+ setComputerTurn(i,ai){if(G&&G.mode==='online'&&G.pl[i])G.pl[i].autoTurn=!!ai},
+ timeoutChoice(i,options){const p=G&&G.pl[i];if(!p||!options||!options.length)return options&&options[0]?options[0].v:null;const values=options.map(x=>x.v);if(values.every(v=>typeof v==='object'&&v&&Number.isInteger(v.i)))return aiTarget(p,G.spot,values);if(values.every(v=>Number.isInteger(v)&&v>=2&&v<=8))return aiGuess(p);return values[0]},
+ roundEnded(w){if(G&&G.mode==='online')window.SakuraOnline.broadcastRoundEnd(w)},
+ matchEnded(){if(G&&G.mode==='online-client'){gid++;m.classList.remove('game');m.classList.add('online');$('gp').classList.remove('on');$('online').classList.add('on');window.SakuraOnline.leaveRoom(false);$('onlineStatus').textContent='對局已結束。房主可以回到主畫面。'}} ,
+ hostLeft(){if(G&&G.mode==='online-client'){$('msg').textContent='房主已離開，對局已結束。';m.classList.remove('game');m.classList.add('online');$('gp').classList.remove('on');$('rs').classList.remove('on')}},
+ closeOnline(){gid++;if(G&&G.mode==='online-client')G=null;m.classList.remove('game','set');m.classList.add('online')}
+};
+document.querySelectorAll('.menu button:not(.main):not(#rulesBtn):not(#dexBtn):not(#setBtn)').forEach(b=>b.addEventListener('click',()=>{t.textContent='「'+b.textContent+'」尚未開放';t.classList.add('show');clearTimeout(tm);tm=setTimeout(()=>t.classList.remove('show'),1600);}));
+Promise.all([Promise.race([document.fonts?document.fonts.ready:0,new Promise(r=>setTimeout(r,3000))]),new Promise(r=>setTimeout(r,700))]).then(()=>{const l=$('load');l.classList.add('off');setTimeout(()=>l.remove(),800)});
+s.addEventListener('click',()=>{s.classList.remove('on');m.classList.add('on');s.tabIndex=-1;window.setSakuraBgm('lobby');});
+</script>
+</body>
+</html>

@@ -139,6 +139,7 @@
     if(!v.pl[v.viewer].h.every(card=>card>=1&&card<=8))return false;
     if(v.show&&v.pl.some(p=>p.alive&&p.h.some(card=>card<1||card>8)))return false;
     if(!v.show&&v.pl.some((p,i)=>i!==v.viewer&&p.h.some(card=>card!==0)))return false;
+    if(v.settle!=null&&(!Array.isArray(v.settle.w)||!Array.isArray(v.settle.fin)||v.settle.w.length>4||v.settle.fin.length>4||![...v.settle.w,...v.settle.fin].every(i=>Number.isInteger(i)&&i>=0&&i<v.n)))return false;
     return true;
   };
   const handleClientData=data=>{
@@ -159,7 +160,7 @@
       showPrompt(data);return;
     }
     if(data.type==='private'){
-      if(!['peek','compare'].includes(data.kind)||typeof data.text!=='string'||data.text.length>220)return;showPrivate(data.text);return;
+      if(!['peek','compare'].includes(data.kind)||typeof data.text!=='string'||data.text.length>220||(data.title!==undefined&&(typeof data.title!=='string'||data.title.length>24)))return;showPrivate(data.text,data.title);return;
     }
     if(data.type==='status'){if(typeof data.text==='string'&&data.text.length<=140&&window.SakuraGameBridge)window.SakuraGameBridge.networkNotice(data.text);return}
     if(data.type==='round-end'){
@@ -169,11 +170,12 @@
     if(data.type==='room-end'){hostLeft();return}
     if(data.type==='match-end'){state.started=false;if(window.SakuraGameBridge)window.SakuraGameBridge.matchEnded();return}
   };
+  const fillSub=(el,text)=>{el.replaceChildren();String(text).split(/(\[\[card:[1-8]\]\])/).forEach(part=>{const m=part.match(/^\[\[card:([1-8])\]\]$/);if(m&&typeof cd==='function'){const w=document.createElement('span');w.innerHTML=cd(+m[1],'md');el.append(w.firstElementChild)}else if(part)el.append(document.createTextNode(part))})};
   const showPrompt=data=>{
-    const g=$('gp');g.replaceChildren();const box=document.createElement('div');box.className='gpb';const h=document.createElement('h3');h.textContent=data.title;box.append(h);if(data.sub){const sub=document.createElement('div');sub.className='gs';sub.textContent=data.sub;box.append(sub)}const go=document.createElement('div');go.className='go';data.options.forEach((label,index)=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.addEventListener('click',()=>{send(state.conn,'answer',{requestId:data.requestId,index});g.classList.remove('on')});go.append(b)});box.append(go);g.append(box);g.classList.add('on');
+    const g=$('gp');g.replaceChildren();const box=document.createElement('div');box.className='gpb';const h=document.createElement('h3');h.textContent=data.title;box.append(h);if(data.sub){const sub=document.createElement('div');sub.className='gs';fillSub(sub,data.sub);box.append(sub)}const go=document.createElement('div');go.className='go';data.options.forEach((label,index)=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.addEventListener('click',()=>{send(state.conn,'answer',{requestId:data.requestId,index});g.classList.remove('on')});go.append(b)});box.append(go);g.append(box);g.classList.add('on');
   };
-  const showPrivate=text=>{
-    const g=$('gp');g.replaceChildren();const box=document.createElement('div');box.className='gpb';const h=document.createElement('h3');h.textContent='只有你看得到';const sub=document.createElement('div');sub.className='gs';sub.textContent=text;const go=document.createElement('div');go.className='go';const b=document.createElement('button');b.textContent='確定';b.addEventListener('click',()=>g.classList.remove('on'));go.append(b);box.append(h,sub,go);g.append(box);g.classList.add('on');
+  const showPrivate=(text,title)=>{
+    const g=$('gp');g.replaceChildren();const box=document.createElement('div');box.className='gpb';const h=document.createElement('h3');h.textContent=title||'只有你看得到';const sub=document.createElement('div');sub.className='gs';fillSub(sub,text);const go=document.createElement('div');go.className='go';const b=document.createElement('button');b.textContent='確定';b.addEventListener('click',()=>g.classList.remove('on'));go.append(b);box.append(h,sub,go);g.append(box);g.classList.add('on');
   };
   const hostLeft=()=>{
     if(state.role!=='client')return;state.started=false;state.conn=null;try{state.peer?.destroy()}catch{}state.peer=null;
@@ -204,7 +206,7 @@
   const viewFor=(G,viewer)=>{
     if(!G||!Array.isArray(G.pl)||!Number.isInteger(viewer)||!G.pl[viewer])return null;
     const show=!!G.show;
-    return{mode:'online-client',viewer,n:G.n,wt:G.wt,round:G.round,show,pl:G.pl.map(x=>({i:x.i,nm:x.nm,h:(show||x.i===viewer)?[...x.h]:x.h.map(()=>0),d:[...x.d],alive:!!x.alive,pr:!!x.pr,tk:x.tk||0,ko:!!x.ko})),first:G.first,cur:G.cur,dk:Array(G.dk.length).fill(0),aside:0,pub:[...G.pub],spot:G.spot||null,ready:1,sel:null,pick:0,pop:G.pop,hid:viewer===G.cur?G.hid:null,hidO:null,sw:G.sw?Array.from(G.sw):null,dealing:!!G.dealing,dealt:Array.isArray(G.dealt)?[...G.dealt]:Array(G.n).fill(true),dw:G.netPhase==='draw'?1:0,netPhase:G.netPhase||'',netStatus:G.netStatus||''};
+    return{mode:'online-client',viewer,n:G.n,wt:G.wt,round:G.round,show,pl:G.pl.map(x=>({i:x.i,nm:x.nm,h:(show||x.i===viewer)?[...x.h]:x.h.map(()=>0),d:[...x.d],alive:!!x.alive,pr:!!x.pr,tk:x.tk||0,ko:!!x.ko})),first:G.first,cur:G.cur,dk:Array(G.dk.length).fill(0),aside:0,pub:[...G.pub],spot:G.spot||null,ready:1,sel:null,pick:0,pop:G.pop,hid:viewer===G.cur?G.hid:null,hidO:null,sw:G.sw?Array.from(G.sw):null,dealing:!!G.dealing,dealt:Array.isArray(G.dealt)?[...G.dealt]:Array(G.n).fill(true),dw:G.netPhase==='draw'?1:0,settle:G.settle?{w:[...G.settle.w],fin:[...G.settle.fin]}:null,netPhase:G.netPhase||'',netStatus:G.netStatus||''};
   };
   const publishState=G=>{
     if(state.role!=='host'||!state.started||!G||G.mode!=='online')return;
@@ -220,7 +222,7 @@
     return a;
   };
   const broadcastRoundEnd=winners=>{for(const p of state.seats)if(p&&p.i>0&&p.conn)send(p.conn,'round-end',{winners:winners.map(x=>x.nm)})};
-  const notifyPrivate=(seat,kind,text)=>{if(seat>0)sendToSeat(seat,'private',{kind,text:String(text).replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').slice(0,220)})};
+  const notifyPrivate=(seat,kind,text,title)=>{if(seat>0)sendToSeat(seat,'private',{kind,title,text:String(text).replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').slice(0,220)})};
   const sendStatus=text=>{for(const p of state.seats)if(p&&p.i>0&&p.conn)send(p.conn,'status',{text:String(text).slice(0,140)})};
   const share=()=>{};
   $('onlineBack').addEventListener('click',()=>{resetPeer();$('online').classList.remove('on');$('main').classList.remove('online');$('main').classList.add('pick')});

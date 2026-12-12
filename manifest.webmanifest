@@ -1,0 +1,32 @@
+{
+  "name": "櫻花密令",
+  "short_name": "櫻花密令",
+  "description": "日式戰國風推理卡牌桌遊",
+  "start_url": "./櫻花密令_手機音樂版.html",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#fff6f4",
+  "theme_color": "#fff6f4",
+  "lang": "zh-Hant",
+  "icons": [
+    {
+      "src": "images/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "images/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "images/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

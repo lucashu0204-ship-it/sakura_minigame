@@ -270,6 +270,45 @@ em.x{background:#fbe8e6!important;color:#a8322a!important}
 .pub i{font-style:normal;background:rgba(255,246,244,.88);color:#6b4a60;border-radius:3px;padding:0 .3em;margin-left:2px;text-shadow:none}
 @media (prefers-reduced-motion:reduce){.op.cu,.me.cu,.op.ko em.x,.me.ko em.x,.gb .hc.sel{animation:none}#bn.on{animation:none;opacity:1}}
 .rswait{color:#f1e3ea;font-size:.85rem;letter-spacing:.08em}
+#info{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(40,20,40,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);z-index:6;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+#info.on{display:flex}
+.ib{display:flex;flex-direction:column;width:min(840px,96vw);height:min(94%,370px);background:rgba(255,255,255,.97);border:2px solid #c8a45a;border-radius:12px;overflow:hidden}
+.ih{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 12px 0;border-bottom:1px solid #eadfe6;flex:none}
+.itabs{display:flex;gap:2px}
+.itabs button{font:inherit;font-size:.95rem;letter-spacing:.15em;color:var(--ink);background:none;border:0;border-bottom:2px solid transparent;padding:.55em .8em;cursor:pointer}
+.itabs button.on{border-bottom-color:var(--seal);color:var(--seal);font-weight:700}
+.ih .pback{min-height:0;padding:.25em .9em;font-size:.85rem}
+.ibody{flex:1;min-height:0;overflow:auto;padding:8px 12px 10px;-webkit-overflow-scrolling:touch}
+.igrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px}
+.irow{display:flex;gap:8px;align-items:center;padding:4px 8px;border-radius:8px;background:#fbf7f9}
+.irow .it{min-width:0;flex:1;align-items:flex-start;gap:1px}
+.irow b{font-size:.85rem;text-align:left}
+.irow small{display:block;font-size:.72rem;line-height:1.4;color:#5a4a58;text-align:left}
+.irem{flex:none;text-align:center;font-size:.65rem;color:#8a7684;min-width:48px}
+.irem strong{display:block;font-size:1.2rem;color:var(--seal);line-height:1.1}
+.irem.z strong{color:#bbb}
+.pips{display:flex;gap:2px;justify-content:center;margin-top:3px}
+.pips i{width:7px;height:7px;border-radius:50%;border:1.5px solid #d99aae}
+.pips i.f{background:#d99aae}
+.inote{margin:8px 2px 0;font-size:.72rem;color:#8a7684;line-height:1.5}
+.llog .lr{font-size:.78rem;color:#8a7684;margin:8px 0 2px;font-weight:700}
+.llog p{margin:0;padding:3px 6px;font-size:.85rem;line-height:1.45;border-bottom:1px solid #f1e8ee;text-align:left}
+.llog p:last-child{background:#fff6e6}
+.llog .none{color:#8a7684;font-size:.85rem;padding:12px}
+.mc.xs{height:clamp(40px,12vh,56px)}
+.coach{width:min(430px,46vw);background:#fffaf0;border:2px solid #e6b94a;border-radius:10px;padding:6px 12px;text-align:left;font-size:.9rem;line-height:1.5;box-shadow:0 0 18px rgba(255,217,138,.55)}
+.coach b{display:block;font-weight:700;color:#7a4a00}
+.coach small{display:block;color:#8a7684;margin-top:2px;font-size:.75rem}
+.coach.shake{animation:ko .4s}
+#game:not(.tut) .coach{display:none}
+#game.tut .msg{display:none}
+.hc.hl .mc{box-shadow:0 0 0 3px #ffd98a,0 0 18px rgba(255,217,138,.95)}
+.dkp.hl{animation:glow 1.1s ease-in-out infinite}
+.go button.tgt{border-color:var(--seal);box-shadow:0 0 0 3px rgba(179,50,74,.35)}
+.go button:disabled{opacity:.35;cursor:not-allowed}
+.tkw{color:#ffe9b0;margin-top:4px;max-width:560px;line-height:1.5}
+@media (max-height:340px){.mc.xs{height:38px}.irow small{font-size:.66rem}.coach{font-size:.78rem;padding:4px 8px}}
+@media (prefers-reduced-motion:reduce){.coach.shake,.dkp.hl{animation:none}}
 .toast{position:absolute;left:50%;bottom:calc(8% + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:rgba(58,32,56,.92);color:var(--paper);padding:.6em 1.4em;border-radius:4px;font-size:.95rem;letter-spacing:.15em;opacity:0;pointer-events:none;transition:opacity .3s}
 .toast.show{opacity:1}
 .tap{position:absolute;left:0;right:0;bottom:calc(9% + env(safe-area-inset-bottom,0px));text-align:center;font-size:1.05rem;letter-spacing:.35em;text-shadow:0 1px 10px rgba(255,246,244,.95);animation:breathe 2.8s ease-in-out infinite}
@@ -319,7 +358,7 @@ button:focus-visible{outline:3px solid var(--seal);outline-offset:-6px}
     </div>
   </section>
   <section id="rules" aria-label="規則說明">
-    <header class="rh"><span class="rlogo">櫻花密令</span><span class="rcount" id="rc"></span><button class="pback" id="rback">離開</button></header>
+    <header class="rh"><span class="rlogo">櫻花密令</span><span class="rcount" id="rc"></span><button class="pback" id="tutGo">跳到互動教學</button><button class="pback" id="rback">離開</button></header>
     <div class="rp" id="rp"><h2 id="rt"></h2><p class="rg" id="rg"></p><div class="ri" id="ri"></div><div class="rx" id="rx"></div></div>
     <footer class="rf"><button id="rprev">上一頁</button><div class="dots" id="rd"></div><button id="rnext" class="nx">下一頁</button></footer>
   </section>
@@ -360,13 +399,14 @@ button:focus-visible{outline:3px solid var(--seal);outline-offset:-6px}
     <footer class="rf" style="justify-content:center"><button class="nx" id="go">開戰</button></footer>
   </section>
   <section id="game" aria-label="對局">
-    <div class="gtop"><span id="gc"></span><div class="gactions"><button class="pback" id="gameSetBtn" aria-label="開啟設定">設定</button><button class="pback" id="gameback">離開</button></div></div>
+    <div class="gtop"><span id="gc"></span><div class="gactions"><button class="pback" id="gameInfoBtn" aria-label="牌局資訊">資訊</button><button class="pback" id="gameSetBtn" aria-label="開啟設定">設定</button><button class="pback" id="gameback">離開</button></div></div>
     <div class="gt" id="gt"></div>
-    <div class="gm"><div class="dkp" id="dkp"></div><div class="spot" id="spot"></div><div class="msg" id="msg"></div></div>
+    <div class="gm"><div class="dkp" id="dkp"></div><div class="spot" id="spot"></div><div class="msg" id="msg"></div><div class="coach" id="coach"><b id="ct"></b><small id="ce"></small></div></div>
     <div class="gb" id="gb"></div>
     <div id="gp"></div>
     <div id="bn"></div>
     <div id="rs"></div>
+    <div id="info"></div>
     <div id="gq"></div>
   </section>
   <div class="toast" id="toast" role="status"></div>
@@ -484,11 +524,11 @@ const S=[
 {t:'本局結算',g:'牌堆抽完，或只剩 1 人時結算',i:mc(5,'手牌 5','in')+mc(5,'手牌 5','in')+ar+'<div class="it"><span class="bd">比棄牌總和</span></div>',l:['只剩 1 人時，那人直接獲勝。','牌堆抽完時，比手牌數字，最大者獲勝。','平手時，比各自棄牌數字的總和，較大者獲勝；仍平手則雙方各得 1 枚。']},
 {t:'櫻花信物',g:'贏得一局，獲得 1 枚櫻花信物',i:tk(7,'2 人局')+tk(5,'3 人局')+tk(4,'4 人局'),l:['最先集滿指定數量信物的玩家，贏得整場遊戲。','2 人局 7 枚，3 人局 5 枚，4 人局 4 枚。','第一局先手隨機，之後由上一局的勝者先手。']},
 {t:'進階小技巧',g:'記住這幾點，更容易獲勝',i:mc(8,'藏好公主','in')+mc(1,'留意棄牌','in')+mc(7,'抓準時機','in'),l:['手上有公主時，盡量別被偷看、交換或猜中。','記下棄牌，推理對手手上可能是哪一張。','前期用浪人與足輕收集情報，再選擇出手時機。']},
-{t:'準備出發',g:'規則都記住了嗎？',i:mc(8,'保護公主','in')+mc(1,'大膽猜測','in')+mc(6,'見機交換','in'),l:['玩個幾局，就會熟悉每個角色出手的時機。','現在就開始你的第一場對局吧！']}];
+{t:'準備出發',g:'規則都記住了嗎？',i:mc(8,'保護公主','in')+mc(1,'大膽猜測','in')+mc(6,'見機交換','in'),l:['玩個幾局，就會熟悉每個角色出手的時機。','接下來進入互動教學，用固定的牌局練習每個角色。']}];
 const $=x=>document.getElementById(x);let ix=0;
 $('rd').innerHTML=S.map(()=>'<span></span>').join('');
-function rr(){const s=S[ix];$('rt').innerHTML=`<em>${ix+1}</em>${s.t}`;$('rg').textContent=s.g;$('ri').innerHTML=s.i;$('rx').innerHTML=s.l.map((x,k)=>`<p class="${k?'g':''}">${x}</p>`).join('');$('rc').textContent=`新手教學　${ix+1} / ${S.length}`;$('rprev').disabled=!ix;$('rnext').textContent=ix==S.length-1?'前往對戰':'下一頁';[...$('rd').children].forEach((d,k)=>d.classList.toggle('on',k==ix));const p=$('rp');p.classList.remove('sw');void p.offsetWidth;p.classList.add('sw');}
-const nx=()=>{if(ix==S.length-1){m.classList.remove('rules');openSetup();}else{ix++;rr();}},pv=()=>{if(ix){ix--;rr();}};
+function rr(){const s=S[ix];$('rt').innerHTML=`<em>${ix+1}</em>${s.t}`;$('rg').textContent=s.g;$('ri').innerHTML=s.i;$('rx').innerHTML=s.l.map((x,k)=>`<p class="${k?'g':''}">${x}</p>`).join('');$('rc').textContent=`新手教學　${ix+1} / ${S.length}`;$('rprev').disabled=!ix;$('rnext').textContent=ix==S.length-1?'開始互動教學':'下一頁';[...$('rd').children].forEach((d,k)=>d.classList.toggle('on',k==ix));const p=$('rp');p.classList.remove('sw');void p.offsetWidth;p.classList.add('sw');}
+const nx=()=>{if(ix==S.length-1){startTutorial();}else{ix++;rr();}},pv=()=>{if(ix){ix--;rr();}};
 function openTut(){ix=0;rr();m.classList.remove('pick');m.classList.add('rules');}
 $('rulesBtn')?.addEventListener('click',openTut);
 $('rback').addEventListener('click',()=>{m.classList.remove('rules');m.classList.add('pick');});
@@ -537,7 +577,7 @@ $('gameback').addEventListener('click',async()=>{if($('gq').classList.contains('
 const cd=(v,c='')=>{const q=P[v];return `<div class="mc fc ${c}" style="--b:${q[0]};--d:${q[1]};--n:${q[2]}"><span class="fn">${v}</span><span class="fa fa${v}"></span><span class="fm">${q[3]}</span></div>`};
 {const st=document.createElement('style');st.textContent=DI.map((u,i)=>`.fa${i+1}{background-image:url("${u}")}`).join('');document.head.appendChild(st);}
 const cb=c=>`<div class="mc back ${c||''}" style="--n:#b3324a"><b>櫻</b></div>`;
-const CT=[0,5,2,2,2,2,1,1,1],SPD=/[?&]fast/.test(location.search)?.03:1.7,L=[],wait=ms=>new Promise(r=>setTimeout(r,ms*SPD)),setMsg=x=>{L.push(x);if(L.length>3)L.shift();$('msg').innerHTML=L.map((t,i)=>`<div${i<L.length-1?' class="old"':''}>${t}</div>`).join('')};
+const CT=[0,5,2,2,2,2,1,1,1],SPD=/[?&]fast/.test(location.search)?.03:1.7,L=[],LOG=[],wait=ms=>new Promise(r=>setTimeout(r,ms*SPD)),setMsg=x=>{L.push(x);if(L.length>3)L.shift();if(G&&(!LOG.length||LOG[LOG.length-1].t!==x)){LOG.push({r:G.round,t:String(x)});if(LOG.length>240)LOG.shift()}if(G&&G.tut)$('ce').textContent=x;if($('info').classList.contains('on')&&infoTab==1)infoRender();$('msg').innerHTML=L.map((t,i)=>`<div${i<L.length-1?' class="old"':''}>${t}</div>`).join('')};
 const sh=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 let sfxVol=Math.min(1,Math.max(0,Number(ld('sfxVol','1'))));if(!Number.isFinite(sfxVol))sfxVol=1;const SV=()=>sfxVol;
 const AC=typeof window!='undefined'?(window.AudioContext||window.webkitAudioContext):null;
@@ -550,7 +590,7 @@ const sfx=n=>{try{SX[n]()}catch(e){}};
 const stg=()=>{try{return JSON.parse(ld('st','{"g":0,"w":0,"r":0}'))}catch(e){return{g:0,w:0,r:0}}};
 const stu=()=>{const a=stg();$('stt').textContent=a.g||a.r?`共 ${a.g} 場，勝 ${a.w} 場　・　贏下 ${a.r} 局`:'還沒有紀錄';};
 stu();$('stclr').addEventListener('click',()=>{sv('st','{"g":0,"w":0,"r":0}');stu();});
-const cf=(h,sub,o)=>new Promise(r=>{const g=$('gq');g.innerHTML=`<div class="gpb"><h3>${h}</h3><div class="gs">${sub}</div><div class="go">${o.map((x,i)=>`<button data-i="${i}">${x.t}</button>`).join('')}</div></div>`;g.classList.add('on');g.onclick=e=>{const b=e.target.closest('button');if(b){g.classList.remove('on');r(o[+b.dataset.i].v)}}});
+const cf=(h,sub,o)=>new Promise(r=>{const g=$('gq');g.innerHTML=`<div class="gpb"><h3>${h}</h3><div class="gs">${sub}</div><div class="go">${o.map((x,i)=>`<button data-i="${i}"${x.dis?' disabled':''}${x.tgt?' class="tgt"':''}>${x.t}</button>`).join('')}</div></div>`;g.classList.add('on');g.onclick=e=>{const b=e.target.closest('button');if(b){g.classList.remove('on');r(o[+b.dataset.i].v)}}});
 let G,gid=0;
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,qr=q=>{const e=document.querySelector(q);return e&&e.getBoundingClientRect()};
 function FLY(h,a,b,ms,o={}){if(RM||!a||!b||!a.width)return Promise.resolve();const e=document.createElement('div');e.className='fly';
@@ -561,49 +601,50 @@ if(o.flip){const k={duration:T*.65,delay:T*.2,easing:'ease-in-out',fill:'forward
 return an.finished.then(()=>e.remove(),()=>e.remove());}
 const viewIndex=()=>G.mode==='online-client'?G.viewer:G.mode=='local'&&!G.dealing?G.cur:0,isHuman=p=>G.mode=='local'||p.i===0||(G.mode==='online'&&!p.ai&&!p.autoTurn&&p.connected),oq=p=>qr(`#gt .op[data-pid="${p.i}"] .oc .mc:last-child`)||qr(`#gt .op[data-pid="${p.i}"]`),seatRect=p=>p.i===viewIndex()?qr('#gb .hc .mc'):oq(p);
 const cdm=s=>String(s).replace(/\[\[card:([1-8])\]\]/g,(_,n)=>cd(+n,'md'));
-const askLocal=(h,o,sub)=>new Promise(r=>{const g=$('gp');g.innerHTML=`<div class="gpb"><h3>${h}</h3>${sub?`<div class="gs">${cdm(sub)}</div>`:''}<div class="go">${o.map((x,i)=>`<button data-i="${i}">${x.t}</button>`).join('')}</div></div>`;g.classList.add('on');g.onclick=e=>{const b=e.target.closest('button');if(b){g.classList.remove('on');r(o[+b.dataset.i].v)}}});
+const askLocal=(h,o,sub)=>new Promise(r=>{const g=$('gp');g.innerHTML=`<div class="gpb"><h3>${h}</h3>${sub?`<div class="gs">${cdm(sub)}</div>`:''}<div class="go">${o.map((x,i)=>`<button data-i="${i}"${x.dis?' disabled':''}${x.tgt?' class="tgt"':''}>${x.t}</button>`).join('')}</div></div>`;g.classList.add('on');g.onclick=e=>{const b=e.target.closest('button');if(b){g.classList.remove('on');r(o[+b.dataset.i].v)}}});
 const tell=(seat,h,sub)=>{const pl=G.pl[seat];if(G.mode==='online'&&seat>0){if(!pl||pl.ai||pl.autoTurn||!pl.connected)return Promise.resolve(1);return window.SakuraOnline.askRemote(seat,h,[{t:'確定',v:1}],sub,Date.now()+30000)}return askLocal(h,[{t:'確定',v:1}],sub)};
-const ask=(h,o,sub)=>G&&G.mode==='online'&&G.cur!==0?(G.pl[G.cur].autoTurn?Promise.resolve(window.SakuraGameBridge.timeoutChoice(G.cur,o)):window.SakuraOnline.askRemote(G.cur,h,o,sub,G.netDeadline)):new Promise(r=>{const g=$('gp');g.innerHTML=`<div class="gpb"><h3>${h}</h3>${sub?`<div class="gs">${cdm(sub)}</div>`:''}<div class="go">${o.map((x,i)=>`<button data-i="${i}">${x.t}</button>`).join('')}</div></div>`;g.classList.add('on');g.onclick=e=>{const b=e.target.closest('button');if(b){g.classList.remove('on');r(o[+b.dataset.i].v)}}});
+const ask=(h,o,sub)=>G&&G.mode==='online'&&G.cur!==0?(G.pl[G.cur].autoTurn?Promise.resolve(window.SakuraGameBridge.timeoutChoice(G.cur,o)):window.SakuraOnline.askRemote(G.cur,h,o,sub,G.netDeadline)):new Promise(r=>{const g=$('gp');g.innerHTML=`<div class="gpb"><h3>${h}</h3>${sub?`<div class="gs">${cdm(sub)}</div>`:''}<div class="go">${o.map((x,i)=>`<button data-i="${i}"${x.dis?' disabled':''}${x.tgt?' class="tgt"':''}>${x.t}</button>`).join('')}</div></div>`;g.classList.add('on');g.onclick=e=>{const b=e.target.closest('button');if(b){g.classList.remove('on');r(o[+b.dataset.i].v)}}});
 function render(){
 const me=G.pl[viewIndex()],local=G.mode=='local'||G.mode==='online-client',reveal=G.show||(!local&&G.mode!=='online-client'&&me.i===0)||(local&&G.ready);
 G.fo=me.alive&&me.h.length==2&&me.h.includes(7)&&(me.h.includes(5)||me.h.includes(6));
-$('gc').textContent=`對局　第 ${G.round} 局　目標 ${G.wt} 枚`;
+$('gc').textContent=(G.tut?`互動教學　第 ${G.tut.i+1} / ${TUT.length} 課`:`對局　第 ${G.round} 局　目標 ${G.wt} 枚`);
 const st=p=>(p.pr?'<em>保護中</em>':'')+(p.alive?'':'<em class="x">淘汰</em>');
 const dc=p=>`<div class="od">${p.d.map(v=>`<i>${v}</i>`).join('')}</div>`;
 $('gt').innerHTML=G.pl.filter(p=>p.i!==me.i).map(p=>`<div class="op${G.cur==p.i&&p.alive?' cu':''}${p.alive?'':' out'}${p.ko?' ko':''}${p.pr?' sh':''}" data-pid="${p.i}"><div class="pn">${p.nm}<span>信物 ×${p.tk}</span></div><div class="oc">${p.alive?p.h.map((v,j)=>G.show?cd(v,'sm'):cb('sm'+((G.hidO===p.i&&j==p.h.length-1)||(G.sw&&G.sw.includes(p.i))?' hid':'')+(G.dealing&&!G.dealt[p.i]?' deal-hidden':''))).join(''):''}</div>${dc(p)}${st(p)}</div>`).join('');
-$('dkp').className='dkp'+(G.dw?' pk':'');$('dkp').innerHTML=cb('md')+`<span>${G.dw?'點擊牌堆抽牌':'牌堆 '+G.dk.length}</span>`+(G.pub.length?`<div class="pub">公開：${G.pub.map(v=>`<i>${v}</i>`).join('')}</div>`:'');
+$('dkp').className='dkp'+(G.dw?' pk':'')+(G.tut&&G.tut.hlDeck?' hl':'');$('dkp').innerHTML=cb('md')+`<span>${G.dw?'點擊牌堆抽牌':'牌堆 '+G.dk.length}</span>`+(G.pub.length?`<div class="pub">公開：${G.pub.map(v=>`<i>${v}</i>`).join('')}</div>`:'');
 const sv0=me.h[G.sel],ci=`<div class="ci${sv0||G.pick?'':' empty'}">${sv0?`<h4>${sv0} ${P[sv0][3]}</h4><p>${DT[sv0-1][3]}</p><small>${G.fo&&sv0!=7?'手上有大名或侍衛，必須打出軍師':G.pick?'再點一次，打出這張牌':''}</small>`:'<small>點選一張牌，查看功能</small>'}</div>`;
-$('gb').innerHTML=`<div class="me${G.cur==me.i&&me.alive?' cu':''}${me.ko?' ko':''}${me.pr?' sh':''}"><div class="pn">${me.nm}<span>信物 ×${me.tk}</span></div>${dc(me)}${st(me)}</div><div class="gh">${me.h.map((v,k)=>`<div class="hc${G.pick?' pk':''}${G.fo&&v!=7?' dis':''}${G.hid===k||(G.sw&&G.sw.includes(me.i))?' hide':''}${G.sel===k?' sel':''}${G.pop===k?' pop':''}${G.dealing&&!G.dealt[me.i]?' deal-hidden':''}${local&&!reveal?' hide':''}" data-k="${k}">${reveal?cd(v,'lg'):cb('lg')}</div>`).join('')}</div>${ci}`;
-$('spot').className='spot'+(G.spot?' has':'');$('spot').innerHTML=G.spot?cd(G.spot,'pp'):'';G.pl.forEach(x=>x.ko=0);G.hid=null;G.pop=null;G.hidO=null;if(G.netStatus)$('msg').textContent=G.netStatus;if(G.mode==='online'&&window.SakuraOnline)window.SakuraOnline.publishState(G);}
-$('gb').addEventListener('click',e=>{const c=e.target.closest('.hc');if(!c||!G||(G.mode=='local'&&!G.ready))return;const k=+c.dataset.k;if(G.mode==='online-client'){if(G.cur!==G.viewer||G.netPhase!=='play'||!SakuraRules.validatePlay(G.pl[G.viewer].h,k)||c.classList.contains('dis'))return;if(G.sel===k){window.SakuraOnline.sendIntent('play',{cardIndex:k});G.sel=null}else{G.sel=k;sfx('tap');render()}return;}if(G.sel===k&&G.pick&&!c.classList.contains('dis')){const r=G.pick;G.pick=null;G.sel=null;r(k);}else{sfx('tap');G.sel=k;render();}});
+$('gb').innerHTML=`<div class="me${G.cur==me.i&&me.alive?' cu':''}${me.ko?' ko':''}${me.pr?' sh':''}"><div class="pn">${me.nm}<span>信物 ×${me.tk}</span></div>${dc(me)}${st(me)}</div><div class="gh">${me.h.map((v,k)=>`<div class="hc${G.pick?' pk':''}${G.fo&&v!=7?' dis':''}${G.hid===k||(G.sw&&G.sw.includes(me.i))?' hide':''}${G.sel===k?' sel':''}${G.pop===k?' pop':''}${G.tut&&G.tut.hk===k?' hl':''}${G.dealing&&!G.dealt[me.i]?' deal-hidden':''}${local&&!reveal?' hide':''}" data-k="${k}">${reveal?cd(v,'lg'):cb('lg')}</div>`).join('')}</div>${ci}`;
+$('spot').className='spot'+(G.spot?' has':'');$('spot').innerHTML=G.spot?cd(G.spot,'pp'):'';G.pl.forEach(x=>x.ko=0);G.hid=null;G.pop=null;G.hidO=null;if($('info').classList.contains('on'))infoRender();if(G.netStatus)$('msg').textContent=G.netStatus;if(G.mode==='online'&&window.SakuraOnline)window.SakuraOnline.publishState(G);}
+$('gb').addEventListener('click',e=>{const c=e.target.closest('.hc');if(!c||!G||(G.mode=='local'&&!G.ready))return;const k=+c.dataset.k;if(G.tut&&G.tut.hk!=null&&G.tut.hk>=0&&k!==G.tut.hk){coach('請先點亮起的那張牌',1);return;}if(G.mode==='online-client'){if(G.cur!==G.viewer||G.netPhase!=='play'||!SakuraRules.validatePlay(G.pl[G.viewer].h,k)||c.classList.contains('dis'))return;if(G.sel===k){window.SakuraOnline.sendIntent('play',{cardIndex:k});G.sel=null}else{G.sel=k;sfx('tap');render()}return;}if(G.sel===k&&G.pick&&!c.classList.contains('dis')){const r=G.pick;G.pick=null;G.sel=null;r(k);}else{sfx('tap');G.sel=k;render();if(G.tut)tutHook('sel')}});
 $('dkp').addEventListener('click',()=>{if(G&&G.mode==='online-client'){if(G.cur===G.viewer&&G.netPhase==='draw')window.SakuraOnline.sendIntent('draw');return}if(G&&G.dw&&G.dr){sfx('deck');const r=G.dr;G.dr=null;r();}});
-function startGame(){gid++;L.length=0;$('rs').classList.remove('on');const online=playMode==='online',n=online?window.SakuraOnline.roomState().max:np,local=playMode==='local';G={n,wt,mode:online?'online':playMode,ready:0,round:0,show:0,pl:online?window.SakuraOnline.playersForGame():Array.from({length:n},(_,i)=>({i,nm:local?`玩家 ${i+1}`:i?'電腦 '+'ABC'[i-1]:'你',h:[],d:[],alive:1,pr:0,tk:0})),first:Math.floor(Math.random()*n),netPhase:'draw',netStatus:''};$('gp').classList.remove('on');$('game').classList.remove('on');round(gid);}async function round(my){
-G.round++;G.show=0;G.ready=0;const dk=[];for(let v=1;v<=8;v++)for(let k=0;k<CT[v];k++)dk.push(v);sh(dk);G.dk=dk;G.aside=dk.pop();G.pub=G.n==2?[dk.pop(),dk.pop(),dk.pop()]:[];
+function startGame(){gid++;L.length=0;LOG.length=0;$('info').classList.remove('on');$('game').classList.remove('tut');$('rs').classList.remove('on');const online=playMode==='online',n=online?window.SakuraOnline.roomState().max:np,local=playMode==='local';G={n,wt,mode:online?'online':playMode,ready:0,round:0,show:0,pl:online?window.SakuraOnline.playersForGame():Array.from({length:n},(_,i)=>({i,nm:local?`玩家 ${i+1}`:i?'電腦 '+'ABC'[i-1]:'你',h:[],d:[],alive:1,pr:0,tk:0})),first:Math.floor(Math.random()*n),netPhase:'draw',netStatus:''};$('gp').classList.remove('on');$('game').classList.remove('on');round(gid);}async function round(my){
+G.round++;G.show=0;G.ready=0;const dk=[];for(let v=1;v<=8;v++)for(let k=0;k<CT[v];k++)dk.push(v);sh(dk);if(G.tut){const L0=TUT[G.tut.i];G.tut.lesson=L0;dk.length=0;dk.push(...[L0.aside,...L0.pub,L0.you,L0.teacher,...L0.draws].reverse());G.first=0}G.dk=dk;G.aside=dk.pop();G.pub=G.n==2?[dk.pop(),dk.pop(),dk.pop()]:[];
 G.pl.forEach(p=>{p.h=[dk.pop()];p.d=[];p.alive=1;p.pr=0});G.cur=G.first;G.dealing=1;G.dealt=Array(G.n).fill(false);
-setMsg(`第 ${G.round} 局開始，由${G.pl[G.cur].nm}先手`);G.hid=0;render();bn(`第 ${G.round} 局`);await wait(1000);
+setMsg(`第 ${G.round} 局開始，由${G.pl[G.cur].nm}先手`);G.hid=0;render();bn(G.tut?`第 ${G.tut.i+1} 課　${G.tut.lesson.t}`:`第 ${G.round} 局`);await wait(1000);
 for(const p of G.pl){if(gid!=my)return;sfx('draw');const dest=p.i===0?qr('#gb .hc .mc'):oq(p);const reveal=p.i===0&&G.mode=='single';await FLY(cb(),qr('#dkp .mc'),dest,380,reveal?{arc:-30,flip:cd(p.h[0])}:{arc:p.i?16:-30});G.dealt[p.i]=true;render();}
 G.dealing=0;G.pop=0;render();await wait(900);
 try{while(gid==my){if(await turn(my))break;}if(gid==my)await endRound(my);}catch(e){if(gid!=my)return;const r=await ask('發生了預期外的錯誤',[{t:'重新開局',v:1},{t:'回主選單',v:0}],String(e&&e.message||e));if(gid!=my)return;if(r)startGame();else{gid++;m.classList.remove('game');}}}
 async function turn(my){
 const p=G.pl[G.cur],ai=(G.mode==='single'&&p.i!==0)||(G.mode==='online'&&!!p.ai),remote=G.mode==='online'&&p.i!==0&&!ai;let autoTurn=ai;p.pr=0;G.sel=null;G.netStatus='';G.netPhase='draw';G.netDeadline=Date.now()+45000;
 if(G.mode==='local'){G.ready=0;render();await ask(`${p.nm}的回合`,[{t:'準備好了'}],'請把裝置交給這位玩家，確認後會顯示他的手牌。');if(gid!=my)return true;G.ready=1;}render();
-if(ai){setMsg(`輪到${p.nm}`);await wait(700)}
+if(ai){setMsg(`輪到${p.nm}`);if(G.tut)coach(G.tut.lesson.ai||'老師的回合：看看他做了什麼。');await wait(700)}
 else if(remote){setMsg(`輪到${p.nm}：點擊牌堆抽牌`);G.dw=1;render();const draw=await window.SakuraOnline.waitIntent(p.i,'draw',()=>SakuraRules.validateIntent(G,p.i,{action:'draw'}).ok,G.netDeadline);G.dw=0;if(gid!=my)return true;if(!draw){autoTurn=true;G.netStatus=`${p.nm}抽牌逾時，電腦代打本回合`}}
-else{setMsg(G.mode=='local'?`輪到${p.nm}：點擊牌堆抽牌`:'輪到你了：點擊牌堆抽牌');sfx('turn');G.dw=1;render();await new Promise(r=>{G.dr=r});G.dw=0;if(gid!=my)return true}
+else{setMsg(G.mode=='local'?`輪到${p.nm}：點擊牌堆抽牌`:'輪到你了：點擊牌堆抽牌');sfx('turn');G.dw=1;if(G.tut)tutHook('draw');render();await new Promise(r=>{G.dr=r});G.dw=0;if(gid!=my)return true}
 p.h.push(G.dk.pop());const hk=autoTurn?null:p.h.length-1;G.hid=hk;G.hidO=ai?p.i:null;G.netPhase='play';render();if(autoTurn)setMsg(`${p.nm}抽了一張牌`);
 sfx('draw');await FLY(cb(),qr('#dkp .mc'),autoTurn?oq(p):qr(`#gb .hc[data-k="${hk}"] .mc`),450,autoTurn?{arc:16}:{arc:-26,flip:cd(p.h[hk])});if(gid!=my)return true;G.pop=hk;render();await wait(autoTurn?600:300);
 if(!autoTurn)setMsg('請點選一張牌，再點一次打出');let k;
 if(autoTurn)k=aiPick(p);else if(remote){const intent=await window.SakuraOnline.waitIntent(p.i,'play',x=>SakuraRules.validateIntent(G,p.i,x).ok,G.netDeadline);if(intent)k=intent.cardIndex;else{autoTurn=true;k=aiPick(p);G.netStatus=`${p.nm}出牌逾時，電腦代打本回合`}}
-else k=await new Promise(r=>{G.pick=r;render()});
+else{if(G.tut)tutHook('pick');k=await new Promise(r=>{G.pick=r;render()})}
 if(gid!=my)return true;p.autoTurn=autoTurn;G.netPhase='resolve';render();await play(p,k,my);p.autoTurn=false;if(gid!=my)return true;
 if(G.pl.filter(x=>x.alive).length==1||!G.dk.length)return true;do{G.cur=(G.cur+1)%G.n}while(!G.pl[G.cur].alive);G.ready=0;G.netPhase='draw';G.netStatus='';render();await wait(350);return false;
 }
 const kill=p=>{sfx('ko');p.alive=0;p.ko=1;p.d.push(...p.h);p.h=[];};
 async function play(p,k,my){
-const ai=(G.mode==='single'&&p.i!==0)||(G.mode==='online'&&!!(p.ai||p.autoTurn)),a=ai?oq(p):qr(`#gb .hc[data-k="${k}"] .mc`);if(!SakuraRules.validatePlay(p.h,k))throw new Error('不合法的出牌選擇');const v=p.h.splice(k,1)[0];render();setMsg(`${p.nm}打出了【${P[v][3]}】`);sfx('play');await(ai?FLY(cb(),a,qr('#spot'),680,{arc:-26,rot:5,flip:cd(v)}):FLY(cd(v),a,qr('#spot'),560,{arc:-30,rot:-4}));if(gid!=my)return;G.spot=v;render();await wait(800);
-const legal=SakuraRules.legalTargets(G.pl,p.i,v),T=legal.map(i=>G.pl[i]);let t=null;if([1,2,3,4,6].includes(v)){if(!T.length){setMsg('沒有可以指定的對象，效果落空');await wait(1000);await dsc(p,v,my);return}t=ai?aiTarget(p,v,T):T.length===1?T[0]:await ask(`【${P[v][3]}】選擇對象`,T.map(x=>({t:x.nm+(x===p?'（自己）':''),v:x})))}if(gid!=my)return;if(t&&ai){setMsg(`${p.nm}指定了${t===p?'自己':t.nm}`);await wait(900)}
-let guess=null;if(v===1){guess=ai?aiGuess(p):await ask('猜他的手牌',[2,3,4,5,6,7,8].map(n=>({t:`${n} ${P[n][3]}`,v:n})));if(gid!=my)return;setMsg(`${p.nm}猜 ${t.nm} 手上是【${P[guess][3]}】`);await wait(700)}
+const ai=(G.mode==='single'&&p.i!==0)||(G.mode==='online'&&!!(p.ai||p.autoTurn)),a=ai?oq(p):qr(`#gb .hc[data-k="${k}"] .mc`);if(!SakuraRules.validatePlay(p.h,k))throw new Error('不合法的出牌選擇');if(G.tut)G.tut.hk=null;const v=p.h.splice(k,1)[0];render();setMsg(`${p.nm}打出了【${P[v][3]}】`);sfx('play');await(ai?FLY(cb(),a,qr('#spot'),680,{arc:-26,rot:5,flip:cd(v)}):FLY(cd(v),a,qr('#spot'),560,{arc:-30,rot:-4}));if(gid!=my)return;G.spot=v;render();await wait(800);
+const legal=SakuraRules.legalTargets(G.pl,p.i,v),T=legal.map(i=>G.pl[i]);let t=null;if([1,2,3,4,6].includes(v)){if(!T.length){setMsg('沒有可以指定的對象，效果落空');await wait(1000);await dsc(p,v,my);return}t=ai?aiTarget(p,v,T):T.length===1?T[0]:await ask(`【${P[v][3]}】選擇對象`,T.map(x=>({t:x.nm+(x===p?'（自己）':''),v:x,dis:!!(G.tut&&x.i!==1),tgt:!!(G.tut&&x.i===1)})),G.tut?'教學提示：這一課請選「老師」':undefined)}if(gid!=my)return;if(t&&ai){setMsg(`${p.nm}指定了${t===p?'自己':t.nm}`);await wait(900)}
+let guess=null;if(v===1){guess=ai?aiGuess(p):await ask('猜他的手牌',[2,3,4,5,6,7,8].map(n=>({t:`${n} ${P[n][3]}`,v:n,dis:!!(G.tut&&n!==G.tut.lesson.guess),tgt:!!(G.tut&&n===G.tut.lesson.guess)})),G.tut?`教學提示：老師手上是 [[card:${t.h[0]}]]，請點亮起的選項`:undefined);if(gid!=my)return;setMsg(`${p.nm}猜 ${t.nm} 手上是【${P[guess][3]}】`);await wait(700)}
 const result=SakuraRules.applyCard(G,{actorIndex:p.i,card:v,targetIndex:t?t.i:null,guess});if(!result.ok)throw new Error(`規則拒絕動作：${result.reason}`);const event=type=>result.events.find(e=>e.type===type);
+if(v===1){const e=event('guess');await judgeGuess(p,t,guess,e.correct);if(gid!=my)return}
 if(v===2){const e=event('peek');if(!ai)await tell(p.i,'偷看手牌',`${t.nm}的手牌是 [[card:${e.card}]]`);else setMsg(`${p.nm}偷看了${t.nm}的手牌`)}
 else if(v===3){const e=event('compare'),cmp=`${p.nm} [[card:${e.actorCard}]]　對　${t.nm} [[card:${e.targetCard}]]`;if(G.mode==='local')await tell(p.i,'比大小',cmp);else for(const x of [p,t])if(isHuman(x))await tell(x.i,'比大小',cmp);if(e.eliminated===null)setMsg('平手，沒有人淘汰');else setMsg(`${G.pl[e.eliminated].nm}較小，被淘汰`)}
 else if(v===4){const e=event('discard');setMsg(`${t.nm}棄掉了【${P[e.card][3]}】`);G.pl=result.state.pl;G.dk=result.state.dk;G.aside=result.state.aside;render();await wait(700);if(e.card===8)setMsg(`${t.nm}棄掉了公主，被淘汰`);else{const r=event('replacement');if(t.i>0&&G.mode==='online')window.SakuraOnline.notifyPrivate(t.i,'peek',r.card===null?'沒有可補的牌':`你補抽到 [[card:${r.card}]]`,'補抽新牌')}}
@@ -613,37 +654,84 @@ else if(v===7)setMsg('軍師沒有效果');else if(v===8)setMsg(`${p.nm}打出�
 G.pl=result.state.pl;G.dk=result.state.dk;G.aside=result.state.aside;if(result.events.some(e=>e.type==='eliminated'))sfx('ko');render();await wait(900);await dsc(p,v,my);
 }async function dsc(p,v,my){const b=p.i===viewIndex()?qr('#gb .me .od'):qr(`#gt .op[data-pid="${p.i}"] .od`);G.spot=null;render();await FLY(cd(v),qr('#spot'),b&&{left:b.left+b.width/2-6,top:b.top,width:12,height:b.height||14},400,{arc:-24,rot:25});p.d.push(v);if(gid==my)render();}
 function rem(p){const c=CT.slice();G.pl.forEach(x=>x.d.forEach(v=>c[v]--));G.pub.forEach(v=>c[v]--);p.h.forEach(v=>c[v]--);if(G.aside)c[G.aside]--;return c;}
-function aiPick(p){const f=p.h.includes(7)&&(p.h.includes(5)||p.h.includes(6));
+function aiPick(p){if(G.tut){const i=p.h.indexOf(G.tut.lesson.aiPlay);return i>=0?i:0}const f=p.h.includes(7)&&(p.h.includes(5)||p.h.includes(6));
 const sc=p.h.map((v,k)=>{const o=p.h[1-k];let x={1:5,2:4,3:o>=5?6:2,4:3,5:o==8?9:4,6:o<=3?6:1,7:2,8:-99}[v]+Math.random()*2;if(f)x=v==7?99:-99;return x});return sc[0]>=sc[1]?0:1;}
-function aiTarget(p,v,T){const o=T.filter(x=>x!==p);if(v==4&&(!o.length||p.h[0]!=8&&Math.random()<.1))return p;return o.length?o[Math.floor(Math.random()*o.length)]:p;}
-function aiGuess(p){const c=rem(p),opts=[];for(let n=2;n<=8;n++)if(c[n]>0)opts.push(n);if(!opts.length)return 8;const mx=Math.max(...opts.map(n=>c[n])),best=opts.filter(n=>c[n]===mx);return best[Math.floor(Math.random()*best.length)];}
+function aiTarget(p,v,T){if(G.tut)return T[0];const o=T.filter(x=>x!==p);if(v==4&&(!o.length||p.h[0]!=8&&Math.random()<.1))return p;return o.length?o[Math.floor(Math.random()*o.length)]:p;}
+function aiGuess(p){if(G.tut)return G.tut.lesson.aiGuess||2;const c=rem(p),opts=[];for(let n=2;n<=8;n++)if(c[n]>0)opts.push(n);if(!opts.length)return 8;const mx=Math.max(...opts.map(n=>c[n])),best=opts.filter(n=>c[n]===mx);return best[Math.floor(Math.random()*best.length)];}
 const bn=t=>{const e=$('bn');e.textContent=t;e.classList.remove('on');void e.offsetWidth;e.classList.add('on')};
 const EMB='<svg viewBox="-50 -50 100 100"><circle r="46" fill="#fff" stroke="#c8a45a" stroke-width="3"/><g fill="#b3324a"><path transform="rotate(0)" d="M0 -4C-13 -12 -13 -32 -5 -38L0 -33L5 -38C13 -32 13 -12 0 -4Z"/><path transform="rotate(72)" d="M0 -4C-13 -12 -13 -32 -5 -38L0 -33L5 -38C13 -32 13 -12 0 -4Z"/><path transform="rotate(144)" d="M0 -4C-13 -12 -13 -32 -5 -38L0 -33L5 -38C13 -32 13 -12 0 -4Z"/><path transform="rotate(216)" d="M0 -4C-13 -12 -13 -32 -5 -38L0 -33L5 -38C13 -32 13 -12 0 -4Z"/><path transform="rotate(288)" d="M0 -4C-13 -12 -13 -32 -5 -38L0 -33L5 -38C13 -32 13 -12 0 -4Z"/></g></svg>';
 async function settle(w,al,fin){const my=gid,g=$('rs'),me=G.pl[viewIndex()],local=G.mode=='local',single=al.length==1,wn=w.map(x=>x.nm).join('、'),hum=fin.length?fin.includes(me):w.includes(me);
 let why='';if(single)why=`${al[0].nm}是最後存活的人`;else{const mx=Math.max(...al.map(x=>x.h[0])),top=al.filter(x=>x.h[0]==mx);why=top.length>1?`手牌同為 ${mx}，比棄牌總和：${top.map(x=>`${x.nm} ${x.d.reduce((a,b)=>a+b,0)}`).join('、')}`:`手牌數字最大（${mx}）`;}
 const card=p=>p.alive?p.h[0]:p.d[p.d.length-1],tr=p=>{let h='';for(let i=0;i<G.wt;i++)h+=`<i data-i="${i}"${i<p.tk-(w.includes(p)?1:0)?' class="f"':''}></i>`;return h};
-g.innerHTML=`<div class="rsb"><h3 class="rst">本局結算</h3><div class="rsr">${G.pl.map(p=>`<div class="rsp" id="rp${p.i}"><div class="rtk">${EMB}</div><div class="cw"><div class="fl${p.alive?'':' on'}"><div class="ff f">${cb('xl')}</div><div class="ff b">${cd(card(p),'xl')}</div></div></div><div class="rn">${p.nm}${p.alive?'':'<em>淘汰</em>'}</div><div class="tk2">${tr(p)}</div></div>`).join('')}</div><div class="rsm" id="rsm"></div><div class="go" id="rsg"></div></div>`;
+g.innerHTML=`<div class="rsb"><h3 class="rst">${G.tut?'本課結算':'本局結算'}</h3><div class="rsr">${G.pl.map(p=>`<div class="rsp" id="rp${p.i}"><div class="rtk">${EMB}</div><div class="cw"><div class="fl${p.alive?'':' on'}"><div class="ff f">${cb('xl')}</div><div class="ff b">${cd(card(p),'xl')}</div></div></div><div class="rn">${p.nm}${p.alive?'':'<em>淘汰</em>'}</div><div class="tk2">${tr(p)}</div></div>`).join('')}</div><div class="rsm" id="rsm"></div><div class="go" id="rsg"></div></div>`;
 g.classList.add('on');await wait(700);
 for(const p of al){if(gid!=my)return 0;$('rp'+p.i).querySelector('.fl').classList.add('on');sfx('draw');await wait(520);}
 await wait(600);if(gid!=my)return 0;
 G.pl.forEach(p=>$('rp'+p.i).classList.add(w.includes(p)?'win':'dim'));
 sfx(fin.length?(local||hum?'win':'lose'):(local||hum?'score':'pass'));
-$('rsm').innerHTML=`<b>${fin.length?(local?`最終勝利：${wn}`:hum?'最終勝利！':'本場結束'):wn+' 獲勝'}</b><small>${why}</small>`;
+$('rsm').innerHTML=`<b>${fin.length?(local?`最終勝利：${wn}`:hum?'最終勝利！':'本場結束'):wn+' 獲勝'}</b><small>${why}</small>${G.tut?`<small class="tkw">${G.tut.lesson.end}</small>`:''}`;
 await wait(500);if(gid!=my)return 0;
 w.forEach(p=>$('rp'+p.i).querySelector('.rtk').classList.add('go'));await wait(650);
 w.forEach(p=>{const d=$('rp'+p.i).querySelector(`.tk2 i[data-i="${p.tk-1}"]`);if(d)d.classList.add('f','n');});sfx('tap');
 if(fin.length&&(local||hum)){const c=document.createElement('div');c.className='cf';for(let i=0;i<40;i++){const e=document.createElement('i');e.style.left=Math.random()*100+'%';e.style.setProperty('--dx',(Math.random()*160-80)+'px');e.style.animationDuration=(3+Math.random()*3)+'s';e.style.animationDelay=Math.random()*1.5+'s';c.appendChild(e);}g.appendChild(c);}
 await wait(900);if(gid!=my)return 0;
 if(G.mode==='online-client'){const b=$('rsg');b.innerHTML=`<small class="rswait">${fin.length?'等待房主選擇：再來一局或結束':'等待房主開始下一局…'}</small>`;b.classList.add('show');return 0}
-return new Promise(r=>{const b=$('rsg');b.innerHTML=fin.length?'<button data-v="1">再來一局</button><button data-v="0">回主選單</button>':'<button data-v="1">下一局</button>';b.classList.add('show');b.onclick=e=>{const x=e.target.closest('button');if(x){g.classList.remove('on');const cf=g.querySelector('.cf');if(cf)cf.remove();r(+x.dataset.v)}}});}
+return new Promise(r=>{const b=$('rsg');b.innerHTML=fin.length?'<button data-v="1">再來一局</button><button data-v="0">回主選單</button>':(G.tut?'<button data-v="1">'+(G.tut.i>=TUT.length-1?'完成教學':'下一課')+'</button>':'<button data-v="1">下一局</button>');b.classList.add('show');b.onclick=e=>{const x=e.target.closest('button');if(x){g.classList.remove('on');const cf=g.querySelector('.cf');if(cf)cf.remove();r(+x.dataset.v)}}});}
 async function endRound(my){const al=G.pl.filter(x=>x.alive);let w;
 if(al.length==1)w=al;else{const mx=Math.max(...al.map(x=>x.h[0]));w=al.filter(x=>x.h[0]==mx);if(w.length>1){const sm=x=>x.d.reduce((a,b)=>a+b,0),ms=Math.max(...w.map(sm));w=w.filter(x=>sm(x)==ms);}}
-w.forEach(x=>x.tk++);G.first=w[0].i;G.show=1;if(G.mode==='online')G.settle={w:w.map(x=>x.i),fin:w.filter(x=>x.tk>=G.wt).map(x=>x.i)};render();if(G.mode==='online')window.SakuraOnline.roundEnded(w);
+if(!G.tut)w.forEach(x=>x.tk++);G.first=G.tut?0:w[0].i;G.show=1;if(G.mode==='online')G.settle={w:w.map(x=>x.i),fin:w.filter(x=>x.tk>=G.wt).map(x=>x.i)};render();if(G.mode==='online')window.SakuraOnline.roundEnded(w);
 const nm=w.map(x=>x.nm).join('、'),hs=al.length>1?al.map(x=>`${x.nm} ${cd(x.h[0],'md')}`).join('　'):'',fin=w.filter(x=>x.tk>=G.wt),tkn=G.pl.map(x=>`${x.nm} ${x.tk}`).join('・');
-if(G.mode=='single'){const a=stg();if(w.includes(G.pl[0]))a.r++;if(fin.length){a.g++;if(fin.includes(G.pl[0]))a.w++;}sv('st',JSON.stringify(a));stu();}
-const r=await settle(w,al,fin);G.settle=null;if(gid!=my)return;
+if(G.mode=='single'&&!G.tut){const a=stg();if(w.includes(G.pl[0]))a.r++;if(fin.length){a.g++;if(fin.includes(G.pl[0]))a.w++;}sv('st',JSON.stringify(a));stu();}
+const r=await settle(w,al,fin);G.settle=null;if(gid!=my)return;if(G.tut){await tutNext(my);return}
 if(fin.length){if(r)startGame();else{if(G.mode==='online')window.SakuraOnline.matchEnded();gid++;m.classList.remove('game');window.setSakuraBgm('lobby');}return;}
 round(my);}
+const TUT=[
+{t:'抽牌、出牌與浪人',aside:7,pub:[1,2,5],you:1,teacher:3,draws:[5],need:1,guess:3,
+ draw:'歡迎來到互動教學！每個回合先抽 1 張牌：請點擊發光的牌堆。',pick:'你手上有 2 張牌。先點一下發光的【浪人】，右邊會顯示它的功能。',sel:'浪人可以猜對手的牌，猜中就淘汰他。再點一次，打出這張牌！',
+ end:'猜中就淘汰對手，整局提早結束。浪人有 5 張，是最常見的牌，平常可以多猜幾次。'},
+{t:'足輕：偷看手牌',aside:4,pub:[1,1,1],you:2,teacher:5,draws:[6,1],need:2,aiPlay:1,aiGuess:3,
+ draw:'先抽牌。每個回合都是「抽一張、打一張」。',pick:'點【足輕】，看看它的功能。',sel:'足輕可以偷看對手的牌，只有你看得到。再點一次打出。',ai:'老師抽了牌，正在出牌。他剛才的行動會留在左下的「資訊」→「牌局紀錄」裡。',
+ end:'牌堆抽完時比手牌大小。你偷看到老師是 5，而你手上是 6，可以安心保住這張牌。'},
+{t:'武士：比大小',aside:1,pub:[1,1,2],you:3,teacher:2,draws:[5],need:3,
+ draw:'輪到你了，先抽牌。',pick:'點【武士】。它會和對手比手上的牌。',sel:'打出武士後，用「手上剩下的那張」跟對手比，數字小的淘汰。再點一次打出。',
+ end:'你留下 5，老師是 2，所以老師被淘汰。小心：如果你剩下的牌比較小，被淘汰的就是你！'},
+{t:'侍衛：保護自己',aside:1,pub:[1,2,3],you:8,teacher:4,draws:[5,1],need:5,aiPlay:1,aiGuess:3,
+ draw:'先抽牌。',pick:'你手上有最大的牌：公主(8)，但它很危險。點發光的【侍衛】來保護自己。',sel:'侍衛會保護你到下個回合，期間不會被任何效果指定。再點一次打出。',ai:'老師想用浪人猜你，但你受到保護，他的效果會落空。',
+ end:'保護期間，所有要指定你的效果都無效。公主留到最後，就是你的勝利。'},
+{t:'忍者：棄牌重抽',aside:1,pub:[1,1,2],you:4,teacher:8,draws:[2],need:4,
+ draw:'先抽牌。',pick:'教學提示：老師手上是公主(8)！點發光的【忍者】。',sel:'忍者可以指定一名玩家棄牌重抽。公主一旦被棄掉就淘汰。再點一次打出。',
+ end:'忍者可以指定任何人（包括自己）棄牌重抽，棄到公主就淘汰。對自己用時，要小心別棄掉公主。'},
+{t:'大名：交換手牌',aside:1,pub:[1,1,1],you:3,teacher:8,draws:[6,1],need:6,aiPlay:1,aiGuess:2,
+ draw:'先抽牌。',pick:'教學提示：老師手上是公主(8)。點發光的【大名】，把公主換過來！',sel:'大名會和對手交換手牌。再點一次打出。',ai:'老師的回合。你已經拿到公主，他猜不到。',
+ end:'交換的是「你手上剩下的那張」。把小牌換成大牌，或把危險的牌丟給對手，都是好用的時機。'},
+{t:'軍師：強制打出',aside:1,pub:[1,1,2],you:6,teacher:3,draws:[7,1],need:7,aiPlay:1,aiGuess:2,
+ draw:'先抽牌。',pick:'你手上同時有大名(6)和軍師(7)。規則規定：這時必須打出軍師，另一張牌會變灰。',sel:'軍師本身沒有效果。再點一次打出。',ai:'老師的回合。',
+ end:'手上同時有大名或侍衛時必須打出軍師。反過來說，對手打出軍師，代表他手上很可能有大名或侍衛。'}];
+function coach(t,warn){const e=$('coach');$('ct').textContent=t;if(warn){e.classList.remove('shake');void e.offsetWidth;e.classList.add('shake')}}
+function tutHook(ev){const T=G.tut,L0=T.lesson,me=G.pl[0];
+if(ev==='draw'){T.hk=null;T.hlDeck=1;coach(L0.draw)}
+else if(ev==='pick'){T.hlDeck=0;T.hk=me.h.indexOf(L0.need);coach(L0.pick)}
+else if(ev==='sel')coach(L0.sel)}
+function startTutorial(){gid++;L.length=0;LOG.length=0;playMode='single';$('rs').classList.remove('on');$('info').classList.remove('on');$('gp').classList.remove('on');
+G={n:2,wt:7,mode:'single',ready:0,round:0,show:0,pl:[{i:0,nm:'你',h:[],d:[],alive:1,pr:0,tk:0},{i:1,nm:'老師',h:[],d:[],alive:1,pr:0,tk:0}],first:0,netPhase:'draw',netStatus:'',tut:{i:0,lesson:TUT[0],hk:null,hlDeck:0}};
+$('game').classList.add('tut');coach('');m.classList.remove('rules','pick','setup');m.classList.add('game');if(window.setSakuraBgm)window.setSakuraBgm('game');round(gid)}
+async function tutNext(my){const T=G.tut;
+if(T.i>=TUT.length-1){const r=await ask('教學完成！',[{t:'開始單人對戰',v:1},{t:'回主選單',v:0}],'你已經學會 8 個角色的效果與整局的流程。接下來可以跟電腦打一場真正的對局。');if(gid!=my)return;gid++;$('game').classList.remove('tut');m.classList.remove('game');if(r){playMode='single';openSetup()}else if(window.setSakuraBgm)window.setSakuraBgm('lobby');return}
+T.i++;T.lesson=TUT[T.i];T.hk=null;T.hlDeck=0;G.pl.forEach(p=>{p.d=[];p.h=[];p.alive=1;p.pr=0});round(my)}
+$('tutGo').addEventListener('click',startTutorial);
+async function judgeGuess(p,t,g,ok){const guessTxt=`${p.nm}猜 ${t.nm} 手上是【${P[g][3]}】`,res=ok?`猜中了！${t.nm}被淘汰`:`猜錯了，${t.nm}手上不是【${P[g][3]}】`;
+setMsg(res);if(G.mode==='online'){G.netStatus=`${guessTxt}　${res}`}render();await wait(1800);if(G.mode==='online')G.netStatus=''}
+let infoTab=0;
+const remCounts=()=>{const c=CT.slice(),me=G.pl[viewIndex()];G.pl.forEach(p=>p.d.forEach(v=>{c[v]--}));(G.pub||[]).forEach(v=>{c[v]--});if(!(G.mode==='local'&&!G.ready))me.h.forEach(v=>{if(v>=1)c[v]--});if(G.show)G.pl.forEach(p=>{if(p.i!==me.i&&p.alive)p.h.forEach(v=>{if(v>=1)c[v]--})});return c.map(x=>Math.max(0,x))};
+function infoRender(){if(!G)return;const b=$('info');
+const lg=G.mode==='online-client'?(G.log||[]):LOG.map(e=>[e.r,e.t]);
+b.innerHTML=`<div class="ib"><div class="ih"><div class="itabs"><button data-t="0" class="${infoTab==0?'on':''}">牌效・記牌</button><button data-t="1" class="${infoTab==1?'on':''}">牌局紀錄</button></div><button class="pback" id="infoX">關閉</button></div><div class="ibody" id="ibody"></div></div>`;
+const body=$('ibody');
+if(infoTab==0){const c=remCounts();body.innerHTML=`<div class="igrid">${[1,2,3,4,5,6,7,8].map(v=>`<div class="irow">${cd(v,'xs')}<div class="it"><b>${v} ${P[v][3]}　×${CT[v]}</b><small>${DT[v-1][3]}</small></div><div class="irem${c[v]?'':' z'}"><strong>${c[v]}</strong>未現身<div class="pips">${Array.from({length:CT[v]},(_,i)=>`<i${i<c[v]?' class="f"':''}></i>`).join('')}</div></div></div>`).join('')}</div><p class="inote">「未現身」＝該角色的全部張數，扣掉已公開的棄牌、2 人局公開移除的牌，以及你自己的手牌。對手手上、牌堆裡和蓋掉的那張都還算在內。</p>`}
+else{const w=document.createElement('div');w.className='llog';if(!lg.length){const n=document.createElement('div');n.className='none';n.textContent='還沒有紀錄。';w.append(n)}else{let last=null;lg.forEach(e=>{if(e[0]!==last){last=e[0];const r=document.createElement('div');r.className='lr';r.textContent=G.tut?`第 ${e[0]} 課`:`第 ${e[0]} 局`;w.append(r)}const p=document.createElement('p');p.textContent=e[1];w.append(p)})}body.append(w);body.scrollTop=body.scrollHeight}
+b.querySelectorAll('.itabs button').forEach(x=>x.addEventListener('click',()=>{infoTab=+x.dataset.t;infoRender()}));$('infoX').addEventListener('click',()=>b.classList.remove('on'))}
+$('gameInfoBtn').addEventListener('click',()=>{if(!G)return;infoTab=0;infoRender();$('info').classList.add('on')});
+$('info').addEventListener('click',e=>{if(e.target===$('info'))$('info').classList.remove('on')});
 let lastSettle='';async function settleClient(){const w=G.settle.w.map(i=>G.pl[i]),fin=G.settle.fin.map(i=>G.pl[i]),al=G.pl.filter(x=>x.alive);try{await settle(w,al,fin)}catch(e){}}
 window.SakuraGameBridge={
  startOnlineGame(){playMode='online';const room=window.SakuraOnline.roomState();np=room.max;wt=room.wt;m.classList.remove('online','pick','set','setup');m.classList.add('game');window.setSakuraBgm('game');startGame()},

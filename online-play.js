@@ -140,6 +140,7 @@
     if(v.show&&v.pl.some(p=>p.alive&&p.h.some(card=>card<1||card>8)))return false;
     if(!v.show&&v.pl.some((p,i)=>i!==v.viewer&&p.h.some(card=>card!==0)))return false;
     if(v.settle!=null&&(!Array.isArray(v.settle.w)||!Array.isArray(v.settle.fin)||v.settle.w.length>4||v.settle.fin.length>4||![...v.settle.w,...v.settle.fin].every(i=>Number.isInteger(i)&&i>=0&&i<v.n)))return false;
+    if(v.log!=null&&(!Array.isArray(v.log)||v.log.length>40||!v.log.every(e=>Array.isArray(e)&&e.length===2&&Number.isInteger(e[0])&&typeof e[1]==='string'&&e[1].length<=80)))return false;
     return true;
   };
   const handleClientData=data=>{
@@ -206,7 +207,7 @@
   const viewFor=(G,viewer)=>{
     if(!G||!Array.isArray(G.pl)||!Number.isInteger(viewer)||!G.pl[viewer])return null;
     const show=!!G.show;
-    return{mode:'online-client',viewer,n:G.n,wt:G.wt,round:G.round,show,pl:G.pl.map(x=>({i:x.i,nm:x.nm,h:(show||x.i===viewer)?[...x.h]:x.h.map(()=>0),d:[...x.d],alive:!!x.alive,pr:!!x.pr,tk:x.tk||0,ko:!!x.ko})),first:G.first,cur:G.cur,dk:Array(G.dk.length).fill(0),aside:0,pub:[...G.pub],spot:G.spot||null,ready:1,sel:null,pick:0,pop:G.pop,hid:viewer===G.cur?G.hid:null,hidO:null,sw:G.sw?Array.from(G.sw):null,dealing:!!G.dealing,dealt:Array.isArray(G.dealt)?[...G.dealt]:Array(G.n).fill(true),dw:G.netPhase==='draw'?1:0,settle:G.settle?{w:[...G.settle.w],fin:[...G.settle.fin]}:null,netPhase:G.netPhase||'',netStatus:G.netStatus||''};
+    return{mode:'online-client',viewer,n:G.n,wt:G.wt,round:G.round,show,pl:G.pl.map(x=>({i:x.i,nm:x.nm,h:(show||x.i===viewer)?[...x.h]:x.h.map(()=>0),d:[...x.d],alive:!!x.alive,pr:!!x.pr,tk:x.tk||0,ko:!!x.ko})),first:G.first,cur:G.cur,dk:Array(G.dk.length).fill(0),aside:0,pub:[...G.pub],spot:G.spot||null,ready:1,sel:null,pick:0,pop:G.pop,hid:viewer===G.cur?G.hid:null,hidO:null,sw:G.sw?Array.from(G.sw):null,dealing:!!G.dealing,dealt:Array.isArray(G.dealt)?[...G.dealt]:Array(G.n).fill(true),dw:G.netPhase==='draw'?1:0,settle:G.settle?{w:[...G.settle.w],fin:[...G.settle.fin]}:null,log:(typeof LOG!=='undefined'?LOG:[]).slice(-40).map(e=>[e.r,String(e.t).slice(0,80)]),netPhase:G.netPhase||'',netStatus:G.netStatus||''};
   };
   const publishState=G=>{
     if(state.role!=='host'||!state.started||!G||G.mode!=='online')return;

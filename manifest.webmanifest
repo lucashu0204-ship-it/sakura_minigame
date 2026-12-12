@@ -2,7 +2,7 @@
   "name": "櫻花密令",
   "short_name": "櫻花密令",
   "description": "日式戰國風推理卡牌桌遊",
-  "start_url": "./index.html",
+  "start_url": "./index",
   "scope": "./",
   "display": "fullscreen",
   "orientation": "landscape",

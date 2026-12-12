@@ -5,6 +5,14 @@
 <title>櫻花密令</title>
 <meta name="claude:search" content="桌遊《櫻花密令》的遊戲起始畫面與主畫面。起始畫面是粉紫色晨霧山景，點擊後淡入櫻花庭園涼亭的主畫面。類似日式戰國風卡牌遊戲的開場。">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fff6f4">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="櫻花密令">
+<link rel="icon" type="image/png" sizes="32x32" href="images/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="images/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Chiron+Sung+HK:wght@400;700;800&family=Yuji+Boku&display=swap" rel="stylesheet">
 <style>
@@ -261,6 +269,7 @@ em.x{background:#fbe8e6!important;color:#a8322a!important}
 .pub{font-size:.62rem;color:#fff6f4;margin-top:2px;white-space:nowrap;text-shadow:0 1px 4px rgba(40,20,40,.7)}
 .pub i{font-style:normal;background:rgba(255,246,244,.88);color:#6b4a60;border-radius:3px;padding:0 .3em;margin-left:2px;text-shadow:none}
 @media (prefers-reduced-motion:reduce){.op.cu,.me.cu,.op.ko em.x,.me.ko em.x,.gb .hc.sel{animation:none}#bn.on{animation:none;opacity:1}}
+.rswait{color:#f1e3ea;font-size:.85rem;letter-spacing:.08em}
 .toast{position:absolute;left:50%;bottom:calc(8% + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:rgba(58,32,56,.92);color:var(--paper);padding:.6em 1.4em;border-radius:4px;font-size:.95rem;letter-spacing:.15em;opacity:0;pointer-events:none;transition:opacity .3s}
 .toast.show{opacity:1}
 .tap{position:absolute;left:0;right:0;bottom:calc(9% + env(safe-area-inset-bottom,0px));text-align:center;font-size:1.05rem;letter-spacing:.35em;text-shadow:0 1px 10px rgba(255,246,244,.95);animation:breathe 2.8s ease-in-out infinite}
@@ -337,6 +346,7 @@ button:focus-visible{outline:3px solid var(--seal);outline-offset:-6px}
     <div class="rp">
       <div class="sr music-setting"><label>背景音樂<small id="musicLabel">大廳音樂</small></label><div id="musicDock" class="music-dock" aria-label="背景音樂控制"><button id="musicToggle" type="button" aria-pressed="true" aria-label="靜音背景音樂">♫</button><input id="musicVolume" type="range" min="0" max="1" step="0.01" value="0.30" aria-label="背景音樂音量"><output id="musicVolumeValue" for="musicVolume">30%</output></div></div>
       <div class="sr"><label>音效<small>點擊按鈕時的提示音</small></label><button class="tg" id="sndT" role="switch" aria-checked="true" aria-label="音效"></button></div>
+      <div class="sr music-setting"><label>音效音量<small>按鈕與牌桌的音效大小</small></label><div class="music-dock"><input id="sfxVolume" type="range" min="0" max="1" step="0.01" value="1" aria-label="音效音量"><output id="sfxVolumeValue" for="sfxVolume">100%</output></div></div>
       <div class="sr"><label>戰績<small id="stt"></small></label><div class="seg"><button id="stclr">清除</button></div></div>
       <div class="sr"><label>語言<small>其他語言準備中</small></label><div class="seg"><button class="on">繁體中文</button><button disabled>日本語</button><button disabled>English</button></div></div>
     </div>
@@ -415,12 +425,16 @@ button:focus-visible{outline:3px solid var(--seal);outline-offset:-6px}
   try{volume=Number(localStorage.getItem('sakuraBgmVolume') ?? .30);muted=localStorage.getItem('sakuraBgmMuted')==='1'}catch{}
   if(!Number.isFinite(volume))volume=.30;volume=Math.min(1,Math.max(0,volume));slider.value=String(volume);volumeValue.value=Math.round(volume*100)+'%';
   const actualVolume=()=>muted?0:volume;
+  const AC0=window.AudioContext||window.webkitAudioContext,gainOK=!!AC0&&/^https?:$/.test(location.protocol);let bctx=null,master=null;const wired=new WeakSet();
+  const wire=a=>{if(!gainOK||!a)return false;try{if(!bctx){bctx=new AC0();master=bctx.createGain();master.connect(bctx.destination)}if(!wired.has(a)){bctx.createMediaElementSource(a).connect(master);wired.add(a)}if(bctx.state==='suspended')bctx.resume().catch(()=>{});return true}catch(e){return false}};
+  const applyVol=a=>{if(wired.has(a)){a.volume=1;master.gain.setTargetAtTime(actualVolume(),bctx.currentTime,.02)}else if(a)a.volume=actualVolume()};
+  window.__bgmDebug=()=>({gainOK,ctx:bctx?bctx.state:null,gain:master?master.gain.value:null,volume,muted});
   const setLabel=name=>{label.textContent=name==='game'?'對局音樂':'大廳音樂'};
   const setBgm=name=>{
     const next=tracks[name];if(!next)return;
     const old=current;current=next;started=true;setLabel(name);
     if(old&&old!==next){old.pause();old.currentTime=0;old.volume=0}
-    next.loop=true;next.volume=actualVolume();
+    next.loop=true;wire(next);applyVol(next);
     next.play().then(()=>setLabel(name)).catch(()=>{label.textContent=(name==='game'?'對局音樂':'大廳音樂')+'（點擊♫播放）'});
   };
   window.setSakuraBgm=setBgm;
@@ -428,12 +442,12 @@ button:focus-visible{outline:3px solid var(--seal);outline-offset:-6px}
   new MutationObserver(sync).observe(main,{attributes:true,attributeFilter:['class']});
   let bgPaused=false,bgWasPlaying=false;
   const pauseForBackground=()=>{if(!bgPaused)bgWasPlaying=!!current&&!current.paused;bgPaused=true;Object.values(tracks).forEach(a=>a.pause())};
-  const resumeFromBackground=()=>{if(!bgPaused)return;bgPaused=false;if(bgWasPlaying&&current){current.volume=actualVolume();current.play().catch(()=>{label.textContent=(current===game?'對局音樂':'大廳音樂')+'（點擊♫播放）'})}bgWasPlaying=false};
+  const resumeFromBackground=()=>{if(!bgPaused)return;bgPaused=false;if(bgWasPlaying&&current){wire(current);applyVol(current);current.play().catch(()=>{label.textContent=(current===game?'對局音樂':'大廳音樂')+'（點擊♫播放）'})}bgWasPlaying=false};
   document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseForBackground();else resumeFromBackground()});
   window.addEventListener('pagehide',pauseForBackground);window.addEventListener('pageshow',resumeFromBackground);document.addEventListener('freeze',pauseForBackground);
   toggle.textContent=muted?'♪':'♫';toggle.setAttribute('aria-pressed',String(!muted));toggle.setAttribute('aria-label',muted?'開啟背景音樂':'靜音背景音樂');
-  toggle.addEventListener('click',()=>{muted=!muted;toggle.textContent=muted?'♪':'♫';toggle.setAttribute('aria-pressed',String(!muted));toggle.setAttribute('aria-label',muted?'開啟背景音樂':'靜音背景音樂');try{localStorage.setItem('sakuraBgmMuted',muted?'1':'0')}catch{}if(current){current.volume=actualVolume();current.play().catch(()=>{})}});
-  const updateVolume=()=>{volume=Number(slider.value);if(current)current.volume=actualVolume();volumeValue.value=Math.round(volume*100)+'%';try{localStorage.setItem('sakuraBgmVolume',String(volume))}catch{}};
+  toggle.addEventListener('click',()=>{muted=!muted;toggle.textContent=muted?'♪':'♫';toggle.setAttribute('aria-pressed',String(!muted));toggle.setAttribute('aria-label',muted?'開啟背景音樂':'靜音背景音樂');try{localStorage.setItem('sakuraBgmMuted',muted?'1':'0')}catch{}if(current){wire(current);applyVol(current);current.play().catch(()=>{})}});
+  const updateVolume=()=>{volume=Number(slider.value);if(current){wire(current);applyVol(current)}volumeValue.value=Math.round(volume*100)+'%';try{localStorage.setItem('sakuraBgmVolume',String(volume))}catch{}};
   slider.addEventListener('input',updateVolume);slider.addEventListener('change',updateVolume);
 })();
 </script>
@@ -504,7 +518,7 @@ $('dchips').addEventListener('click',e=>{const b=e.target.closest('button');if(b
 document.addEventListener('keydown',e=>{if(!m.classList.contains('dex'))return;if(e.key=='ArrowRight'&&dk<7){dk++;dr();}if(e.key=='ArrowLeft'&&dk){dk--;dr();}});
 const sv=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},ld=(k,d)=>{try{const v=localStorage.getItem(k);return v===null?d:v}catch(e){return d}};
 let snd=ld('snd','1')=='1',ac;
-const beep=()=>{if(!snd)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime;o.type='sine';o.frequency.value=720;g.gain.setValueAtTime(.252,n);g.gain.exponentialRampToValueAtTime(.001,n+.12);o.connect(g);g.connect(ac.destination);o.start();o.stop(n+.12)}catch(e){}};
+const beep=()=>{if(!snd)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime;o.type='sine';o.frequency.value=720;g.gain.setValueAtTime(.252*SV(),n);g.gain.exponentialRampToValueAtTime(.001,n+.12);o.connect(g);g.connect(ac.destination);o.start();o.stop(n+.12)}catch(e){}};
 document.addEventListener('click',e=>{if(e.target.closest('button'))beep()});
 const sd=()=>$('sndT').setAttribute('aria-checked',snd);sd();
 $('sndT').addEventListener('click',()=>{snd=!snd;sv('snd',snd?'1':'0');sd();});
@@ -525,12 +539,14 @@ const cd=(v,c='')=>{const q=P[v];return `<div class="mc fc ${c}" style="--b:${q[
 const cb=c=>`<div class="mc back ${c||''}" style="--n:#b3324a"><b>櫻</b></div>`;
 const CT=[0,5,2,2,2,2,1,1,1],SPD=/[?&]fast/.test(location.search)?.03:1.7,L=[],wait=ms=>new Promise(r=>setTimeout(r,ms*SPD)),setMsg=x=>{L.push(x);if(L.length>3)L.shift();$('msg').innerHTML=L.map((t,i)=>`<div${i<L.length-1?' class="old"':''}>${t}</div>`).join('')};
 const sh=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let sfxVol=Math.min(1,Math.max(0,Number(ld('sfxVol','1'))));if(!Number.isFinite(sfxVol))sfxVol=1;const SV=()=>sfxVol;
 const AC=typeof window!='undefined'?(window.AudioContext||window.webkitAudioContext):null;
 function au(){if(!snd||!AC)return null;try{ac=ac||new AC();if(ac.state=='suspended')ac.resume();return ac}catch(e){return null}}
-function tn(f,d,o={}){const c=au();if(!c)return;const t0=c.currentTime+(o.at||0),os=c.createOscillator(),g=c.createGain();os.type=o.ty||'sine';os.frequency.setValueAtTime(f,t0);if(o.to)os.frequency.exponentialRampToValueAtTime(o.to,t0+d);g.gain.setValueAtTime(Math.min(.9,(o.g||.08)*2.66),t0);g.gain.exponentialRampToValueAtTime(.001,t0+d);os.connect(g);g.connect(c.destination);os.start(t0);os.stop(t0+d+.02);}
-function ns(d,o={}){const c=au();if(!c)return;const n=c.sampleRate*d|0,b=c.createBuffer(1,n,c.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=(Math.random()*2-1)*(1-i/n);const q=c.createBufferSource(),fl=c.createBiquadFilter(),g=c.createGain();q.buffer=b;fl.type='bandpass';fl.frequency.value=o.f||2500;g.gain.value=Math.min(.9,(o.g||.12)*2.66);q.connect(fl);fl.connect(g);g.connect(c.destination);q.start(c.currentTime+(o.at||0));}
+function tn(f,d,o={}){const c=au();if(!c)return;const t0=c.currentTime+(o.at||0),os=c.createOscillator(),g=c.createGain();os.type=o.ty||'sine';os.frequency.setValueAtTime(f,t0);if(o.to)os.frequency.exponentialRampToValueAtTime(o.to,t0+d);g.gain.setValueAtTime(Math.min(.9,(o.g||.08)*2.66*SV()),t0);g.gain.exponentialRampToValueAtTime(.001,t0+d);os.connect(g);g.connect(c.destination);os.start(t0);os.stop(t0+d+.02);}
+function ns(d,o={}){const c=au();if(!c)return;const n=c.sampleRate*d|0,b=c.createBuffer(1,n,c.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=(Math.random()*2-1)*(1-i/n);const q=c.createBufferSource(),fl=c.createBiquadFilter(),g=c.createGain();q.buffer=b;fl.type='bandpass';fl.frequency.value=o.f||2500;g.gain.value=Math.min(.9,(o.g||.12)*2.66*SV());q.connect(fl);fl.connect(g);g.connect(c.destination);q.start(c.currentTime+(o.at||0));}
 const SX={tap:()=>{ns(.05,{f:1300,g:.14});tn(150,.07,{g:.12,ty:'triangle',to:90})},ui:()=>{tn(1047,.12,{g:.05});tn(1568,.16,{g:.035,at:.07})},deck:()=>{ns(.12,{f:2200,g:.12});tn(120,.09,{g:.1,ty:'triangle'})},draw:()=>ns(.14,{f:3000,g:.1}),play:()=>{ns(.06,{f:1800,g:.12});tn(190,.16,{g:.1,to:120})},ko:()=>{tn(420,.45,{ty:'triangle',g:.09,to:120});ns(.2,{f:600,g:.08})},shield:()=>{tn(880,.3,{g:.05});tn(1320,.3,{g:.04,at:.08})},turn:()=>{tn(660,.14,{g:.06});tn(880,.2,{g:.06,at:.12})},score:()=>[523,659,784].forEach((f,i)=>tn(f,.35,{g:.07,at:i*.11})),win:()=>[523,659,784,1047,1319].forEach((f,i)=>tn(f,.5,{g:.07,at:i*.14})),lose:()=>[392,330,262].forEach((f,i)=>tn(f,.45,{ty:'triangle',g:.07,at:i*.2})),pass:()=>tn(440,.25,{g:.05})};
 const sfx=n=>{try{SX[n]()}catch(e){}};
+{const sl=$('sfxVolume'),ov=$('sfxVolumeValue');sl.value=String(sfxVol);ov.value=Math.round(sfxVol*100)+'%';const up=()=>{sfxVol=Number(sl.value);ov.value=Math.round(sfxVol*100)+'%';sv('sfxVol',String(sfxVol))};sl.addEventListener('input',up);sl.addEventListener('change',()=>{up();sfx('tap')});}
 const stg=()=>{try{return JSON.parse(ld('st','{"g":0,"w":0,"r":0}'))}catch(e){return{g:0,w:0,r:0}}};
 const stu=()=>{const a=stg();$('stt').textContent=a.g||a.r?`共 ${a.g} 場，勝 ${a.w} 場　・　贏下 ${a.r} 局`:'還沒有紀錄';};
 stu();$('stclr').addEventListener('click',()=>{sv('st','{"g":0,"w":0,"r":0}');stu();});
@@ -544,7 +560,10 @@ const an=e.animate([{transform:'translate(0,0) scale(1) rotate(0deg)',offset:0},
 if(o.flip){const k={duration:T*.65,delay:T*.2,easing:'ease-in-out',fill:'forwards'};e.querySelector('.f').animate([{transform:'perspective(700px) rotateY(0)'},{transform:'perspective(700px) rotateY(180deg)'}],k);e.querySelector('.b').animate([{transform:'perspective(700px) rotateY(180deg)'},{transform:'perspective(700px) rotateY(360deg)'}],k);}
 return an.finished.then(()=>e.remove(),()=>e.remove());}
 const viewIndex=()=>G.mode==='online-client'?G.viewer:G.mode=='local'&&!G.dealing?G.cur:0,isHuman=p=>G.mode=='local'||p.i===0||(G.mode==='online'&&!p.ai&&!p.autoTurn&&p.connected),oq=p=>qr(`#gt .op[data-pid="${p.i}"] .oc .mc:last-child`)||qr(`#gt .op[data-pid="${p.i}"]`),seatRect=p=>p.i===viewIndex()?qr('#gb .hc .mc'):oq(p);
-const ask=(h,o,sub)=>G&&G.mode==='online'&&G.cur!==0?(G.pl[G.cur].autoTurn?Promise.resolve(window.SakuraGameBridge.timeoutChoice(G.cur,o)):window.SakuraOnline.askRemote(G.cur,h,o,sub,G.netDeadline)):new Promise(r=>{const g=$('gp');g.innerHTML=`<div class="gpb"><h3>${h}</h3>${sub?`<div class="gs">${sub}</div>`:''}<div class="go">${o.map((x,i)=>`<button data-i="${i}">${x.t}</button>`).join('')}</div></div>`;g.classList.add('on');g.onclick=e=>{const b=e.target.closest('button');if(b){g.classList.remove('on');r(o[+b.dataset.i].v)}}});
+const cdm=s=>String(s).replace(/\[\[card:([1-8])\]\]/g,(_,n)=>cd(+n,'md'));
+const askLocal=(h,o,sub)=>new Promise(r=>{const g=$('gp');g.innerHTML=`<div class="gpb"><h3>${h}</h3>${sub?`<div class="gs">${cdm(sub)}</div>`:''}<div class="go">${o.map((x,i)=>`<button data-i="${i}">${x.t}</button>`).join('')}</div></div>`;g.classList.add('on');g.onclick=e=>{const b=e.target.closest('button');if(b){g.classList.remove('on');r(o[+b.dataset.i].v)}}});
+const tell=(seat,h,sub)=>{const pl=G.pl[seat];if(G.mode==='online'&&seat>0){if(!pl||pl.ai||pl.autoTurn||!pl.connected)return Promise.resolve(1);return window.SakuraOnline.askRemote(seat,h,[{t:'確定',v:1}],sub,Date.now()+30000)}return askLocal(h,[{t:'確定',v:1}],sub)};
+const ask=(h,o,sub)=>G&&G.mode==='online'&&G.cur!==0?(G.pl[G.cur].autoTurn?Promise.resolve(window.SakuraGameBridge.timeoutChoice(G.cur,o)):window.SakuraOnline.askRemote(G.cur,h,o,sub,G.netDeadline)):new Promise(r=>{const g=$('gp');g.innerHTML=`<div class="gpb"><h3>${h}</h3>${sub?`<div class="gs">${cdm(sub)}</div>`:''}<div class="go">${o.map((x,i)=>`<button data-i="${i}">${x.t}</button>`).join('')}</div></div>`;g.classList.add('on');g.onclick=e=>{const b=e.target.closest('button');if(b){g.classList.remove('on');r(o[+b.dataset.i].v)}}});
 function render(){
 const me=G.pl[viewIndex()],local=G.mode=='local'||G.mode==='online-client',reveal=G.show||(!local&&G.mode!=='online-client'&&me.i===0)||(local&&G.ready);
 G.fo=me.alive&&me.h.length==2&&me.h.includes(7)&&(me.h.includes(5)||me.h.includes(6));
@@ -585,11 +604,11 @@ const ai=(G.mode==='single'&&p.i!==0)||(G.mode==='online'&&!!(p.ai||p.autoTurn))
 const legal=SakuraRules.legalTargets(G.pl,p.i,v),T=legal.map(i=>G.pl[i]);let t=null;if([1,2,3,4,6].includes(v)){if(!T.length){setMsg('沒有可以指定的對象，效果落空');await wait(1000);await dsc(p,v,my);return}t=ai?aiTarget(p,v,T):T.length===1?T[0]:await ask(`【${P[v][3]}】選擇對象`,T.map(x=>({t:x.nm+(x===p?'（自己）':''),v:x})))}if(gid!=my)return;if(t&&ai){setMsg(`${p.nm}指定了${t===p?'自己':t.nm}`);await wait(900)}
 let guess=null;if(v===1){guess=ai?aiGuess(p):await ask('猜他的手牌',[2,3,4,5,6,7,8].map(n=>({t:`${n} ${P[n][3]}`,v:n})));if(gid!=my)return;setMsg(`${p.nm}猜 ${t.nm} 手上是【${P[guess][3]}】`);await wait(700)}
 const result=SakuraRules.applyCard(G,{actorIndex:p.i,card:v,targetIndex:t?t.i:null,guess});if(!result.ok)throw new Error(`規則拒絕動作：${result.reason}`);const event=type=>result.events.find(e=>e.type===type);
-if(v===2){const e=event('peek');if(!ai)await ask('查看手牌',[{t:'確定',v:1}],`${t.nm}的手牌是 ${e.card} ${P[e.card][3]}`);else setMsg(`${p.nm}偷看了${t.nm}的手牌`)}
-else if(v===3){const e=event('compare');if(G.mode==='online'&&t.i!==0)window.SakuraOnline.notifyPrivate(t.i,'compare',`${p.nm}手牌 ${e.actorCard}，${t.nm}手牌 ${e.targetCard}`);if(isHuman(p)||isHuman(t))await ask('比大小',[{t:'確定',v:1}],`${p.nm}手牌 ${e.actorCard}　對　${t.nm}手牌 ${e.targetCard}`);if(e.eliminated===null)setMsg('平手，沒有人淘汰');else setMsg(`${G.pl[e.eliminated].nm}較小，被淘汰`)}
-else if(v===4){const e=event('discard');setMsg(`${t.nm}棄掉了【${P[e.card][3]}】`);G.pl=result.state.pl;G.dk=result.state.dk;G.aside=result.state.aside;render();await wait(700);if(e.card===8)setMsg(`${t.nm}棄掉了公主，被淘汰`);else{const r=event('replacement');if(t.i>0&&G.mode==='online')window.SakuraOnline.notifyPrivate(t.i,'peek',`你補抽到 ${r.card===null?'沒有可補的牌':P[r.card][3]}`)}}
+if(v===2){const e=event('peek');if(!ai)await tell(p.i,'偷看手牌',`${t.nm}的手牌是 [[card:${e.card}]]`);else setMsg(`${p.nm}偷看了${t.nm}的手牌`)}
+else if(v===3){const e=event('compare'),cmp=`${p.nm} [[card:${e.actorCard}]]　對　${t.nm} [[card:${e.targetCard}]]`;if(G.mode==='local')await tell(p.i,'比大小',cmp);else for(const x of [p,t])if(isHuman(x))await tell(x.i,'比大小',cmp);if(e.eliminated===null)setMsg('平手，沒有人淘汰');else setMsg(`${G.pl[e.eliminated].nm}較小，被淘汰`)}
+else if(v===4){const e=event('discard');setMsg(`${t.nm}棄掉了【${P[e.card][3]}】`);G.pl=result.state.pl;G.dk=result.state.dk;G.aside=result.state.aside;render();await wait(700);if(e.card===8)setMsg(`${t.nm}棄掉了公主，被淘汰`);else{const r=event('replacement');if(t.i>0&&G.mode==='online')window.SakuraOnline.notifyPrivate(t.i,'peek',r.card===null?'沒有可補的牌':`你補抽到 [[card:${r.card}]]`,'補抽新牌')}}
 else if(v===5){sfx('shield');setMsg(`${p.nm}受到保護，直到下個回合`)}
-else if(v===6){setMsg(`${p.nm}與${t.nm}交換手牌`);const ra=seatRect(p),rb=seatRect(t);G.sw=[p.i,t.i];render();sfx('draw');await Promise.all([FLY(cb(),ra,rb,850,{arc:-46,rot:-8}),FLY(cb(),rb,ra,850,{arc:46,rot:8})]);if(gid!=my)return;G.sw=null;if(!ai)await ask('交換手牌',[{t:'確定',v:1}],`現在手上是 ${result.state.pl[p.i].h[0]} ${P[result.state.pl[p.i].h[0]][3]}`)}
+else if(v===6){setMsg(`${p.nm}與${t.nm}交換手牌`);const ra=seatRect(p),rb=seatRect(t);G.sw=[p.i,t.i];render();sfx('draw');await Promise.all([FLY(cb(),ra,rb,850,{arc:-46,rot:-8}),FLY(cb(),rb,ra,850,{arc:46,rot:8})]);if(gid!=my)return;G.sw=null;{const np_=result.state.pl[p.i].h[0],nt_=result.state.pl[t.i].h[0];if(!ai)await tell(p.i,'交換手牌',`你現在拿到 [[card:${np_}]]`);if(isHuman(t)&&t!==p&&G.mode!=='local')await tell(t.i,'交換手牌',`${p.nm}與你交換了手牌，你現在拿到 [[card:${nt_}]]`)}}
 else if(v===7)setMsg('軍師沒有效果');else if(v===8)setMsg(`${p.nm}打出公主，被淘汰`);
 G.pl=result.state.pl;G.dk=result.state.dk;G.aside=result.state.aside;if(result.events.some(e=>e.type==='eliminated'))sfx('ko');render();await wait(900);await dsc(p,v,my);
 }async function dsc(p,v,my){const b=p.i===viewIndex()?qr('#gb .me .od'):qr(`#gt .op[data-pid="${p.i}"] .od`);G.spot=null;render();await FLY(cd(v),qr('#spot'),b&&{left:b.left+b.width/2-6,top:b.top,width:12,height:b.height||14},400,{arc:-24,rot:25});p.d.push(v);if(gid==my)render();}
@@ -600,7 +619,7 @@ function aiTarget(p,v,T){const o=T.filter(x=>x!==p);if(v==4&&(!o.length||p.h[0]!
 function aiGuess(p){const c=rem(p),opts=[];for(let n=2;n<=8;n++)if(c[n]>0)opts.push(n);if(!opts.length)return 8;const mx=Math.max(...opts.map(n=>c[n])),best=opts.filter(n=>c[n]===mx);return best[Math.floor(Math.random()*best.length)];}
 const bn=t=>{const e=$('bn');e.textContent=t;e.classList.remove('on');void e.offsetWidth;e.classList.add('on')};
 const EMB='<svg viewBox="-50 -50 100 100"><circle r="46" fill="#fff" stroke="#c8a45a" stroke-width="3"/><g fill="#b3324a"><path transform="rotate(0)" d="M0 -4C-13 -12 -13 -32 -5 -38L0 -33L5 -38C13 -32 13 -12 0 -4Z"/><path transform="rotate(72)" d="M0 -4C-13 -12 -13 -32 -5 -38L0 -33L5 -38C13 -32 13 -12 0 -4Z"/><path transform="rotate(144)" d="M0 -4C-13 -12 -13 -32 -5 -38L0 -33L5 -38C13 -32 13 -12 0 -4Z"/><path transform="rotate(216)" d="M0 -4C-13 -12 -13 -32 -5 -38L0 -33L5 -38C13 -32 13 -12 0 -4Z"/><path transform="rotate(288)" d="M0 -4C-13 -12 -13 -32 -5 -38L0 -33L5 -38C13 -32 13 -12 0 -4Z"/></g></svg>';
-async function settle(w,al,fin){const my=gid,g=$('rs'),me=G.pl[0],local=G.mode=='local',single=al.length==1,wn=w.map(x=>x.nm).join('、'),hum=fin.length?fin.includes(me):w.includes(me);
+async function settle(w,al,fin){const my=gid,g=$('rs'),me=G.pl[viewIndex()],local=G.mode=='local',single=al.length==1,wn=w.map(x=>x.nm).join('、'),hum=fin.length?fin.includes(me):w.includes(me);
 let why='';if(single)why=`${al[0].nm}是最後存活的人`;else{const mx=Math.max(...al.map(x=>x.h[0])),top=al.filter(x=>x.h[0]==mx);why=top.length>1?`手牌同為 ${mx}，比棄牌總和：${top.map(x=>`${x.nm} ${x.d.reduce((a,b)=>a+b,0)}`).join('、')}`:`手牌數字最大（${mx}）`;}
 const card=p=>p.alive?p.h[0]:p.d[p.d.length-1],tr=p=>{let h='';for(let i=0;i<G.wt;i++)h+=`<i data-i="${i}"${i<p.tk-(w.includes(p)?1:0)?' class="f"':''}></i>`;return h};
 g.innerHTML=`<div class="rsb"><h3 class="rst">本局結算</h3><div class="rsr">${G.pl.map(p=>`<div class="rsp" id="rp${p.i}"><div class="rtk">${EMB}</div><div class="cw"><div class="fl${p.alive?'':' on'}"><div class="ff f">${cb('xl')}</div><div class="ff b">${cd(card(p),'xl')}</div></div></div><div class="rn">${p.nm}${p.alive?'':'<em>淘汰</em>'}</div><div class="tk2">${tr(p)}</div></div>`).join('')}</div><div class="rsm" id="rsm"></div><div class="go" id="rsg"></div></div>`;
@@ -615,18 +634,20 @@ w.forEach(p=>$('rp'+p.i).querySelector('.rtk').classList.add('go'));await wait(6
 w.forEach(p=>{const d=$('rp'+p.i).querySelector(`.tk2 i[data-i="${p.tk-1}"]`);if(d)d.classList.add('f','n');});sfx('tap');
 if(fin.length&&(local||hum)){const c=document.createElement('div');c.className='cf';for(let i=0;i<40;i++){const e=document.createElement('i');e.style.left=Math.random()*100+'%';e.style.setProperty('--dx',(Math.random()*160-80)+'px');e.style.animationDuration=(3+Math.random()*3)+'s';e.style.animationDelay=Math.random()*1.5+'s';c.appendChild(e);}g.appendChild(c);}
 await wait(900);if(gid!=my)return 0;
+if(G.mode==='online-client'){const b=$('rsg');b.innerHTML=`<small class="rswait">${fin.length?'等待房主選擇：再來一局或結束':'等待房主開始下一局…'}</small>`;b.classList.add('show');return 0}
 return new Promise(r=>{const b=$('rsg');b.innerHTML=fin.length?'<button data-v="1">再來一局</button><button data-v="0">回主選單</button>':'<button data-v="1">下一局</button>';b.classList.add('show');b.onclick=e=>{const x=e.target.closest('button');if(x){g.classList.remove('on');const cf=g.querySelector('.cf');if(cf)cf.remove();r(+x.dataset.v)}}});}
 async function endRound(my){const al=G.pl.filter(x=>x.alive);let w;
 if(al.length==1)w=al;else{const mx=Math.max(...al.map(x=>x.h[0]));w=al.filter(x=>x.h[0]==mx);if(w.length>1){const sm=x=>x.d.reduce((a,b)=>a+b,0),ms=Math.max(...w.map(sm));w=w.filter(x=>sm(x)==ms);}}
-w.forEach(x=>x.tk++);G.first=w[0].i;G.show=1;render();if(G.mode==='online')window.SakuraOnline.roundEnded(w);
+w.forEach(x=>x.tk++);G.first=w[0].i;G.show=1;if(G.mode==='online')G.settle={w:w.map(x=>x.i),fin:w.filter(x=>x.tk>=G.wt).map(x=>x.i)};render();if(G.mode==='online')window.SakuraOnline.roundEnded(w);
 const nm=w.map(x=>x.nm).join('、'),hs=al.length>1?al.map(x=>`${x.nm} ${cd(x.h[0],'md')}`).join('　'):'',fin=w.filter(x=>x.tk>=G.wt),tkn=G.pl.map(x=>`${x.nm} ${x.tk}`).join('・');
 if(G.mode=='single'){const a=stg();if(w.includes(G.pl[0]))a.r++;if(fin.length){a.g++;if(fin.includes(G.pl[0]))a.w++;}sv('st',JSON.stringify(a));stu();}
-const r=await settle(w,al,fin);if(gid!=my)return;
+const r=await settle(w,al,fin);G.settle=null;if(gid!=my)return;
 if(fin.length){if(r)startGame();else{if(G.mode==='online')window.SakuraOnline.matchEnded();gid++;m.classList.remove('game');window.setSakuraBgm('lobby');}return;}
 round(my);}
+let lastSettle='';async function settleClient(){const w=G.settle.w.map(i=>G.pl[i]),fin=G.settle.fin.map(i=>G.pl[i]),al=G.pl.filter(x=>x.alive);try{await settle(w,al,fin)}catch(e){}}
 window.SakuraGameBridge={
  startOnlineGame(){playMode='online';const room=window.SakuraOnline.roomState();np=room.max;wt=room.wt;m.classList.remove('online','pick','set','setup');m.classList.add('game');window.setSakuraBgm('game');startGame()},
- receiveState(view){const prev=G&&G.mode==='online-client'?G:null;const preserve=prev&&prev.round===view.round&&prev.cur===view.cur&&prev.netPhase===view.netPhase&&prev.pl[view.viewer].h.join(',')===view.pl[view.viewer].h.join(',')?prev.sel:null;G=view;G.sel=Number.isInteger(preserve)?preserve:null;G.pick=0;if(!m.classList.contains('game')){m.classList.remove('online','set','setup','pick');m.classList.add('game')}if(!prev||prev.round!==G.round||prev.show&&!G.show)$('rs').classList.remove('on');render();if(prev&&prev.round===G.round){if(G.pl[G.cur]&&G.pl[G.cur].h.length>(prev.pl[G.cur]?.h.length||0)){const p=G.pl[G.cur],to=p.i===G.viewer?qr(`#gb .hc[data-k="${p.h.length-1}"] .mc`):oq(p);FLY(cb(),qr('#dkp .mc'),to,300,{arc:-18})}if(G.spot&&G.spot!==prev.spot)FLY(cd(G.spot),qr(`#gb .hc[data-k="${G.sel||0}"] .mc`)||qr('#dkp .mc'),qr('#spot'),300,{arc:-18})}},
+ receiveState(view){const prev=G&&G.mode==='online-client'?G:null;const preserve=prev&&prev.round===view.round&&prev.cur===view.cur&&prev.netPhase===view.netPhase&&prev.pl[view.viewer].h.join(',')===view.pl[view.viewer].h.join(',')?prev.sel:null;G=view;G.sel=Number.isInteger(preserve)?preserve:null;G.pick=0;if(!m.classList.contains('game')){m.classList.remove('online','set','setup','pick');m.classList.add('game')}if(!prev||prev.round!==G.round||prev.show&&!G.show)$('rs').classList.remove('on');render();if(G.settle){const key=G.round+':'+G.settle.w.join(',')+':'+G.pl.map(x=>x.tk).join('');if(lastSettle!==key){lastSettle=key;settleClient()}}else lastSettle='';if(prev&&prev.round===G.round){if(G.pl[G.cur]&&G.pl[G.cur].h.length>(prev.pl[G.cur]?.h.length||0)){const p=G.pl[G.cur],to=p.i===G.viewer?qr(`#gb .hc[data-k="${p.h.length-1}"] .mc`):oq(p);FLY(cb(),qr('#dkp .mc'),to,300,{arc:-18})}if(G.spot&&G.spot!==prev.spot)FLY(cd(G.spot),qr(`#gb .hc[data-k="${G.sel||0}"] .mc`)||qr('#dkp .mc'),qr('#spot'),300,{arc:-18})}},
  sendCurrentView(i){window.SakuraOnline.sendSeatView(i)},
  setNetStatus(text){if(!G||G.mode!=='online')return;G.netStatus=String(text).slice(0,140);render()},
  networkNotice(text){if(G){G.netStatus=String(text).slice(0,140);render()}else $('onlineStatus').textContent=String(text).slice(0,220)},
@@ -634,7 +655,7 @@ window.SakuraGameBridge={
  setComputerTurn(i,ai){if(G&&G.mode==='online'&&G.pl[i])G.pl[i].autoTurn=!!ai},
  timeoutChoice(i,options){const p=G&&G.pl[i];if(!p||!options||!options.length)return options&&options[0]?options[0].v:null;const values=options.map(x=>x.v);if(values.every(v=>typeof v==='object'&&v&&Number.isInteger(v.i)))return aiTarget(p,G.spot,values);if(values.every(v=>Number.isInteger(v)&&v>=2&&v<=8))return aiGuess(p);return values[0]},
  roundEnded(w){if(G&&G.mode==='online')window.SakuraOnline.broadcastRoundEnd(w)},
- matchEnded(){if(G&&G.mode==='online-client'){gid++;m.classList.remove('game');m.classList.add('online');$('gp').classList.remove('on');$('online').classList.add('on');window.SakuraOnline.leaveRoom(false);$('onlineStatus').textContent='對局已結束。房主可以回到主畫面。'}} ,
+ matchEnded(){if(G&&G.mode==='online-client'){gid++;$('rs').classList.remove('on');m.classList.remove('game');m.classList.add('online');$('gp').classList.remove('on');$('online').classList.add('on');window.SakuraOnline.leaveRoom(false);$('onlineStatus').textContent='對局已結束。房主可以回到主畫面。'}} ,
  hostLeft(){if(G&&G.mode==='online-client'){$('msg').textContent='房主已離開，對局已結束。';m.classList.remove('game');m.classList.add('online');$('gp').classList.remove('on');$('rs').classList.remove('on')}},
  closeOnline(){gid++;if(G&&G.mode==='online-client')G=null;m.classList.remove('game','set');m.classList.add('online')}
 };

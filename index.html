@@ -344,6 +344,43 @@ html.ink #start,html.ink #main,html.ink #modes,html.ink #rules,html.ink #dex,htm
 .fxb .kos{position:absolute;left:50%;top:50%;font-family:"Noto Serif TC","Times New Roman","Yuji Boku","Chiron Sung HK",serif;font-size:clamp(1.3rem,5.5vh,2rem);color:#c0243f;border:3px solid #c0243f;padding:.05em .3em;border-radius:6px;background:rgba(255,246,244,.9);letter-spacing:.12em;white-space:nowrap;text-shadow:0 0 8px rgba(192,36,63,.35);box-shadow:0 0 18px rgba(192,36,63,.45)}
 .fxb .orb{position:absolute;border-radius:50%;background:radial-gradient(circle,#fff 0,rgba(255,220,232,.95) 35%,rgba(255,170,200,0) 72%)}
 .fxb .ink{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(120,30,50,.55),rgba(120,30,50,0) 70%);filter:blur(2px)}
+#game{isolation:isolate}
+#gamb{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:radial-gradient(ellipse at center,transparent 58%,rgba(40,16,44,.30) 125%)}
+#gamb .lamp{position:absolute;left:3%;top:20%;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle,rgba(255,196,120,.5),rgba(255,170,90,.18) 45%,transparent 68%);mix-blend-mode:screen;animation:lamp 3.4s ease-in-out infinite}
+@keyframes lamp{0%,100%{opacity:.85;transform:scale(1)}40%{opacity:1;transform:scale(1.06)}70%{opacity:.78;transform:scale(.97)}}
+.avt{display:inline-block;flex:none;width:26px;height:26px;border-radius:50%;background-repeat:no-repeat;background-size:auto 390%;background-position:50% 13%;background-color:#f1e3ea;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.op.cu .avt,.me.cu .avt{border-color:#ffd98a;box-shadow:0 0 0 2px rgba(255,217,138,.55),0 0 10px #ffd98a;animation:avp 1.4s ease-in-out infinite}
+@keyframes avp{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+.op.out .avt{filter:grayscale(1) brightness(.85)}
+.od{display:flex;justify-content:center;align-items:center;flex-wrap:nowrap;min-height:28px;cursor:pointer;padding-left:8px}
+.dm{display:inline-flex;align-items:center;justify-content:center;width:20px;height:28px;margin-left:-8px;border:1.5px solid var(--d);border-radius:3px;background:var(--b);color:var(--n);font-size:.68rem;font-weight:800;box-shadow:0 1px 3px rgba(0,0,0,.28);transition:transform .15s}
+.od:hover .dm{transform:translateY(-2px)}
+.od .dn{margin-left:4px;font-size:.62rem;color:#8a7684}
+#dpop{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(40,20,40,.55);z-index:6}
+#dpop.on{display:flex}
+.dpb{background:#fff;border:2px solid #c8a45a;border-radius:12px;padding:10px 16px 12px;max-width:min(560px,94vw);max-height:90%;overflow:auto;text-align:center}
+.dpb h4{margin:0 0 8px;font-family:"Noto Serif TC","Times New Roman","Yuji Boku",serif;font-weight:400;color:var(--seal);letter-spacing:.12em}
+.dpg{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.dpg>div{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.65rem;color:#8a7684}
+.dpb small{display:block;margin-top:8px;color:#8a7684}
+.stk{position:relative;display:inline-block}
+.stk::after{content:"";position:absolute;left:6%;right:-8%;bottom:-7px;height:9px;background:radial-gradient(ellipse,rgba(0,0,0,.38),transparent 70%);z-index:0}
+.dkl{position:absolute;inset:0;border-radius:8px;background:#fffaf6;border:2px solid #c8a45a;box-shadow:0 2px 3px rgba(0,0,0,.25);transform:translate(calc(var(--o)*-1.5px),calc(var(--o)*2px))}
+.stk .mc{position:relative;top:0;left:0;z-index:1}
+.stk span{z-index:2}
+.op.tpk,.me.tpk{cursor:pointer;border-color:#e6b94a;box-shadow:0 0 0 3px rgba(255,217,138,.85),0 0 18px rgba(255,217,138,.9);animation:tgp 1s ease-in-out infinite}
+.op.tpd,.me.tpd{opacity:.5}
+@keyframes tgp{0%,100%{box-shadow:0 0 0 3px rgba(255,217,138,.85),0 0 14px rgba(255,217,138,.7)}50%{box-shadow:0 0 0 5px rgba(255,217,138,1),0 0 26px rgba(255,217,138,1)}}
+#thint{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + clamp(138px,42vh,214px));transform:translateX(-50%);z-index:4;background:rgba(255,250,240,.96);border:2px solid #e6b94a;border-radius:99px;padding:.25em 1.1em;font-size:.85rem;color:#7a4a00;box-shadow:0 0 16px rgba(255,217,138,.6);opacity:0;pointer-events:none;transition:opacity .2s;white-space:nowrap}
+#thint.on{opacity:1}
+.gcg{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:6px}
+.gc{font:inherit;display:flex;flex-direction:column;align-items:center;gap:3px;padding:5px 5px 4px;border:1.5px solid #e3d3dc;border-radius:8px;background:#fff;cursor:pointer;transition:transform .15s,box-shadow .15s;color:var(--ink)}
+.gc span{font-size:.68rem}
+.gc:hover:not(:disabled){transform:translateY(-4px);box-shadow:0 4px 10px rgba(0,0,0,.2)}
+.gc.tgt{border-color:var(--seal);box-shadow:0 0 0 3px rgba(179,50,74,.35)}
+.gc:disabled{opacity:.35;cursor:not-allowed}
+@media (max-height:340px){.avt{width:20px;height:20px}.dm{width:16px;height:22px;font-size:.6rem}.od{min-height:22px}}
+@media (prefers-reduced-motion:reduce){#gamb .lamp,.op.tpk,.me.tpk,.op.cu .avt,.me.cu .avt{animation:none}}
 .toast{position:absolute;left:50%;bottom:calc(8% + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:rgba(58,32,56,.92);color:var(--paper);padding:.6em 1.4em;border-radius:4px;font-size:.95rem;letter-spacing:.15em;opacity:0;pointer-events:none;transition:opacity .3s}
 .toast.show{opacity:1}
 .tap{position:absolute;left:0;right:0;bottom:calc(9% + env(safe-area-inset-bottom,0px));text-align:center;font-size:1.05rem;letter-spacing:.35em;text-shadow:0 1px 10px rgba(255,246,244,.95);animation:breathe 2.8s ease-in-out infinite}
@@ -360,6 +397,33 @@ button:focus-visible{outline:3px solid var(--seal);outline-offset:-6px}
 @media (orientation:portrait) and (prefers-reduced-motion:no-preference){.rotate svg{animation:turn 2.6s ease-in-out infinite}}
 @keyframes turn{0%,20%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}
 @media (prefers-reduced-motion:reduce){.petal{display:none}.tap{animation:none}.screen,.screen.on{transition:none}}
+</style>
+<style id="emoCss">
+.online-actions{gap:8px}
+.online-watchers{display:block;margin:2px 0 0;color:#7a5a6a;font-size:.85rem;letter-spacing:.1em}
+#emoBtn,#specBtn{position:absolute;left:10px;top:calc(48px + env(safe-area-inset-top,0px));z-index:9;min-width:76px;min-height:48px;padding:8px 14px;font-size:1rem;letter-spacing:.08em}
+#emoBtn[hidden],#specBtn[hidden],#emoP[hidden]{display:none}
+#specBtn{max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#emoP{position:absolute;left:96px;top:calc(48px + env(safe-area-inset-top,0px));z-index:9;display:grid;grid-template-columns:repeat(3,auto);gap:6px;padding:8px;background:rgba(255,255,255,.97);border:1.5px solid #c8a45a;border-radius:12px;box-shadow:0 6px 22px rgba(40,20,40,.35)}
+#emoP button{min-height:44px;padding:6px 12px;border:1px solid #c8a45a;border-radius:8px;background:#fff;color:var(--ink);font:inherit;font-size:.95rem;letter-spacing:.06em;white-space:nowrap;touch-action:manipulation}
+#emoP button:active{background:#f7e8ec}
+#emoP .emm{grid-column:1/-1;min-height:36px;font-size:.8rem;color:#7a5a6a;border-style:dashed}
+#emoL{position:absolute;inset:0;pointer-events:none;z-index:10;overflow:hidden}
+.emb{position:absolute;padding:6px 14px;border-radius:14px;background:#fff;color:#b3324a;border:2px solid #b3324a;font-family:"Noto Serif TC","Times New Roman","Yuji Boku","Chiron Sung HK",serif;font-size:1rem;letter-spacing:.08em;white-space:nowrap;box-shadow:0 4px 16px rgba(40,20,40,.35);animation:embIn 2.6s ease forwards}
+@keyframes embIn{0%{opacity:0;transform:translateY(8px) scale(.7)}10%{opacity:1;transform:translateY(0) scale(1.08)}16%{transform:translateY(0) scale(1)}85%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-10px)}}
+#game.spec .hc.hide{visibility:visible}
+.online-players li{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.online-players.hm{grid-template-columns:minmax(0,1fr)}
+.online-players .pm{display:flex;gap:4px;flex:none}
+#onlineRoom .pm button{min-height:34px;min-width:34px;padding:2px 9px;font-size:.8rem;border-radius:8px}
+#onlineRoom button.arm,.online-actions button.arm{background:#b3324a;color:#fff;border-color:#b3324a}
+.online-spectators{list-style:none;margin:0;padding:0;font-size:.85rem;color:#7a5a6a;display:flex;flex-wrap:wrap;gap:4px 14px}
+.online-spectators li{display:flex;align-items:center;gap:6px}
+.rdy{margin-top:8px;font-size:.8rem;color:#fff6f4;letter-spacing:.06em;text-align:center;min-height:1.2em}
+.rdy .ok{color:#ffd98a}
+#rdyBtn{display:block;margin:6px auto 0;min-height:44px;padding:6px 20px;border:1.5px solid #c8a45a;border-radius:10px;background:#fff;color:var(--ink);font:inherit}
+#rdyBtn.on{background:#b3324a;color:#fff;border-color:#b3324a}
+@media(max-height:340px){#emoBtn,#specBtn{top:calc(44px + env(safe-area-inset-top,0px));min-height:42px}#emoP{top:calc(44px + env(safe-area-inset-top,0px))}#emoP button{min-height:38px;padding:4px 10px}}
 </style>
 </head>
 <body>
@@ -412,7 +476,7 @@ button:focus-visible{outline:3px solid var(--seal);outline-offset:-6px}
         <label>玩家名稱<input id="onlineName" maxlength="16" autocomplete="nickname" placeholder="玩家"></label>
         <div class="online-actions"><button id="onlineCreate">建立房間</button></div>
         <label>輸入四碼房號<input id="onlineCode" maxlength="4" autocomplete="off" inputmode="text" placeholder="AB7K"></label>
-        <div class="online-actions"><button id="onlineJoin">加入房間</button></div>
+        <div class="online-actions"><button id="onlineJoin">加入房間</button><button id="onlineWatch">觀戰</button></div>
       </div>
       <div id="onlineRoom" hidden></div>
       <p id="onlineStatus" role="status" aria-live="polite">房主建立房間後，分享房號給其他玩家。</p>
@@ -455,15 +519,22 @@ button:focus-visible{outline:3px solid var(--seal);outline-offset:-6px}
     <footer class="rf" style="justify-content:center"><button class="nx" id="go">開戰</button></footer>
   </section>
   <section id="game" aria-label="對局">
+    <div id="gamb" aria-hidden="true"><i class="lamp"></i></div>
     <div class="gtop"><span id="gc"></span><div class="gactions"><button class="pback" id="gameInfoBtn" aria-label="牌局資訊">資訊</button><button class="pback" id="gameSetBtn" aria-label="開啟設定">設定</button><button class="pback" id="gameback">離開</button></div></div>
     <div class="gt" id="gt"></div>
     <div class="gm"><div class="dkp" id="dkp"></div><div class="spot" id="spot"></div><div class="msg" id="msg"></div><div class="coach" id="coach"><b id="ct"></b><small id="ce"></small></div></div>
     <div class="gb" id="gb"></div>
     <div id="gp"></div>
     <div id="bn"></div>
+    <div id="thint"></div>
+    <div id="dpop"></div>
     <div id="rs"></div>
     <div id="info"></div>
     <div id="gq"></div>
+    <button type="button" id="emoBtn" class="pback" hidden aria-label="快捷表情">表情</button>
+    <button type="button" id="specBtn" class="pback" hidden aria-label="切換觀戰視角">視角</button>
+    <div id="emoP" hidden role="menu" aria-label="快捷表情"></div>
+    <div id="emoL" aria-hidden="true"></div>
   </section>
   <div class="toast" id="toast" role="status"></div>
 </main>
@@ -695,21 +766,21 @@ const viewIndex=()=>G.mode==='online-client'?G.viewer:G.mode=='local'&&!G.dealin
 const cdm=s=>String(s).replace(/\[\[card:([1-8])\]\]/g,(_,n)=>cd(+n,'md'));
 const askLocal=(h,o,sub)=>new Promise(r=>{const g=$('gp');g.innerHTML=`<div class="gpb"><h3>${h}</h3>${sub?`<div class="gs">${cdm(sub)}</div>`:''}<div class="go">${o.map((x,i)=>`<button data-i="${i}"${x.dis?' disabled':''}${x.tgt?' class="tgt"':''}>${x.t}</button>`).join('')}</div></div>`;g.classList.add('on');g.onclick=e=>{const b=e.target.closest('button');if(b){g.classList.remove('on');r(o[+b.dataset.i].v)}}});
 const tell=(seat,h,sub)=>{const pl=G.pl[seat];if(G.mode==='online'&&seat>0){if(!pl||pl.ai||pl.autoTurn||!pl.connected)return Promise.resolve(1);return window.SakuraOnline.askRemote(seat,h,[{t:'確定',v:1}],sub,Date.now()+30000)}return askLocal(h,[{t:'確定',v:1}],sub)};
-const ask=(h,o,sub)=>G&&G.mode==='online'&&G.cur!==0?(G.pl[G.cur].autoTurn?Promise.resolve(window.SakuraGameBridge.timeoutChoice(G.cur,o)):window.SakuraOnline.askRemote(G.cur,h,o,sub,G.netDeadline)):new Promise(r=>{const g=$('gp');g.innerHTML=`<div class="gpb"><h3>${h}</h3>${sub?`<div class="gs">${cdm(sub)}</div>`:''}<div class="go">${o.map((x,i)=>`<button data-i="${i}"${x.dis?' disabled':''}${x.tgt?' class="tgt"':''}>${x.t}</button>`).join('')}</div></div>`;g.classList.add('on');g.onclick=e=>{const b=e.target.closest('button');if(b){g.classList.remove('on');r(o[+b.dataset.i].v)}}});
+const ask=(h,o,sub,meta)=>G&&G.mode==='online'&&G.cur!==0?(G.pl[G.cur].autoTurn?Promise.resolve(window.SakuraGameBridge.timeoutChoice(G.cur,o)):window.SakuraOnline.askRemote(G.cur,h,o,sub,G.netDeadline,meta)):new Promise(r=>{const g=$('gp');g.innerHTML=`<div class="gpb"><h3>${h}</h3>${sub?`<div class="gs">${cdm(sub)}</div>`:''}<div class="go">${o.map((x,i)=>`<button data-i="${i}"${x.dis?' disabled':''}${x.tgt?' class="tgt"':''}>${x.t}</button>`).join('')}</div></div>`;g.classList.add('on');g.onclick=e=>{const b=e.target.closest('button');if(b){g.classList.remove('on');r(o[+b.dataset.i].v)}}});
 function render(){const dead=[];if(ALIVE)G.pl.forEach(p=>{if(ALIVE[p.i]&&!p.alive){const r=seatRect(p),v=p.h.length?p.h[p.h.length-1]:p.d[p.d.length-1];if(r&&v)dead.push([r,v,panelRect(p),p.i===viewIndex()])}});
 const me=G.pl[viewIndex()],local=G.mode=='local'||G.mode==='online-client',reveal=G.show||(!local&&G.mode!=='online-client'&&me.i===0)||(local&&G.ready);
 G.fo=me.alive&&me.h.length==2&&me.h.includes(7)&&(me.h.includes(5)||me.h.includes(6));
-$('gc').textContent=(G.tut?`互動教學　第 ${G.tut.i+1} / ${TUT.length} 課`:`對局　第 ${G.round} 局　目標 ${G.wt} 枚`);
+$('gc').textContent=(G.tut?`互動教學　第 ${G.tut.i+1} / ${TUT.length} 課`:`${G.spec?'觀戰':'對局'}　第 ${G.round} 局　目標 ${G.wt} 枚`);emoSync();$('game').classList.toggle('spec',!!G.spec);
 const st=p=>(p.pr?'<em>保護中</em>':'')+(p.alive?'':'<em class="x">淘汰</em>');
-const dc=p=>`<div class="od">${p.d.map(v=>`<i>${v}</i>`).join('')}</div>`;
-$('gt').innerHTML=G.pl.filter(p=>p.i!==me.i).map(p=>`<div class="op${G.cur==p.i&&p.alive?' cu':''}${p.alive?'':' out'}${p.ko?' ko':''}${p.pr?' sh':''}" data-pid="${p.i}"><div class="pn">${p.nm}<span>信物 ×${p.tk}</span></div><div class="oc">${p.alive?p.h.map((v,j)=>G.show?cd(v,'sm'):cb('sm'+((G.hidO===p.i&&j==p.h.length-1)||(G.sw&&G.sw.includes(p.i))?' hid':'')+(G.dealing&&!G.dealt[p.i]?' deal-hidden':''))).join(''):''}</div>${dc(p)}${st(p)}</div>`).join('');
-$('dkp').className='dkp'+(G.dw?' pk':'')+(G.tut&&G.tut.hlDeck?' hl':'');$('dkp').innerHTML=cb('md')+`<span>${G.dw?'點擊牌堆抽牌':'牌堆 '+G.dk.length}</span>`+(G.pub.length?`<div class="pub">公開：${G.pub.map(v=>`<i>${v}</i>`).join('')}</div>`:'');
+const dc=p=>{const k=p.d.length;return `<div class="od" data-pid="${p.i}" title="${p.nm}的棄牌">${p.d.slice(-5).map(v=>{const q=P[v];return `<span class="dm" style="--b:${q[0]};--d:${q[1]};--n:${q[2]}">${v}</span>`}).join('')}${k>5?`<b class="dn">+${k-5}</b>`:''}</div>`},av=p=>`<span class="avt fa${AVS[p.i%4]}"></span>`,tgc=p=>TGT?(TGT.set.includes(p.i)?' tpk':' tpd'):'';
+$('gt').innerHTML=G.pl.filter(p=>p.i!==me.i).map(p=>`<div class="op${G.cur==p.i&&p.alive?' cu':''}${p.alive?'':' out'}${p.ko?' ko':''}${p.pr?' sh':''}${tgc(p)}" data-pid="${p.i}"><div class="pn">${av(p)}${p.nm}<span>信物 ×${p.tk}</span></div><div class="oc">${p.alive?p.h.map((v,j)=>G.show?cd(v,'sm'):cb('sm'+((G.hidO===p.i&&j==p.h.length-1)||(G.sw&&G.sw.includes(p.i))?' hid':'')+(G.dealing&&!G.dealt[p.i]?' deal-hidden':''))).join(''):''}</div>${dc(p)}${st(p)}</div>`).join('');
+$('dkp').className='dkp'+(G.dw?' pk':'')+(G.tut&&G.tut.hlDeck?' hl':'');$('dkp').innerHTML=`<div class="stk">${Array.from({length:Math.min(5,Math.ceil(G.dk.length/2))},(_,k)=>`<i class="dkl" style="--o:${k+1}"></i>`).join('')}${cb('md')}<span>${G.dw?'點擊牌堆抽牌':'牌堆 '+G.dk.length}</span></div>`+(G.pub.length?`<div class="pub">公開：${G.pub.map(v=>`<i>${v}</i>`).join('')}</div>`:'');
 const sv0=me.h[G.sel],ci=`<div class="ci${sv0||G.pick?'':' empty'}">${sv0?`<h4>${sv0} ${P[sv0][3]}</h4><p>${DT[sv0-1][3]}</p><small>${G.fo&&sv0!=7?'手上有大名或侍衛，必須打出軍師':G.pick?'再點一次，打出這張牌':''}</small>`:'<small>點選一張牌，查看功能</small>'}</div>`;
-$('gb').innerHTML=`<div class="me${G.cur==me.i&&me.alive?' cu':''}${me.ko?' ko':''}${me.pr?' sh':''}"><div class="pn">${me.nm}<span>信物 ×${me.tk}</span></div>${dc(me)}${st(me)}</div><div class="gh">${me.h.map((v,k)=>`<div class="hc${G.pick?' pk':''}${G.fo&&v!=7?' dis':''}${G.hid===k||(G.sw&&G.sw.includes(me.i))?' hide':''}${G.sel===k?' sel':''}${G.pop===k?' pop':''}${G.tut&&G.tut.hk===k?' hl':''}${G.dealing&&!G.dealt[me.i]?' deal-hidden':''}${local&&!reveal?' hide':''}" data-k="${k}">${reveal?cd(v,'lg'):cb('lg')}</div>`).join('')}</div>${ci}`;
-$('spot').className='spot'+(G.spot?' has':'');$('spot').innerHTML=G.spot?cd(G.spot,'pp'):'';G.pl.forEach(x=>x.ko=0);ALIVE=G.pl.map(p=>!!p.alive);dead.forEach(([r,v,pr,own])=>{shatterFx(r,v);koFx(pr,own)});G.hid=null;G.pop=null;G.hidO=null;if($('info').classList.contains('on'))infoRender();if(G.netStatus)$('msg').textContent=G.netStatus;if(G.mode==='online'&&window.SakuraOnline)window.SakuraOnline.publishState(G);}
-$('gb').addEventListener('click',e=>{const c=e.target.closest('.hc');if(!c||!G||(G.mode=='local'&&!G.ready))return;const k=+c.dataset.k;if(G.tut&&G.tut.hk!=null&&G.tut.hk>=0&&k!==G.tut.hk){coach('請先點亮起的那張牌',1);return;}if(G.mode==='online-client'){if(G.cur!==G.viewer||G.netPhase!=='play'||!SakuraRules.validatePlay(G.pl[G.viewer].h,k)||c.classList.contains('dis'))return;if(G.sel===k){window.SakuraOnline.sendIntent('play',{cardIndex:k});G.sel=null}else{G.sel=k;sfx('tap');render()}return;}if(G.sel===k&&G.pick&&!c.classList.contains('dis')){const r=G.pick;G.pick=null;G.sel=null;r(k);}else{sfx('tap');G.sel=k;render();if(G.tut)tutHook('sel')}});
-$('dkp').addEventListener('click',()=>{if(G&&G.mode==='online-client'){if(G.cur===G.viewer&&G.netPhase==='draw')window.SakuraOnline.sendIntent('draw');return}if(G&&G.dw&&G.dr){sfx('deck');const r=G.dr;G.dr=null;r();}});
-function startGame(){gid++;ALIVE=null;L.length=0;LOG.length=0;$('info').classList.remove('on');$('game').classList.remove('tut');$('rs').classList.remove('on');const online=playMode==='online',n=online?window.SakuraOnline.roomState().max:np,local=playMode==='local';G={n,wt,mode:online?'online':playMode,ready:0,round:0,show:0,pl:online?window.SakuraOnline.playersForGame():Array.from({length:n},(_,i)=>({i,nm:local?`玩家 ${i+1}`:i?'電腦 '+'ABC'[i-1]:'你',h:[],d:[],alive:1,pr:0,tk:0})),first:Math.floor(Math.random()*n),netPhase:'draw',netStatus:''};$('gp').classList.remove('on');$('game').classList.remove('on');if(G.mode==='single')clearSave();round(gid);}async function round(my){
+$('gb').innerHTML=`<div class="me${G.cur==me.i&&me.alive?' cu':''}${me.ko?' ko':''}${me.pr?' sh':''}${tgc(me)}" data-pid="${me.i}"><div class="pn">${av(me)}${me.nm}<span>信物 ×${me.tk}</span></div>${dc(me)}${st(me)}</div><div class="gh">${me.h.map((v,k)=>`<div class="hc${G.pick?' pk':''}${G.fo&&v!=7?' dis':''}${G.hid===k||(G.sw&&G.sw.includes(me.i))?' hide':''}${G.sel===k?' sel':''}${G.pop===k?' pop':''}${G.tut&&G.tut.hk===k?' hl':''}${G.dealing&&!G.dealt[me.i]?' deal-hidden':''}${local&&!reveal?' hide':''}" data-k="${k}">${reveal?cd(v,'lg'):cb('lg')}</div>`).join('')}</div>${ci}`;
+$('spot').className='spot'+(G.spot?' has':'');$('spot').innerHTML=G.spot?cd(G.spot,'pp'):'';G.pl.forEach(x=>x.ko=0);ALIVE=G.pl.map(p=>!!p.alive);dead.forEach(([r,v,pr,own])=>{shatterFx(r,v);koFx(pr,own)});G.hid=null;G.pop=null;G.hidO=null;if($('info').classList.contains('on'))infoRender();if(G.netStatus)$('msg').textContent=G.netStatus;else if(G.mode==='online-client'&&G.netPhase==='resolve'&&Array.isArray(G.log)&&G.log.length)$('msg').textContent=G.log[G.log.length-1][1];if(G.mode==='online'&&window.SakuraOnline)window.SakuraOnline.publishState(G);}
+$('gb').addEventListener('click',e=>{const c=e.target.closest('.hc');if(!c||!G||G.spec||(G.mode=='local'&&!G.ready))return;const k=+c.dataset.k;if(G.tut&&G.tut.hk!=null&&G.tut.hk>=0&&k!==G.tut.hk){coach('請先點亮起的那張牌',1);return;}if(G.mode==='online-client'){if(G.cur!==G.viewer||G.netPhase!=='play'||!SakuraRules.validatePlay(G.pl[G.viewer].h,k)||c.classList.contains('dis'))return;if(G.sel===k){window.SakuraOnline.sendIntent('play',{cardIndex:k});G.sel=null}else{G.sel=k;sfx('tap');render()}return;}if(G.sel===k&&G.pick&&!c.classList.contains('dis')){const r=G.pick;G.pick=null;G.sel=null;r(k);}else{sfx('tap');G.sel=k;render();if(G.tut)tutHook('sel')}});
+$('dkp').addEventListener('click',()=>{if(G&&G.mode==='online-client'){if(!G.spec&&G.cur===G.viewer&&G.netPhase==='draw')window.SakuraOnline.sendIntent('draw');return}if(G&&G.dw&&G.dr){sfx('deck');const r=G.dr;G.dr=null;r();}});
+function startGame(){gid++;TGT=null;$('thint').classList.remove('on');$('dpop').classList.remove('on');ALIVE=null;L.length=0;LOG.length=0;$('info').classList.remove('on');$('game').classList.remove('tut');$('rs').classList.remove('on');const online=playMode==='online',n=online?window.SakuraOnline.roomState().max:np,local=playMode==='local';G={n,wt,mode:online?'online':playMode,ready:0,round:0,show:0,pl:online?window.SakuraOnline.playersForGame():Array.from({length:n},(_,i)=>({i,nm:local?`玩家 ${i+1}`:i?'電腦 '+'ABC'[i-1]:'你',h:[],d:[],alive:1,pr:0,tk:0})),first:Math.floor(Math.random()*n),netPhase:'draw',netStatus:''};$('gp').classList.remove('on');$('game').classList.remove('on');if(G.mode==='single')clearSave();round(gid);}async function round(my){
 G.round++;G.show=0;G.ready=0;const dk=[];for(let v=1;v<=8;v++)for(let k=0;k<CT[v];k++)dk.push(v);sh(dk);if(G.tut){const L0=TUT[G.tut.i];G.tut.lesson=L0;dk.length=0;dk.push(...[L0.aside,...L0.pub,L0.you,L0.teacher,...L0.draws].reverse());G.first=0}G.dk=dk;G.aside=dk.pop();G.pub=G.n==2?[dk.pop(),dk.pop(),dk.pop()]:[];
 G.pl.forEach(p=>{p.h=[dk.pop()];p.d=[];p.alive=1;p.pr=0});G.cur=G.first;G.dealing=1;G.dealt=Array(G.n).fill(false);
 setMsg(`第 ${G.round} 局開始，由${G.pl[G.cur].nm}先手`);G.hid=0;render();if(window.inkIdle)await window.inkIdle();bn(G.tut?`第 ${G.tut.i+1} 課　${G.tut.lesson.t}`:`第 ${G.round} 局`);await wait(1000);
@@ -733,8 +804,8 @@ if(G.pl.filter(x=>x.alive).length==1||!G.dk.length)return true;do{G.cur=(G.cur+1
 const kill=p=>{sfx('ko');p.alive=0;p.ko=1;p.d.push(...p.h);p.h=[];};
 async function play(p,k,my){
 const ai=(G.mode==='single'&&p.i!==0)||(G.mode==='online'&&!!(p.ai||p.autoTurn)),a=ai?oq(p):qr(`#gb .hc[data-k="${k}"] .mc`);if(!SakuraRules.validatePlay(p.h,k))throw new Error('不合法的出牌選擇');if(G.tut)G.tut.hk=null;const v=p.h.splice(k,1)[0];render();setMsg(`${p.nm}打出了【${P[v][3]}】`);sfx('play');await(ai?FLY(cb(),a,qr('#spot'),680,{arc:-26,rot:5,flip:cd(v)}):FLY(cd(v),a,qr('#spot'),560,{arc:-30,rot:-4}));if(gid!=my)return;G.spot=v;render();await wait(800);
-const legal=SakuraRules.legalTargets(G.pl,p.i,v),T=legal.map(i=>G.pl[i]);let t=null;if([1,2,3,4,6].includes(v)){if(!T.length){setMsg('沒有可以指定的對象，效果落空');await wait(1000);await dsc(p,v,my);return}t=ai?aiTarget(p,v,T):T.length===1?T[0]:await ask(`【${P[v][3]}】選擇對象`,T.map(x=>({t:x.nm+(x===p?'（自己）':''),v:x,dis:!!(G.tut&&x.i!==1),tgt:!!(G.tut&&x.i===1)})),G.tut?'教學提示：這一課請選「老師」':undefined)}if(gid!=my)return;if(t&&ai){setMsg(`${p.nm}指定了${t===p?'自己':t.nm}`);await wait(900)}
-let guess=null;if(v===1){guess=ai?aiGuess(p):await ask('猜他的手牌',[2,3,4,5,6,7,8].map(n=>({t:`${n} ${P[n][3]}`,v:n,dis:!!(G.tut&&n!==G.tut.lesson.guess),tgt:!!(G.tut&&n===G.tut.lesson.guess)})),G.tut?`教學提示：老師手上是 [[card:${t.h[0]}]]，請點亮起的選項`:undefined);if(gid!=my)return;setMsg(`${p.nm}猜 ${t.nm} 手上是【${P[guess][3]}】`);await wait(700)}
+const legal=SakuraRules.legalTargets(G.pl,p.i,v),T=legal.map(i=>G.pl[i]);let t=null;if([1,2,3,4,6].includes(v)){if(!T.length){setMsg('沒有可以指定的對象，效果落空');await wait(1000);await dsc(p,v,my);return}t=ai?aiTarget(p,v,T):T.length===1?T[0]:await askTarget(p,T,v)}if(gid!=my)return;if(t&&ai){setMsg(`${p.nm}指定了${t===p?'自己':t.nm}`);await wait(900)}
+let guess=null;if(v===1){guess=ai?aiGuess(p):await askGuess(t);if(gid!=my)return;setMsg(`${p.nm}猜 ${t.nm} 手上是【${P[guess][3]}】`);await wait(700)}
 const result=SakuraRules.applyCard(G,{actorIndex:p.i,card:v,targetIndex:t?t.i:null,guess});if(!result.ok)throw new Error(`規則拒絕動作：${result.reason}`);const event=type=>result.events.find(e=>e.type===type);
 await cardFx(v,p,t,result);
 if(v===1){const e=event('guess');await judgeGuess(p,t,guess,e.correct,()=>{G.pl=result.state.pl;G.dk=result.state.dk;G.aside=result.state.aside});if(gid!=my)return}
@@ -757,7 +828,7 @@ const ptl=(box,n,w,h)=>{n=nQ(n);const cols=['#f4a9be','#f7c1d0','#e98aa6','#fbd6
 const shakeG=ms=>{if(RM||FXQ<2)return;$('game').animate([{transform:'translate(0,0)'},{transform:'translate(-5px,3px)'},{transform:'translate(5px,-3px)'},{transform:'translate(-3px,-2px)'},{transform:'translate(0,0)'}],{duration:ms})};
 const edgeFlash=col=>{if(FXQ<2)return;const e=document.createElement('div');e.className='edgef';e.style.setProperty('--c',col);$('game').append(e);e.animate([{opacity:0},{opacity:1,offset:.2},{opacity:0}],{duration:700});setTimeout(()=>e.remove(),760*Math.max(1,FK))};
 const panelRect=p=>p.i===viewIndex()?qr('#gb .me'):qr(`#gt .op[data-pid="${p.i}"]`);
-const popChip=p=>{if(RM)return;const el=document.querySelector(p.i===viewIndex()?'#gb .me .od i:last-child':`#gt .op[data-pid="${p.i}"] .od i:last-child`);if(el)el.animate([{transform:'scale(2.6)',background:'#ffd98a'},{transform:'scale(1)'}],{duration:520,easing:'cubic-bezier(.2,1.4,.4,1)'})};
+const popChip=p=>{if(RM)return;const el=document.querySelector(p.i===viewIndex()?'#gb .me .od .dm:last-child':`#gt .op[data-pid="${p.i}"] .od .dm:last-child`);if(el)el.animate([{transform:'scale(2.6)',background:'#ffd98a'},{transform:'scale(1)'}],{duration:520,easing:'cubic-bezier(.2,1.4,.4,1)'})};
 async function discardFx(t,c){const rt=seatRect(t),od=t.i===viewIndex()?qr('#gb .me .od'):qr(`#gt .op[data-pid="${t.i}"] .od`);if(!rt||!od)return;const tg={left:od.left+od.width/2-6,top:od.top,width:12,height:od.height||14};sfx('draw');const e=fxBox(rt);smokeFx(e,6,rt.width,rt.height);
 await Promise.all([FLY(cb(),rt,tg,640,{arc:-34,rot:40,flip:cd(c)}),...(FXQ>1?[1,2,3]:[]).map(i=>FLY(cb(),rt,tg,640,{arc:-34,rot:40,delay:i*70,op:.3,cls:'ghost'}))])}
 async function cardFx(v,p,t,res){if(RM||FXQ==0)return;const rp=seatRect(p),rt=t?seatRect(t):null,rs=qr('#spot');
@@ -771,7 +842,7 @@ else if(v===5){const pr=panelRect(p);if(pr){sfx('shield');const e=fxBox(pr),w=pr
 else if(v===7&&rs){sfx('gong');const e=fxBox(rs),w=rs.width,h=rs.height;wave(e,w/2,h/2,'#e6c77a',Math.max(w,h)*1.6,720,0);spk(e,10,w/2,h/2,'#ffe9a8',46);await sleep(520)}
 else if(v===8&&rs){sfx('princess');const e=fxBox(rs);ptl(e,20,rs.width,rs.height);edgeFlash('#ff4d6d');shakeG(220);await sleep(560)}
 }catch(err){}}
-async function dsc(p,v,my){const own=p.i===viewIndex(),b=own?qr('#gb .me .od'):qr(`#gt .op[data-pid="${p.i}"] .od`),sel=own?'#gb .me .od i:last-child':`#gt .op[data-pid="${p.i}"] .od i:last-child`;G.pl[p.i].d.push(v);G.spot=null;render();const ch=document.querySelector(sel);if(ch)ch.style.visibility='hidden';
+async function dsc(p,v,my){const own=p.i===viewIndex(),b=own?qr('#gb .me .od'):qr(`#gt .op[data-pid="${p.i}"] .od`),sel=own?'#gb .me .od .dm:last-child':`#gt .op[data-pid="${p.i}"] .od .dm:last-child`;G.pl[p.i].d.push(v);G.spot=null;render();const ch=document.querySelector(sel);if(ch)ch.style.visibility='hidden';
 const tg=b&&{left:b.left+b.width/2-6,top:b.top,width:12,height:b.height||14},sp=qr('#spot');
 await Promise.all([FLY(cd(v),sp,tg,480,{arc:-26,rot:28}),...(FXQ>1?[1,2]:[]).map(i=>FLY(cd(v),sp,tg,480,{arc:-26,rot:28,delay:i*70,op:.32,cls:'ghost'}))]);
 if(gid==my){render();popChip(p)}}
@@ -782,10 +853,10 @@ function aiTarget(p,v,T){if(G.tut)return T[0];const o=T.filter(x=>x!==p);if(v==4
 function aiGuess(p){if(G.tut)return G.tut.lesson.aiGuess||2;const c=rem(p),opts=[];for(let n=2;n<=8;n++)if(c[n]>0)opts.push(n);if(!opts.length)return 8;const mx=Math.max(...opts.map(n=>c[n])),best=opts.filter(n=>c[n]===mx);return best[Math.floor(Math.random()*best.length)];}
 const bn=t=>{const e=$('bn');e.textContent=t;e.classList.remove('on');void e.offsetWidth;e.classList.add('on')};
 const EMB='<svg viewBox="-50 -50 100 100"><circle r="46" fill="#fff" stroke="#c8a45a" stroke-width="3"/><g fill="#b3324a"><path transform="rotate(0)" d="M0 -4C-13 -12 -13 -32 -5 -38L0 -33L5 -38C13 -32 13 -12 0 -4Z"/><path transform="rotate(72)" d="M0 -4C-13 -12 -13 -32 -5 -38L0 -33L5 -38C13 -32 13 -12 0 -4Z"/><path transform="rotate(144)" d="M0 -4C-13 -12 -13 -32 -5 -38L0 -33L5 -38C13 -32 13 -12 0 -4Z"/><path transform="rotate(216)" d="M0 -4C-13 -12 -13 -32 -5 -38L0 -33L5 -38C13 -32 13 -12 0 -4Z"/><path transform="rotate(288)" d="M0 -4C-13 -12 -13 -32 -5 -38L0 -33L5 -38C13 -32 13 -12 0 -4Z"/></g></svg>';
-async function settle(w,al,fin){const my=gid,g=$('rs'),me=G.pl[viewIndex()],local=G.mode=='local',single=al.length==1,wn=w.map(x=>x.nm).join('、'),hum=fin.length?fin.includes(me):w.includes(me);
+async function settle(w,al,fin){const my=gid,g=$('rs'),me=G.pl[viewIndex()],local=G.mode=='local'||!!G.spec,single=al.length==1,wn=w.map(x=>x.nm).join('、'),hum=fin.length?fin.includes(me):w.includes(me);
 let why='';if(single)why=`${al[0].nm}是最後存活的人`;else{const mx=Math.max(...al.map(x=>x.h[0])),top=al.filter(x=>x.h[0]==mx);why=top.length>1?`手牌同為 ${mx}，比棄牌總和：${top.map(x=>`${x.nm} ${x.d.reduce((a,b)=>a+b,0)}`).join('、')}`:`手牌數字最大（${mx}）`;}
 const card=p=>p.alive?p.h[0]:p.d[p.d.length-1],tr=p=>{let h='';for(let i=0;i<G.wt;i++)h+=`<i data-i="${i}"${i<p.tk-(w.includes(p)?1:0)?' class="f"':''}></i>`;return h};
-g.innerHTML=`<div class="rsb"><h3 class="rst">${G.tut?'本課結算':'本局結算'}</h3><div class="rsr">${G.pl.map(p=>`<div class="rsp" id="rp${p.i}"><div class="rtk">${EMB}</div><div class="cw"><div class="fl${p.alive?'':' on'}"><div class="ff f">${cb('xl')}</div><div class="ff b">${cd(card(p),'xl')}</div></div></div><div class="rn">${p.nm}${p.alive?'':'<em>淘汰</em>'}</div><div class="tk2">${tr(p)}</div></div>`).join('')}</div><div class="rsm" id="rsm"></div><div class="go" id="rsg"></div></div>`;
+g.innerHTML=`<div class="rsb"><h3 class="rst">${G.tut?'本課結算':'本局結算'}</h3><div class="rsr">${G.pl.map(p=>`<div class="rsp" id="rp${p.i}"><div class="rtk">${EMB}</div><div class="cw"><div class="fl${p.alive?'':' on'}"><div class="ff f">${cb('xl')}</div><div class="ff b">${cd(card(p),'xl')}</div></div></div><div class="rn">${p.nm}${p.alive?'':'<em>淘汰</em>'}</div><div class="tk2">${tr(p)}</div></div>`).join('')}</div><div class="rsm" id="rsm"></div><div class="go" id="rsg"></div><div class="rdy" id="rdy"></div></div>`;
 g.classList.add('on');await wait(700);
 for(const p of al){if(gid!=my)return 0;$('rp'+p.i).querySelector('.fl').classList.add('on');sfx('draw');await wait(520);}
 await wait(600);if(gid!=my)return 0;
@@ -797,15 +868,16 @@ w.forEach(p=>$('rp'+p.i).querySelector('.rtk').classList.add('go'));await wait(6
 w.forEach(p=>{const d=$('rp'+p.i).querySelector(`.tk2 i[data-i="${p.tk-1}"]`);if(d)d.classList.add('f','n');});sfx('tap');
 if(fin.length&&(local||hum)){const c=document.createElement('div');c.className='cf';for(let i=0;i<40;i++){const e=document.createElement('i');e.style.left=Math.random()*100+'%';e.style.setProperty('--dx',(Math.random()*160-80)+'px');e.style.animationDuration=(3+Math.random()*3)+'s';e.style.animationDelay=Math.random()*1.5+'s';c.appendChild(e);}g.appendChild(c);}
 await wait(900);if(gid!=my)return 0;
-if(G.mode==='online-client'){const b=$('rsg');b.innerHTML=`<small class="rswait">${fin.length?'等待房主選擇：再來一局或結束':'等待房主開始下一局…'}</small>`;b.classList.add('show');return 0}
-return new Promise(r=>{const b=$('rsg');b.innerHTML=fin.length?'<button data-v="1">再來一局</button><button data-v="0">回主選單</button>':(G.tut?'<button data-v="1">'+(G.tut.i>=TUT.length-1?'完成教學':'下一課')+'</button>':'<button data-v="1">下一局</button>');b.classList.add('show');b.onclick=e=>{const x=e.target.closest('button');if(x){g.classList.remove('on');const cf=g.querySelector('.cf');if(cf)cf.remove();r(+x.dataset.v)}}});}
+if(G.mode==='online-client'){const b=$('rsg');b.innerHTML=`<small class="rswait">${fin.length?'等待房主選擇：再來一局、回房間或結束':'等待房主開始下一局…'}</small>`+(fin.length&&!G.spec?'<button type="button" id="rdyBtn">我準備好了</button>':'');if(fin.length&&!G.spec)$('rdyBtn').onclick=()=>{const so=window.SakuraOnline.roomState(),me=so.seats[so.seat];window.SakuraOnline.sendReady(!(me&&me.ready));rdyRender()};b.classList.add('show');rdyRender();return 0}
+if(fin.length&&G.mode==='online')window.SakuraOnline.resetReady();
+return new Promise(r=>{const b=$('rsg');b.innerHTML=fin.length?'<button data-v="1">再來一局</button>'+(G.mode==='online'?'<button data-v="2">回房間</button><button data-v="0">結束房間</button>':'<button data-v="0">回主選單</button>'):(G.tut?'<button data-v="1">'+(G.tut.i>=TUT.length-1?'完成教學':'下一課')+'</button>':'<button data-v="1">下一局</button>');b.classList.add('show');rdyRender();b.onclick=e=>{const x=e.target.closest('button');if(!x)return;if(fin.length&&G.mode==='online'&&+x.dataset.v===1){const so=window.SakuraOnline.roomState(),nr=so.seats.filter(p=>p&&p.i>0&&p.connected&&!p.ai&&!p.ready).length;if(nr&&!b._arm){b._arm=setTimeout(()=>{b._arm=0;x.textContent='再來一局'},5000);x.textContent=`還有 ${nr} 人未準備，再按一次開始`;return}}clearTimeout(b._arm);b._arm=0;g.classList.remove('on');const cf=g.querySelector('.cf');if(cf)cf.remove();r(+x.dataset.v)}});}
 async function endRound(my){const al=G.pl.filter(x=>x.alive);let w;
 if(al.length==1)w=al;else{const mx=Math.max(...al.map(x=>x.h[0]));w=al.filter(x=>x.h[0]==mx);if(w.length>1){const sm=x=>x.d.reduce((a,b)=>a+b,0),ms=Math.max(...w.map(sm));w=w.filter(x=>sm(x)==ms);}}
-if(!G.tut)w.forEach(x=>x.tk++);G.first=G.tut?0:w[0].i;G.show=1;if(G.mode==='online')G.settle={w:w.map(x=>x.i),fin:w.filter(x=>x.tk>=G.wt).map(x=>x.i)};render();if(G.mode==='online')window.SakuraOnline.roundEnded(w);
+if(!G.tut)w.forEach(x=>x.tk++);G.first=G.tut?0:w[0].i;G.show=1;if(G.mode==='online')G.settle={w:w.map(x=>x.i),fin:w.filter(x=>x.tk>=G.wt).map(x=>x.i)};render();if(G.mode==='online')window.SakuraGameBridge.roundEnded(w);
 const nm=w.map(x=>x.nm).join('、'),hs=al.length>1?al.map(x=>`${x.nm} ${cd(x.h[0],'md')}`).join('　'):'',fin=w.filter(x=>x.tk>=G.wt),tkn=G.pl.map(x=>`${x.nm} ${x.tk}`).join('・');
 if(G.mode=='single'&&!G.tut){const a=stg();if(w.includes(G.pl[0]))a.r++;if(fin.length){a.g++;if(fin.includes(G.pl[0]))a.w++;}sv('st',JSON.stringify(a));stu();}
 if(G.mode==='single'&&!G.tut){if(fin.length)clearSave();else saveGame(true)}const r=await settle(w,al,fin);G.settle=null;if(gid!=my)return;if(G.tut){await tutNext(my);return}
-if(fin.length){if(r)startGame();else{if(G.mode==='online')window.SakuraOnline.matchEnded();gid++;m.classList.remove('game');window.setSakuraBgm('lobby');}return;}
+if(fin.length){if(r===1)startGame();else if(r===2&&G.mode==='online'){gid++;$('gp').classList.remove('on');window.SakuraOnline.backToLobby();m.classList.remove('game');m.classList.add('online');$('online').classList.add('on');window.setSakuraBgm('lobby')}else if(G.mode==='online'){gid++;window.SakuraOnline.leaveRoom(true)}else{gid++;m.classList.remove('game');window.setSakuraBgm('lobby');}return;}
 round(my);}
 const TUT=[
 {t:'抽牌、出牌與浪人',aside:7,pub:[1,2,5],you:1,teacher:3,draws:[5],need:1,guess:3,
@@ -834,7 +906,7 @@ function tutHook(ev){const T=G.tut,L0=T.lesson,me=G.pl[0];
 if(ev==='draw'){T.hk=null;T.hlDeck=1;coach(L0.draw)}
 else if(ev==='pick'){T.hlDeck=0;T.hk=me.h.indexOf(L0.need);coach(L0.pick)}
 else if(ev==='sel')coach(L0.sel)}
-function startTutorial(){gid++;ALIVE=null;L.length=0;LOG.length=0;playMode='single';$('rs').classList.remove('on');$('info').classList.remove('on');$('gp').classList.remove('on');
+function startTutorial(){gid++;TGT=null;$('thint').classList.remove('on');$('dpop').classList.remove('on');ALIVE=null;L.length=0;LOG.length=0;playMode='single';$('rs').classList.remove('on');$('info').classList.remove('on');$('gp').classList.remove('on');
 G={n:2,wt:7,mode:'single',ready:0,round:0,show:0,pl:[{i:0,nm:'你',h:[],d:[],alive:1,pr:0,tk:0},{i:1,nm:'老師',h:[],d:[],alive:1,pr:0,tk:0}],first:0,netPhase:'draw',netStatus:'',tut:{i:0,lesson:TUT[0],hk:null,hlDeck:0}};
 $('game').classList.add('tut');coach('');m.classList.remove('rules','pick','setup');m.classList.add('game');if(window.setSakuraBgm)window.setSakuraBgm('game');round(gid)}
 async function tutNext(my){const T=G.tut;
@@ -873,7 +945,7 @@ if(!okInts(o.dk,1,8,16)||!Number.isInteger(o.aside)||o.aside<1||o.aside>8||!okIn
 if(!o.between&&!o.pl[o.cur].alive)return null;return o}catch(e){return null}}
 function clearSave(){try{localStorage.removeItem(SAVE_KEY)}catch(e){}updResume()}
 function updResume(){const b=$('resumeBtn');if(!b)return;const o=loadSave();if(o){b.hidden=false;b.textContent=`繼續遊戲　第 ${o.round} 局`}else b.hidden=true}
-function resumeSaved(){const o=loadSave();if(!o){updResume();return}gid++;ALIVE=null;L.length=0;LOG.length=0;o.log.forEach(e=>LOG.push({r:e.r,t:e.t}));
+function resumeSaved(){const o=loadSave();if(!o){updResume();return}gid++;TGT=null;$('thint').classList.remove('on');ALIVE=null;L.length=0;LOG.length=0;o.log.forEach(e=>LOG.push({r:e.r,t:e.t}));
 $('info').classList.remove('on');$('game').classList.remove('tut');$('rs').classList.remove('on');$('gp').classList.remove('on');playMode='single';np=o.n;wt=o.wt;
 G={n:o.n,wt:o.wt,mode:'single',ready:0,round:o.round,show:0,pl:o.pl.map(p=>({...p,ko:0})),first:o.first,cur:o.cur,dk:o.dk,aside:o.aside,pub:o.pub,netPhase:'draw',netStatus:'',dealing:0,dealt:Array(o.n).fill(true)};
 m.classList.remove('pick','rules','set','setup','dex','about');m.classList.add('game');if(window.setSakuraBgm)window.setSakuraBgm('game');const my=gid;
@@ -881,10 +953,28 @@ if(o.between){round(my);return}
 (async()=>{render();setMsg(`回到第 ${G.round} 局，輪到${G.pl[G.cur].nm}`);if(window.inkIdle)await window.inkIdle();bn('繼續對局');await wait(900);if(gid!=my)return;
 try{while(gid==my){if(await turn(my))break}if(gid==my)await endRound(my)}catch(e){if(gid!=my)return;const r=await ask('發生了預期外的錯誤',[{t:'重新開局',v:1},{t:'回主選單',v:0}],String(e&&e.message||e));if(gid!=my)return;if(r)startGame();else{gid++;m.classList.remove('game')}}})()}
 const FXN={low:0,mid:1,high:2},SPN={fast:.6,mid:1,slow:1.5};
-function applyFx(){FK=(SPD<1?.05:1)*SPF;document.documentElement.classList.toggle('ink',FXQ>0&&!RM&&!!$('ink').getContext);[...$('fxqSeg').children].forEach(b=>b.classList.toggle('on',FXN[b.dataset.v]===FXQ));[...$('spdSeg').children].forEach(b=>b.classList.toggle('on',SPN[b.dataset.v]===SPF))}
+function applyFx(){FK=(SPD<1?.05:1)*SPF;if(typeof buildAmb==='function')buildAmb();document.documentElement.classList.toggle('ink',FXQ>0&&!RM&&!!$('ink').getContext);[...$('fxqSeg').children].forEach(b=>b.classList.toggle('on',FXN[b.dataset.v]===FXQ));[...$('spdSeg').children].forEach(b=>b.classList.toggle('on',SPN[b.dataset.v]===SPF))}
 $('fxqSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;FXQ=FXN[b.dataset.v];sv('fxq',b.dataset.v);applyFx()});
 $('spdSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;SPF=SPN[b.dataset.v];sv('spd',b.dataset.v);applyFx()});
 applyFx();$('resumeBtn').addEventListener('click',resumeSaved);updResume();
+const AVS=[8,6,3,7];let TGT=null;
+const escH=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function beginTargetPick(set,done,text){TGT={set,done};const h=$('thint');h.textContent=text||'請點選要指定的對象（發光的面板）';h.classList.add('on');render()}
+window.startTargetPick=(set,send)=>beginTargetPick(set,i=>send(i));
+function endTargetPick(i){const d=TGT.done;TGT=null;$('thint').classList.remove('on');render();d(i)}
+const askTarget=(p,T,v)=>{
+if(G.mode==='online'&&G.cur!==0)return ask(`【${P[v][3]}】選擇對象`,T.map(x=>({t:x.nm+(x===p?'（自己）':''),v:x})),undefined,{kind:'target',targets:T.map(x=>x.i)});
+let set=T.map(x=>x.i);if(G.tut)set=set.filter(i=>i===1);
+return new Promise(r=>{beginTargetPick(set,i=>r(T.find(x=>x.i===i)),G.tut?'請點發亮的「老師」面板':`【${P[v][3]}】請點選要指定的對象${T.some(x=>x===p)?'（也可以點自己）':''}`);if(G.tut)coach('請點發亮的「老師」面板')})};
+$('game').addEventListener('click',e=>{const pan=e.target.closest('.op,.me');if(!pan||!G||!TGT)return;const id=+pan.dataset.pid;e.stopImmediatePropagation();if(!TGT.set.includes(id)){if(G.tut)coach('請點發亮的那一個面板',1);return}sfx('tap');endTargetPick(id)});
+const askGuess=t=>{const cards=[2,3,4,5,6,7,8],tut=G.tut;
+if(G.mode==='online'&&G.cur!==0)return ask('猜他的手牌',cards.map(n=>({t:`${n} ${P[n][3]}`,v:n})),undefined,{kind:'guess',cards});
+return new Promise(r=>{const g=$('gp');g.innerHTML=`<div class="gpb"><h3>猜他的手牌</h3><div class="gs">${tut?cdm(`教學提示：老師手上是 [[card:${t.h[0]}]]，請點亮起的那張牌`):`你覺得 ${escH(t.nm)} 手上是哪一張？`}</div><div class="gcg">${cards.map(n=>`<button class="gc${tut&&n===tut.lesson.guess?' tgt':''}"${tut&&n!==tut.lesson.guess?' disabled':''} data-n="${n}">${cd(n,'sm')}<span>${n} ${P[n][3]}</span></button>`).join('')}</div></div>`;g.classList.add('on');g.onclick=e=>{const b=e.target.closest('.gc');if(b&&!b.disabled){g.classList.remove('on');sfx('tap');r(+b.dataset.n)}}})};
+function openDiscards(pid){const p=G.pl[pid];if(!p)return;const el=$('dpop');el.innerHTML=`<div class="dpb"><h4>${escH(p.nm)}的棄牌（${p.d.length}）</h4>${p.d.length?`<div class="dpg">${p.d.map((v,i)=>`<div>${cd(v,'xs')}<span>${i+1}</span></div>`).join('')}</div>`:'<div style="color:#8a7684">還沒有棄牌</div>'}<small>點一下任何地方關閉</small></div>`;el.classList.add('on')}
+$('game').addEventListener('click',e=>{const od=e.target.closest('.od');if(!od||!G||TGT)return;sfx('tap');openDiscards(+od.dataset.pid)});
+$('dpop').addEventListener('click',()=>$('dpop').classList.remove('on'));
+function buildAmb(){const a=$('gamb');a.querySelectorAll('.petal').forEach(e=>e.remove());const n=RM?0:(FXQ>1?16:FXQ?7:0);for(let i=0;i<n;i++){const e=document.createElement('i');e.className='petal';e.style.left=Math.random()*100+'%';e.style.animationDuration=(11+Math.random()*9)+'s';e.style.animationDelay=(-Math.random()*18)+'s';e.style.setProperty('--dx',(-90+Math.random()*180)+'px');e.style.setProperty('--r',(360+Math.random()*360)+'deg');e.style.transform='scale('+(.5+Math.random()*.8)+')';e.style.opacity=.6;a.appendChild(e)}}
+buildAmb();
 let infoTab=0;
 const remCounts=()=>{const c=CT.slice(),me=G.pl[viewIndex()];G.pl.forEach(p=>p.d.forEach(v=>{c[v]--}));(G.pub||[]).forEach(v=>{c[v]--});if(!(G.mode==='local'&&!G.ready))me.h.forEach(v=>{if(v>=1)c[v]--});if(G.show)G.pl.forEach(p=>{if(p.i!==me.i&&p.alive)p.h.forEach(v=>{if(v>=1)c[v]--})});return c.map(x=>Math.max(0,x))};
 function infoRender(){if(!G)return;const b=$('info');
@@ -897,9 +987,22 @@ b.querySelectorAll('.itabs button').forEach(x=>x.addEventListener('click',()=>{i
 $('gameInfoBtn').addEventListener('click',()=>{if(!G)return;infoTab=0;infoRender();$('info').classList.add('on')});
 $('info').addEventListener('click',e=>{if(e.target===$('info'))$('info').classList.remove('on')});
 let lastSettle='';async function settleClient(){const w=G.settle.w.map(i=>G.pl[i]),fin=G.settle.fin.map(i=>G.pl[i]),al=G.pl.filter(x=>x.alive);try{await settle(w,al,fin)}catch(e){}}
+const EMO=['請多指教','好一手！','承讓了','別嚇我啦','再來一局','快點出牌'];
+function emoSync(){const b=$('emoBtn');if(!b)return;const on=!!G&&(G.mode==='online'||(G.mode==='online-client'&&!G.spec));b.hidden=!on;if(!on)$('emoP').hidden=true;const sb=$('specBtn'),sp=!!G&&!!G.spec&&G.mode==='online-client';sb.hidden=!sp;if(sp&&G.pl[G.viewer])sb.textContent='視角：'+G.pl[G.viewer].nm}
+function rdyRender(){const e=$('rdy');if(!e)return;const fin=!!(G&&G.settle&&G.settle.fin&&G.settle.fin.length)&&$('rs').classList.contains('on');if(!fin||G.spec){e.textContent='';return}
+const so=window.SakuraOnline.roomState(),ps=so.seats.filter(p=>p&&p.i>0);e.replaceChildren(document.createTextNode('準備：'));
+ps.forEach((p,k)=>{const sp=document.createElement('span');sp.textContent=p.name+(p.ready?' ✓':(p.connected&&!p.ai?'':'（離線）'));if(p.ready)sp.className='ok';if(k)e.append(document.createTextNode('　'));e.append(sp)});
+const bt=$('rdyBtn');if(bt){const me=so.seats[so.seat];bt.textContent=me&&me.ready?'取消準備':'我準備好了';bt.classList.toggle('on',!!(me&&me.ready))}}
+$('specBtn').addEventListener('click',()=>{if(G&&G.spec&&G.pl.length)window.SakuraOnline.setSpecView((G.viewer+1)%G.pl.length)});
+$('gt').addEventListener('click',e=>{if(!G||!G.spec)return;const o=e.target.closest('.op');if(o&&o.dataset.pid!=null)window.SakuraOnline.setSpecView(+o.dataset.pid)});
+(()=>{const ep=$('emoP'),mute=()=>{$('emoMute').textContent=ld('emo','on')==='off'?'顯示他人表情':'隱藏他人表情'};
+ep.innerHTML=EMO.map((t,i)=>`<button type="button" role="menuitem" data-i="${i}">${t}</button>`).join('')+'<button type="button" class="emm" id="emoMute"></button>';mute();
+$('emoBtn').addEventListener('click',()=>{ep.hidden=!ep.hidden;sfx('tap')});
+ep.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='emoMute'){sv('emo',ld('emo','on')==='off'?'on':'off');mute();return}if(window.SakuraOnline.sendEmote(+b.dataset.i))ep.hidden=true});
+document.addEventListener('pointerdown',e=>{if(!ep.hidden&&!e.target.closest('#emoP,#emoBtn'))ep.hidden=true})})();
 window.SakuraGameBridge={
  startOnlineGame(){playMode='online';const room=window.SakuraOnline.roomState();np=room.max;wt=room.wt;m.classList.remove('online','pick','set','setup');m.classList.add('game');window.setSakuraBgm('game');startGame()},
- receiveState(view){const prev=G&&G.mode==='online-client'?G:null;const preserve=prev&&prev.round===view.round&&prev.cur===view.cur&&prev.netPhase===view.netPhase&&prev.pl[view.viewer].h.join(',')===view.pl[view.viewer].h.join(',')?prev.sel:null;G=view;G.sel=Number.isInteger(preserve)?preserve:null;G.pick=0;if(!m.classList.contains('game')){m.classList.remove('online','set','setup','pick');m.classList.add('game')}if(!prev||prev.round!==G.round||prev.show&&!G.show)$('rs').classList.remove('on');render();if(G.settle){const key=G.round+':'+G.settle.w.join(',')+':'+G.pl.map(x=>x.tk).join('');if(lastSettle!==key){lastSettle=key;settleClient()}}else lastSettle='';if(prev&&prev.round===G.round){if(G.pl[G.cur]&&G.pl[G.cur].h.length>(prev.pl[G.cur]?.h.length||0)){const p=G.pl[G.cur],to=p.i===G.viewer?qr(`#gb .hc[data-k="${p.h.length-1}"] .mc`):oq(p);FLY(cb(),qr('#dkp .mc'),to,300,{arc:-18})}if(G.spot&&G.spot!==prev.spot)FLY(cd(G.spot),qr(`#gb .hc[data-k="${G.sel||0}"] .mc`)||qr('#dkp .mc'),qr('#spot'),300,{arc:-18})}},
+ receiveState(view){const prev=G&&G.mode==='online-client'?G:null;const preserve=prev&&prev.round===view.round&&prev.cur===view.cur&&prev.netPhase===view.netPhase&&prev.pl[view.viewer].h.join(',')===view.pl[view.viewer].h.join(',')?prev.sel:null;G=view;G.sel=Number.isInteger(preserve)?preserve:null;G.pick=0;if(!m.classList.contains('game')){m.classList.remove('online','set','setup','pick');m.classList.add('game')}if(!prev||prev.round!==G.round||prev.show&&!G.show)$('rs').classList.remove('on');if(TGT&&G.cur!==G.viewer){TGT=null;$('thint').classList.remove('on')}render();if(G.settle){const key=G.round+':'+G.settle.w.join(',')+':'+G.pl.map(x=>x.tk).join('');if(lastSettle!==key){lastSettle=key;settleClient()}}else lastSettle='';if(prev&&prev.round===G.round){if(G.pl[G.cur]&&G.pl[G.cur].h.length>(prev.pl[G.cur]?.h.length||0)){const p=G.pl[G.cur],to=p.i===G.viewer?qr(`#gb .hc[data-k="${p.h.length-1}"] .mc`):oq(p);FLY(cb(),qr('#dkp .mc'),to,300,{arc:-18})}if(G.spot&&G.spot!==prev.spot)FLY(cd(G.spot),qr(`#gb .hc[data-k="${G.sel||0}"] .mc`)||qr('#dkp .mc'),qr('#spot'),300,{arc:-18})}},
  sendCurrentView(i){window.SakuraOnline.sendSeatView(i)},
  setNetStatus(text){if(!G||G.mode!=='online')return;G.netStatus=String(text).slice(0,140);render()},
  networkNotice(text){if(G){G.netStatus=String(text).slice(0,140);render()}else $('onlineStatus').textContent=String(text).slice(0,220)},
@@ -909,6 +1012,14 @@ window.SakuraGameBridge={
  roundEnded(w){if(G&&G.mode==='online')window.SakuraOnline.broadcastRoundEnd(w)},
  matchEnded(){if(G&&G.mode==='online-client'){gid++;$('rs').classList.remove('on');m.classList.remove('game');m.classList.add('online');$('gp').classList.remove('on');$('online').classList.add('on');window.SakuraOnline.leaveRoom(false);$('onlineStatus').textContent='對局已結束。房主可以回到主畫面。'}} ,
  hostLeft(){if(G&&G.mode==='online-client'){$('msg').textContent='房主已離開，對局已結束。';m.classList.remove('game');m.classList.add('online');$('gp').classList.remove('on');$('rs').classList.remove('on')}},
+ readyChanged(){try{rdyRender()}catch(e){}},
+ toLobby(){gid++;if(G&&G.mode==='online-client')G=null;TGT=null;$('rs').classList.remove('on');$('gp').classList.remove('on');$('thint').classList.remove('on');$('emoP').hidden=true;$('emoBtn').hidden=true;$('specBtn').hidden=true;m.classList.remove('game','set');m.classList.add('online');$('online').classList.add('on');window.setSakuraBgm('lobby')},
+ showEmote(seat,id){if(!G||!EMO[id]||!G.pl[seat])return;const own=!G.spec&&(G.mode==='online'?seat===0:seat===G.viewer);if(!own&&ld('emo','on')==='off')return;
+  const gm=$('game'),gr=gm.getBoundingClientRect(),el=document.querySelector(`#gt .op[data-pid="${seat}"]`)||document.querySelector(`#gb .me[data-pid="${seat}"]`);if(!el)return;
+  const r=el.getBoundingClientRect(),b=document.createElement('div');b.className='emb';b.textContent=EMO[id];b.style.animationDuration=(2.6*SPF)+'s';$('emoL').appendChild(b);
+  const w=b.offsetWidth,h=b.offsetHeight,x=Math.max(4,Math.min(gr.width-w-4,r.left-gr.left+r.width/2-w/2)),below=!!el.closest('#gt');
+  b.style.left=x+'px';b.style.top=Math.max(4,Math.min(gr.height-h-4,below?r.bottom-gr.top+2:r.top-gr.top-h-4))+'px';
+  if(!own)sfx('tap');setTimeout(()=>b.remove(),2800*SPF)},
  closeOnline(){gid++;if(G&&G.mode==='online-client')G=null;m.classList.remove('game','set');m.classList.add('online')}
 };
 document.querySelectorAll('.menu button:not(.main):not(#rulesBtn):not(#dexBtn):not(#setBtn):not(#aboutBtn):not(#resumeBtn)').forEach(b=>b.addEventListener('click',()=>{t.textContent='「'+b.textContent+'」尚未開放';t.classList.add('show');clearTimeout(tm);tm=setTimeout(()=>t.classList.remove('show'),1600);}));
